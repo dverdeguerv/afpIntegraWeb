@@ -10,7 +10,7 @@ stages:
 - stage: 'Build'
   displayName: 'Construccion'
   variables: 
-  - group: DesaBase
+  - group: TestBase
   jobs:
   - job: 'Build'
     displayName: 'Construccion del artefacto'
