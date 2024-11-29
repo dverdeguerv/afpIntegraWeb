@@ -33,7 +33,7 @@ public class AppTest
 
     @BeforeAll
     public static void setUp() {
-        String myProjectARN = "arn:aws:devicefarm:us-west-2:846541480997:testgrid-project:29161aa5-cec7-48d7-9b73-9a917419875b";
+        String myProjectARN = "arn:aws:devicefarm:us-west-2:740893539825:testgrid-project:55a2dd70-1fe9-47eb-aa64-e16ffd3371e4";
         DeviceFarmClient client  = DeviceFarmClient.builder().region(Region.US_WEST_2).build();
         CreateTestGridUrlRequest request = CreateTestGridUrlRequest.builder()
                 .expiresInSeconds(300)        // 5 minutes
