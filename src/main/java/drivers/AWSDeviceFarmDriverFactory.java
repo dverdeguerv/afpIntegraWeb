@@ -23,8 +23,10 @@ public class AWSDeviceFarmDriverFactory {
     private static final EnvironmentVariables environmentVariables = ConfiguredEnvironment.getEnvironmentVariables();
     private static final String DEVICE_FARM_ARN = environmentVariables.getProperty("serenity.arn.deviceFarm");
 
-
-    private static DeviceFarmClient client = DeviceFarmClient.builder().region(Region.US_WEST_2).credentialsProvider(DefaultCredentialsProvider.create()).build();
+    private static DeviceFarmClient client = DeviceFarmClient.builder()
+            .region(Region.US_WEST_2)
+            .credentialsProvider(DefaultCredentialsProvider.create())
+            .build();
 
     public static WebDriver createRemoteDriver(String browser) throws Exception {
         switch (browser.toLowerCase()) {

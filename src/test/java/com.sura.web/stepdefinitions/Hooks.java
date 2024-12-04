@@ -20,10 +20,7 @@ public class Hooks {
         OnStage.setTheStage(Cast.whereEveryoneCan(BrowseTheWeb.with(createRemoteDriver("chrome"))));
     }
 
-//    @Before
-//    public void setTheStage() {
-//        OnStage.setTheStage(new OnlineCast());
-//    }
+
 }
 
 
