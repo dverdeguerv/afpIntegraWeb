@@ -1,0 +1,89 @@
+package com.sura.web.stepdefinitions;
+
+import io.cucumber.java.en.And;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import questions.LoginQuestions;
+import tasks.*;
+
+import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
+import static net.serenitybdd.screenplay.actors.OnStage.theActorCalled;
+import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
+import static org.hamcrest.Matchers.*;
+
+public class LoginStepDefinitions {
+
+
+//    @Before
+//    public void setTheStage() {
+//        OnStage.setTheStage(new OnlineCast());
+//    }
+
+    @Given("que el usuario está en la página de inicio de sesión")
+    public void queElUsuarioEstáEnLaPáginaDeInicioDeSesión() {
+//        EnvironmentVariables environmentVariables = theActorInTheSpotlight().recall("environmentVariables");
+//        theActorInTheSpotlight().attemptsTo(OpenUrl.loginUrl(environmentVariables));
+        theActorCalled("user").attemptsTo(
+                OpenUrl.loginAFP());
+    }
+
+    @When("el usuario selecciona el tipo de documento {string}")
+    public void elUsuarioSeleccionaElTipoDeDocumento(String typeDocument) {
+       // theActorInTheSpotlight().attemptsTo(new AcceptCookies());
+        theActorInTheSpotlight().attemptsTo(SelectDocumentType.withData(typeDocument));
+    }
+
+    @And("el usuario ingresa el nombre de usuario {string}")
+    public void elUsuarioIngresaElNombreDeUsuario(String user) {
+        theActorInTheSpotlight().attemptsTo(InputUser.withData(user));
+    }
+
+    @And("el usuario ingresa la contraseña {string}")
+    public void elUsuarioIngresaLaContraseña(String password) {
+        theActorInTheSpotlight().attemptsTo(InputPassword.withData(password));
+    }
+
+    @And("el usuario hace clic en el botón de inicio de sesión")
+    public void elUsuarioHaceClicEnElBotónDeInicioDeSesión() {
+        theActorInTheSpotlight().attemptsTo(new ButtonEnter());
+    }
+
+    @Then("el usuario debería ver el mensaje de {string}")
+    public void elUsuarioDeberíaVerElMensaje(String message) {
+        theActorInTheSpotlight().should(seeThat(
+                LoginQuestions.ValidateMessage(), equalTo(message)));
+
+    }
+
+
+    @Then("el usuario debería ver el mensaje de error {string}")
+    public void elUsuarioDeberíaVerElMensajeDeError(String message) {
+        theActorInTheSpotlight().should(seeThat(
+                LoginQuestions.ValidateMessage(), equalTo(message)));
+    }
+
+    @Then("el usuario debería ver el mensaje de campo user incompleto {string}")
+    public void elUsuarioDeberíaVerElMensajeDeCampoUserInvalido(String message) {
+        theActorInTheSpotlight().should(seeThat(
+                LoginQuestions.ValidateMessageFieldUser(), equalTo(message)));  }
+
+    @Then("el usuario debería ver el mensaje de campo user inválido {string}")
+    public void elUsuarioDeberíaVerElMensajeDeCampoUserInválido(String message) {
+        theActorInTheSpotlight().should(seeThat(
+                LoginQuestions.ValidateMessageModalUser(), equalTo(message)));
+    }
+
+
+    @Then("el usuario debería ver el mensaje de campo password incompleta {string}")
+    public void elUsuarioDeberíaVerElMensajeDeCampoPasswordIncompleta(String message) {
+        theActorInTheSpotlight().should(seeThat(
+                LoginQuestions.ValidateMessageFieldPassword(), equalTo(message)));
+    }
+
+    @Then("el usuario debería ver el mensaje de campo password inválida {string}")
+    public void elUsuarioDeberíaVerElMensajeDeCampoPasswordInválida(String message) {
+        theActorInTheSpotlight().should(seeThat(
+                LoginQuestions.ValidateMessageAlertPassword(), containsString(message)));
+    }
+}
