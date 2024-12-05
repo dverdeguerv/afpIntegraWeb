@@ -14,10 +14,9 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <encoding>UTF-8</encoding>
         <serenity.version>4.1.14</serenity.version>
-        <selenium.version>4.19.0</selenium.version>
-        <maven.version>3.6.12</maven.version>
+<!--        <selenium.version>4.19.0</selenium.version>-->
+        <maven.version>4.1.14</maven.version>
         <cucumber.version>7.16.0</cucumber.version>
-
         <junit.version>5.8.2</junit.version>
     </properties>
 
@@ -109,9 +108,6 @@
     </dependencies>
 
     <build>
-
-
-
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -176,7 +172,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-pmd-plugin</artifactId>
-                <version>3.12.0</version>
+                <version>3.13.0</version>
                 <executions>
                     <execution>
                         <goals></goals>
