@@ -1,48 +1,27 @@
+# Maven
+# Build your Java project and run tests with Apache Maven.
+# Add steps that analyze code, save build artifacts, deploy, and more:
+# https://docs.microsoft.com/azure/devops/pipelines/languages/java
+
 trigger:
   - main
 
-variables:
-  MAVEN_OPTS: '-Xmx3072m'
-  ENVIRONMENT: 'dev'  # Define your environment variable
-  TAG: '@esc05'       # Define your tag variable
-
-pool:
-  vmImage: 'windows-latest'
-
 stages:
   - stage: 'Build'
-    displayName: 'Build and Test'
+    displayName: 'Construccion'
+    variables:
+      - group: DesaBase
     jobs:
       - job: 'Build'
-        displayName: 'Build and Run Tests'
+        displayName: 'Construccion del artefacto'
         steps:
           - task: Maven@4
             inputs:
               mavenPomFile: 'pom.xml'
-              mavenOptions: '$(MAVEN_OPTS)'
+              mavenOptions: '-Xmx3072m'
               javaHomeOption: 'JDKVersion'
-              jdkVersionOption: '1.11'
+              jdkVersionOption: 1.11
               jdkArchitectureOption: 'x64'
-              goals: 'clean verify'
               publishJUnitResults: true
-              testResultsFiles: '**/target/failsafe-reports/*.xml'
-          - task: PublishTestResults@2
-            inputs:
-              testResultsFormat: 'JUnit'
-              testResultsFiles: '**/target/failsafe-reports/*.xml'
-              failTaskOnFailedTests: true
-
-  - stage: 'Deploy'
-    displayName: 'Deploy to $(ENVIRONMENT)'
-    dependsOn: 'Build'
-    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
-    jobs:
-      - deployment: 'DeployJob'
-        displayName: 'Deploy to $(ENVIRONMENT)'
-        environment: '$(ENVIRONMENT)'
-        strategy:
-          runOnce:
-            deploy:
-              steps:
-                - script: echo "Deploying to $(ENVIRONMENT) with tag $(TAG)"
-                  displayName: 'Deploy Step'
+              testResultsFiles: '**/surefire-reports/TEST-*.xml'
+              goals: 'clean install'
