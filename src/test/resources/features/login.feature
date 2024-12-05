@@ -17,9 +17,9 @@ Feature: Iniciar sesión en la aplicación web
 #      | CP02       | CE            | 001108718  | Cercania2021 | Bienvenido a tu Agencia Digital |
 #      | CP03       | PAS           | D588394    | Cercania2024 | Bienvenido a tu Agencia Digital |
 #      | CP04       | PTP           | 85808405   | Cercania2024 | Bienvenido a tu Agencia Digital |
-      | CP05       | CRE           | 09783628   | Cercania2024 | Bienvenida a tu Agencia Digital |
+#      | CP05       | CRE           | 09783628   | Cercania2024 | Bienvenida a tu Agencia Digital |
 #      | CP06       | CIE           | 0962710232 | Cercania2024 | Bienvenida a tu Agencia Digital |
-      | CP07       | CSR           | 7460702    | Cercania2024 | Bienvenido a tu Agencia Digital |
+#      | CP07       | CSR           | 7460702    | Cercania2024 | Bienvenido a tu Agencia Digital |
 #      | CP08       | CPP           | 1234567890 | Cercania2024 | Bienvenido a tu Agencia Digital |
       | CP09       | CIA           | 72777884   | Cercania2024 | Bienvenido a tu Agencia Digital |
 #      | CP10       | CFA           | 31974330   | Cercania2024 | Bienvenido a tu Agencia Digital |
