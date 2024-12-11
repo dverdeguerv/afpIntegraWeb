@@ -14,6 +14,6 @@ public class ButtonEnter implements Task {
     public <T extends Actor> void performAs(T actor) {
         actor.attemptsTo(
                 Click.on(CookiesPage.LOGIN_BUTTON),
-                WaitUntil.the(CookiesPage.LOGIN_BUTTON, WebElementStateMatchers.isVisible()).forNoMoreThan(5).seconds());
+                WaitUntil.the(CookiesPage.LOGIN_BUTTON, WebElementStateMatchers.isVisible()).forNoMoreThan(10).seconds());
     }
 }

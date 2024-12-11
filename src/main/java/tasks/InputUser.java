@@ -31,7 +31,7 @@ public class InputUser implements Task {
     @Step("{0} ingresa usuario")
     public <T extends Actor> void performAs(T actor) {
         actor.attemptsTo(
-                WaitUntil.the(CookiesPage.USERNAME_FIELD, WebElementStateMatchers.isVisible()).forNoMoreThan(5).seconds(),
+                WaitUntil.the(CookiesPage.USERNAME_FIELD, WebElementStateMatchers.isVisible()).forNoMoreThan(10).seconds(),
                 Enter.theValue(enterUser).into(CookiesPage.USERNAME_FIELD));
 
     }

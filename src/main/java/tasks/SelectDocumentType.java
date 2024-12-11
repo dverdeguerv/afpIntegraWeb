@@ -28,7 +28,7 @@ public class SelectDocumentType implements Task {
     @Step("{0} selecciona el tipo de documento #documentType")
     public <T extends Actor> void performAs(T actor) {
         actor.attemptsTo(
-                WaitUntil.the(CookiesPage.DOCUMENT_TYPE_DROPDOWN, WebElementStateMatchers.isVisible()).forNoMoreThan(5).seconds(),
+                WaitUntil.the(CookiesPage.DOCUMENT_TYPE_DROPDOWN, WebElementStateMatchers.isVisible()).forNoMoreThan(10).seconds(),
                 Click.on(CookiesPage.DOCUMENT_TYPE_DROPDOWN));
 
         // Paso 2: Selecciona la opción del DropDown

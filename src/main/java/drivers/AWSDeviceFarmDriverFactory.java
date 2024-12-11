@@ -43,7 +43,7 @@ public class AWSDeviceFarmDriverFactory {
 
     private static WebDriver createRemoteWebDriver(Capabilities options) throws Exception {
         CreateTestGridUrlRequest request = CreateTestGridUrlRequest.builder()
-                .expiresInSeconds(300)
+                .expiresInSeconds(400)
                 .projectArn(DEVICE_FARM_ARN)
                 .build();
 

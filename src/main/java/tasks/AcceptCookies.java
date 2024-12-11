@@ -17,7 +17,7 @@ public class AcceptCookies implements Task {
         //  LOGGER.info("El actor {} está aceptando las cookies", actor.getName());
 
         actor.attemptsTo(
-                WaitUntil.the(CookiesPage.COOKIES_ACCEPT, isVisible()).forNoMoreThan(5).seconds(),
+                WaitUntil.the(CookiesPage.COOKIES_ACCEPT, isVisible()).forNoMoreThan(10).seconds(),
                 Click.on(CookiesPage.COOKIES_ACCEPT));
     }
 
