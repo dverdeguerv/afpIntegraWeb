@@ -9,8 +9,6 @@ import net.thucydides.model.util.EnvironmentVariables;
 
 import static drivers.AWSDeviceFarmDriverFactory.createRemoteDriver;
 
-//import static drivers.AWSDeviceFarmDriverFactory.createRemoteDriver;
-
 
 public class Hooks {
     private static final EnvironmentVariables environmentVariables = ConfiguredEnvironment.getEnvironmentVariables();

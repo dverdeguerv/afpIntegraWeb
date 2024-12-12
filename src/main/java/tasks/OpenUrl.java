@@ -10,7 +10,7 @@ import net.thucydides.model.util.EnvironmentVariables;
 
 import static net.serenitybdd.screenplay.Tasks.instrumented;
 
-;
+
 
 public class OpenUrl implements Task {
 
@@ -19,7 +19,7 @@ public class OpenUrl implements Task {
 
     public OpenUrl(String url) {
         this.url = url;
-        this.environmentVariables = ConfiguredEnvironment.getEnvironmentVariables();  // Inicialización manual
+        this.environmentVariables = ConfiguredEnvironment.getEnvironmentVariables();
 
     }
 
@@ -34,6 +34,7 @@ public class OpenUrl implements Task {
     public <T extends Actor> void performAs(T actor) {
 
         String targetUrl = EnvironmentSpecificConfiguration.from(environmentVariables).getProperty(url);
+
         if (targetUrl == null) {
             throw new IllegalArgumentException("URL not found in environment variables: " + url);
         } else {

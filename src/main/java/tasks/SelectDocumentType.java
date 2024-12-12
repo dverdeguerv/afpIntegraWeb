@@ -11,7 +11,6 @@ import ui.CookiesPage;
 
 public class SelectDocumentType implements Task {
     private final String documentType;
-    // private static final Logger LOGGER = LoggerFactory.getLogger(SelectDocumentType.class);
 
     public SelectDocumentType(String documentType) {
         this.documentType = documentType;
@@ -20,9 +19,6 @@ public class SelectDocumentType implements Task {
     public static SelectDocumentType withData(String documentType) {
         return new SelectDocumentType(documentType);
     }
-//    public static Performable withData(String documentType) {
-//        return instrumented(SelectDocumentType.class, documentType);
-//    }
 
     @Override
     @Step("{0} selecciona el tipo de documento #documentType")

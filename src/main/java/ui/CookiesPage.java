@@ -7,15 +7,15 @@ import net.serenitybdd.screenplay.targets.Target;
 public class CookiesPage {
     public static final Target COOKIES_ACCEPT = Target.the("Accept Cookies")
             .located(By.id("btn_accept_all_cookies"));
-    public static final Target DOCUMENT_TYPE_DROPDOWN = Target.the("dropdown de tipo de documento")
+    public static final Target DOCUMENT_TYPE_DROPDOWN = Target.the("Document Type Dropdown")
             .located(By.cssSelector(".Dropdown_c_dropdown__relative__zbfiJ"));
-    public static final Target CLICK_OPTION_TYPE_DROPDOWN = Target.the("opción del dropdown")
+    public static final Target CLICK_OPTION_TYPE_DROPDOWN = Target.the("Click drop down option")
             .locatedBy("//li[@data-keyprop='{0}']");
-    public static final Target PASSWORD_FIELD = Target.the("Aceptar Cookies")
+    public static final Target PASSWORD_FIELD = Target.the("Enter Password")
             .located(org.openqa.selenium.By.id("inpPassword"));
-    public static final Target USERNAME_FIELD = Target.the("Aceptar Cookies")
+    public static final Target USERNAME_FIELD = Target.the("Enter Username")
             .located(org.openqa.selenium.By.id  ("inpDocumentNumber"));
-    public static final Target LOGIN_BUTTON = Target.the("click dropdown de tipo de documento")
+    public static final Target LOGIN_BUTTON = Target.the("Click on the login button")
             .located(By.xpath("//button[@type='submit']"));
     public static final Target MESSAGE_WELCOME_LOGIN = Target.the("Message Welcome")
             .located(By.cssSelector(".i-subtitle"));
@@ -25,7 +25,7 @@ public class CookiesPage {
             .located(By.xpath("//*[@class='i-spacing-4x i-body']"));
     public static final Target FIELD_INVALID_MESSAGE_PASSWORD = Target.the("Message Invalid Field Password")
             .located(By.xpath("//*[@class='i-text-error i-caption']"));
-    public static final Target ALERT_INVALID_MESSAGE_PASSWORD = Target.the("Message Invalid Field Password")
+    public static final Target ALERT_INVALID_MESSAGE_PASSWORD = Target.the("Message Invalid Alert Password")
             .located(By.xpath("//*[@class='Alert_c_alert__message__bzoiK i-small i-text-left i-text-gray']"));
 
 }
