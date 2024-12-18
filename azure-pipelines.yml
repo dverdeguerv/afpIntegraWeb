@@ -1,18 +1,6 @@
 trigger:
   - main
 
-parameters:
-  - name: tags
-    displayName: 'Tags'
-    type: string
-    default: '@esc01'
-  - name: environment
-    displayName: 'Environment'
-    type: string
-    default: 'dev'
-    values:
-      - 'dev'
-      - 'uat'
 
 stages:
   - stage: 'Build'
@@ -32,10 +20,10 @@ stages:
               jdkArchitectureOption: 'x64'
               publishJUnitResults: true
               testResultsFiles: '**/surefire-reports/TEST-*.xml'
-              goals: 'clean install verify'
+              goals: 'clean install'
               options: |
-                -Dtags=$(tags)
-                -Denvironment=$(environment)
+                -Dtags=@esc01
+                -Denvironment=dev
 
           # Paso para generar los informes de Serenity y Cucumber
           - script: |
