@@ -12,13 +12,14 @@ import static drivers.AWSDeviceFarmDriverFactory.createRemoteDriver;
 
 public class Hooks {
     private static final EnvironmentVariables environmentVariables = ConfiguredEnvironment.getEnvironmentVariables();
-    private static final String BROWSER_DRIVER = environmentVariables.getProperty("webdriver.driver");
+    //private static final String BROWSER_DRIVER = environmentVariables.getProperty("webdriver.driver");
+    private static final String BROWSER = environmentVariables.getProperty("browser");
+
     @Before
     public void setTheStage() throws Exception {
-        OnStage.setTheStage(Cast.whereEveryoneCan(BrowseTheWeb.with(createRemoteDriver(BROWSER_DRIVER))));
+        OnStage.setTheStage(Cast.whereEveryoneCan(BrowseTheWeb.with(createRemoteDriver(BROWSER))));
     }
-
-
 }
+
 
 

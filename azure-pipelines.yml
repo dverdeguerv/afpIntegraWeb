@@ -1,5 +1,5 @@
 trigger:
-  - main
+  - develop
 
 parameters:
   - name: tags
@@ -13,6 +13,14 @@ parameters:
     values:
       - 'dev'
       - 'uat'
+  - name: browser
+    displayName: 'Browser'
+    type: string
+    default: 'chrome'
+    values:
+      - 'chrome'
+      - 'firefox'
+      - 'edge'
 
 variables:
   SERENITY_REPORTS: '$(Build.ArtifactStagingDirectory)/serenity-reports.zip'
@@ -37,8 +45,7 @@ stages:
               publishJUnitResults: true
               testResultsFiles: '**/surefire-reports/TEST-*.xml'
               goals: 'clean install'
-              options: '-Dcucumber.filter.tags=${{ parameters.tags }} -Denvironment=${{ parameters.environment }}'
-
+              options: '-Dcucumber.filter.tags=${{ parameters.tags }} -Denvironment=${{ parameters.environment }} -Dbrowser=${{ parameters.browser }}'
 
           - script: |
               echo "Generando informes de Serenity y Cucumber..."
