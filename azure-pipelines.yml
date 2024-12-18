@@ -38,7 +38,7 @@ stages:
           - script: |
               cd afpintegra-test-frontend
               echo %cd%
-              mvn clean verify -s "-Dcucumber.filter.tags=${{ parameters.tags }}" "-Denvironment=${{ parameters.environment }}"
+              mvn clean verify "-Dcucumber.filter.tags=${{ parameters.tags }}" "-Denvironment=${{ parameters.environment }}"
               displayName: 'Execute Tests'
 
           # Paso para generar los informes de Serenity y Cucumber
