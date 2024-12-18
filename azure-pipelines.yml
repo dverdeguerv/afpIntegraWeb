@@ -21,6 +21,13 @@ parameters:
       - 'chrome'
       - 'firefox'
       - 'edge'
+  - name: machine
+    displayName: 'Machine'
+    type: string
+    default: 'windows-latest'
+    values:
+      - 'windows-latest'
+      - 'ubuntu-latest'
 
 variables:
   SERENITY_REPORTS: '$(Build.ArtifactStagingDirectory)/serenity-reports.zip'
@@ -34,6 +41,8 @@ stages:
     jobs:
       - job: 'Build'
         displayName: 'Construcción del artefacto'
+        pool:
+          vmImage: ${{ parameters.machine }}
         steps:
           - task: Maven@4
             inputs:
