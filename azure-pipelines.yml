@@ -14,6 +14,10 @@ parameters:
       - 'dev'
       - 'uat'
 
+variables:
+  SERENITY_REPORTS: '$(Build.ArtifactStagingDirectory)/serenity-reports.zip'
+  CUCUMBER_REPORTS: '$(Build.ArtifactStagingDirectory)/cucumber-reports.zip'
+
 stages:
   - stage: 'Build'
     displayName: 'Construcción'
@@ -32,28 +36,21 @@ stages:
               jdkArchitectureOption: 'x64'
               publishJUnitResults: true
               testResultsFiles: '**/surefire-reports/TEST-*.xml'
-              goals: 'clean install -DskipTests'
+              goals: 'clean install'
+              options: '-Dcucumber.filter.tags=${{ parameters.tags }} -Denvironment=${{ parameters.environment }}'
 
 
-          - script: |
-              cd afpintegra-test-frontend
-              echo %cd%
-              mvn clean verify "-Dcucumber.filter.tags=${{ parameters.tags }}" "-Denvironment=${{ parameters.environment }}"
-              displayName: 'Execute Tests'
-
-          # Paso para generar los informes de Serenity y Cucumber
           - script: |
               echo "Generando informes de Serenity y Cucumber..."
               mvn serenity:aggregate
             displayName: 'Generar informes de Serenity y Cucumber'
 
-          # Paso para comprimir los informes de Serenity y Cucumber
           - task: ArchiveFiles@2
             inputs:
               rootFolderOrFile: 'target/site/serenity'
               includeRootFolder: false
               archiveType: 'zip'
-              archiveFile: '$(Build.ArtifactStagingDirectory)/serenity-reports.zip'
+              archiveFile: '$(SERENITY_REPORTS)'
               replaceExistingArchive: true
             displayName: 'Archivar informes de Serenity'
 
@@ -62,21 +59,25 @@ stages:
               rootFolderOrFile: 'target/cucumber-reports'
               includeRootFolder: false
               archiveType: 'zip'
-              archiveFile: '$(Build.ArtifactStagingDirectory)/cucumber-reports.zip'
+              archiveFile: '$(CUCUMBER_REPORTS)'
               replaceExistingArchive: true
             displayName: 'Archivar informes de Cucumber'
 
-          # Paso para publicar los informes archivados como artefactos de compilación
           - task: PublishBuildArtifacts@1
             inputs:
-              pathToPublish: '$(Build.ArtifactStagingDirectory)/serenity-reports.zip'
+              pathToPublish: '$(SERENITY_REPORTS)'
               artifactName: 'SerenityReports'
               publishLocation: 'Container'
             displayName: 'Publicar informes de Serenity'
 
           - task: PublishBuildArtifacts@1
             inputs:
-              pathToPublish: '$(Build.ArtifactStagingDirectory)/cucumber-reports.zip'
+              pathToPublish: '$(CUCUMBER_REPORTS)'
               artifactName: 'CucumberReports'
               publishLocation: 'Container'
             displayName: 'Publicar informes de Cucumber'
+
+          - script: |
+              echo "Notificando a los equipos..."
+              # Aquí puedes agregar comandos para enviar notificaciones
+            displayName: 'Notificar equipos'
