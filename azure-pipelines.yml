@@ -1,5 +1,18 @@
 trigger:
-  - main
+  - develop
+
+parameters:
+  - name: tags
+    displayName: 'Tags'
+    type: string
+    default: '@happy'
+  - name: environment
+    displayName: 'Environment'
+    type: string
+    default: 'dev'
+    values:
+      - 'dev'
+      - 'uat'
 
 stages:
   - stage: 'Build'
@@ -19,7 +32,7 @@ stages:
               jdkArchitectureOption: 'x64'
               publishJUnitResults: true
               testResultsFiles: '**/surefire-reports/TEST-*.xml'
-              goals: 'clean install'
+              goals: 'clean install "-Dcucumber.filter.tags=$(tags)" "-Denvironment=$(environment)"'
 
           # Step to generate Serenity and Cucumber reports
           - script: |
