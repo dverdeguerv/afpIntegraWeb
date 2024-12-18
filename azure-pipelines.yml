@@ -93,7 +93,3 @@ stages:
               publishLocation: 'Container'
             displayName: 'Publicar informes de Cucumber'
 
-          - script: |
-              echo "Notificando a los equipos..."
-              # Aquí puedes agregar comandos para enviar notificaciones
-            displayName: 'Notificar equipos'
