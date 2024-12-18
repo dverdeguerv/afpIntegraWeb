@@ -2,23 +2,26 @@ trigger:
   - develop
 
 parameters:
-  - name: tag
-    displayName: 'Tag'
+  - name: tags
+    displayName: 'Tags'
     type: string
     default: '@esc01'
   - name: environment
     displayName: 'Environment'
     type: string
     default: 'dev'
+    values:
+      - 'dev'
+      - 'uat'
 
 stages:
   - stage: 'Build'
-    displayName: 'Construccion'
+    displayName: 'Construcción'
     variables:
       - group: TestBase
     jobs:
       - job: 'Build'
-        displayName: 'Construccion del artefacto'
+        displayName: 'Construcción del artefacto'
         steps:
           - task: Maven@4
             inputs:
@@ -30,16 +33,17 @@ stages:
               publishJUnitResults: true
               testResultsFiles: '**/surefire-reports/TEST-*.xml'
               goals: 'clean install'
-            condition: and(succeeded(), eq(variables['Build.SourceBranchName'], parameters.tag))
+              options: |
+                -Dtags=$(tags)
+                -Denvironment=$(environment)
 
-          # Step to generate Serenity and Cucumber reports
+          # Paso para generar los informes de Serenity y Cucumber
           - script: |
-              echo "Generating Serenity and Cucumber reports..."
+              echo "Generando informes de Serenity y Cucumber..."
               mvn serenity:aggregate
-            displayName: 'Generate Serenity and Cucumber Reports'
-            condition: and(succeeded(), eq(variables['Build.SourceBranchName'], parameters.tag))
+            displayName: 'Generar informes de Serenity y Cucumber'
 
-          # Step to compress the Serenity and Cucumber reports
+          # Paso para comprimir los informes de Serenity y Cucumber
           - task: ArchiveFiles@2
             inputs:
               rootFolderOrFile: 'target/site/serenity'
@@ -47,8 +51,7 @@ stages:
               archiveType: 'zip'
               archiveFile: '$(Build.ArtifactStagingDirectory)/serenity-reports.zip'
               replaceExistingArchive: true
-            displayName: 'Archive Serenity Reports'
-            condition: and(succeeded(), eq(variables['Build.SourceBranchName'], parameters.tag))
+            displayName: 'Archivar informes de Serenity'
 
           - task: ArchiveFiles@2
             inputs:
@@ -57,22 +60,19 @@ stages:
               archiveType: 'zip'
               archiveFile: '$(Build.ArtifactStagingDirectory)/cucumber-reports.zip'
               replaceExistingArchive: true
-            displayName: 'Archive Cucumber Reports'
-            condition: and(succeeded(), eq(variables['Build.SourceBranchName'], parameters.tag))
+            displayName: 'Archivar informes de Cucumber'
 
-          # Step to publish the archived reports as build artifacts
+          # Paso para publicar los informes archivados como artefactos de compilación
           - task: PublishBuildArtifacts@1
             inputs:
               pathToPublish: '$(Build.ArtifactStagingDirectory)/serenity-reports.zip'
               artifactName: 'SerenityReports'
               publishLocation: 'Container'
-            displayName: 'Publish Serenity Reports'
-            condition: and(succeeded(), eq(variables['Build.SourceBranchName'], parameters.tag))
+            displayName: 'Publicar informes de Serenity'
 
           - task: PublishBuildArtifacts@1
             inputs:
               pathToPublish: '$(Build.ArtifactStagingDirectory)/cucumber-reports.zip'
               artifactName: 'CucumberReports'
               publishLocation: 'Container'
-            displayName: 'Publish Cucumber Reports'
-            condition: and(succeeded(), eq(variables['Build.SourceBranchName'], parameters.tag))
+            displayName: 'Publicar informes de Cucumber'
