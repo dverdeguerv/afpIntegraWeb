@@ -32,10 +32,14 @@ stages:
               jdkArchitectureOption: 'x64'
               publishJUnitResults: true
               testResultsFiles: '**/surefire-reports/TEST-*.xml'
-              goals: 'clean install verify'
-              options: |
-                -Dtags=$(parameters.tags)
-                -Denvironment=$(parameters.environment)
+              goals: 'clean install -DskipTests'
+
+
+          - script: |
+              cd afpintegra-test-frontend
+              echo %cd%
+              mvn clean verify -s "-Dcucumber.filter.tags=${{ parameters.tags }}" "-Denvironment=${{ parameters.environment }}"
+              displayName: 'Execute Tests'
 
           # Paso para generar los informes de Serenity y Cucumber
           - script: |
