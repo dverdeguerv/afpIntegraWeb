@@ -36,6 +36,11 @@ parameters:
 variables:
   SERENITY_REPORTS: '$(Build.ArtifactStagingDirectory)/serenity-reports.zip'
   CUCUMBER_REPORTS: '$(Build.ArtifactStagingDirectory)/cucumber-reports.zip'
+  SMTP_USER: 'halvarezp@choucairtesting.com'
+  SMTP_PASSWORD: '@Deivid1996c@'
+  SMTP_RECIPIENT: 'sotomallquibrandon708@gmail.com'
+
+
 
 stages:
   - stage: 'Build'
@@ -98,6 +103,37 @@ stages:
               artifactName: 'CucumberReports'
               publishLocation: 'Container'
             displayName: 'Publicar informes de Cucumber'
+
+          - task: PowerShell@2
+            displayName: 'Enviar correo con informe final'
+            inputs:
+              targetType: 'inline'
+              script: |
+                $smtpServer = "smtp.office365.com"
+                $smtpPort = 587
+                $smtpUser = "$(SMTP_USER)"
+                $smtpPassword = "$(SMTP_PASSWORD)"
+                $recipient = "$(SMTP_RECIPIENT)"
+                $subject = "Resultados de Pruebas Automatizadas"
+                $body = @"
+                  Hola equipo,<br><br>
+                  Se han ejecutado las pruebas automatizadas para el pipeline $(Build.DefinitionName) con el ID $(Build.BuildNumber).<br>
+                  <br> Pueden descargar el reporte de Serenity desde Azure DevOps.
+                  Saludos,
+                "@
+                
+                $securePassword = ConvertTo-SecureString $smtpPassword -AsPlainText -Force
+                $credential = New-Object System.Management.Automation.PSCredential($smtpUser, $securePassword)
+                
+                Send-MailMessage -From $smtpUser `
+                                 -To $recipient `
+                                 -Subject $subject `
+                                 -BodyAsHtml `
+                                 -Body $body `
+                                 -SmtpServer $smtpServer `
+                                 -Port $smtpPort `
+                                 -UseSsl `
+                                 -Credential $credential
 
 #      - job: 'BuildOnAWSDeviceFarm'
 #        displayName: 'Construcción en AWS Device Farm'
