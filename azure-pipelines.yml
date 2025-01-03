@@ -38,7 +38,7 @@ variables:
   CUCUMBER_REPORTS: '$(Build.ArtifactStagingDirectory)/cucumber-reports.zip'
   SMTP_USER: 'pruebapruebaprueba771@outlook.com'
   SMTP_PASSWORD: 'kfbveyfyygakvpji'
-
+  SMTP_RECIPIENT: 'sotomallquibrandon708@gmail.com'
 
 
 stages:
