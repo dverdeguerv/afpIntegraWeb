@@ -71,6 +71,7 @@ stages:
             displayName: 'Generar informes de Serenity y Cucumber'
 
           - task: ArchiveFiles@2
+            condition: always()
             inputs:
               rootFolderOrFile: 'target/site/serenity'
               includeRootFolder: false
@@ -80,6 +81,7 @@ stages:
             displayName: 'Archivar informes de Serenity'
 
           - task: ArchiveFiles@2
+            condition: always()
             inputs:
               rootFolderOrFile: 'target/cucumber-reports'
               includeRootFolder: false
