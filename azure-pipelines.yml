@@ -89,6 +89,7 @@ stages:
             displayName: 'Archivar informes de Cucumber'
 
           - task: PublishBuildArtifacts@1
+            condition: always()
             inputs:
               pathToPublish: '$(SERENITY_REPORTS)'
               artifactName: 'SerenityReports'
@@ -96,58 +97,59 @@ stages:
             displayName: 'Publicar informes de Serenity'
 
           - task: PublishBuildArtifacts@1
+            condition: always()
             inputs:
               pathToPublish: '$(CUCUMBER_REPORTS)'
               artifactName: 'CucumberReports'
               publishLocation: 'Container'
             displayName: 'Publicar informes de Cucumber'
 
-          - task: PowerShell@2
-            displayName: 'Validar conexión SMTP y enviar correo'
-            inputs:
-              targetType: 'inline'
-              script: |
-                $smtpServer = "smtp.office365.com"
-                $smtpPort = 587
-                $smtpUser = "$(SMTP_USER)"
-                $smtpPassword = "$(SMTP_PASSWORD)"
-                $recipient = "$(SMTP_RECIPIENT)"
-                $subject = "Resultados de Pruebas Automatizadas"
-                $body = @"
-                  Hola equipo,<br><br>
-                  Se han ejecutado las pruebas automatizadas para el pipeline $(Build.DefinitionName) con el ID $(Build.BuildNumber).<br>
-                  <br> Pueden descargar el reporte de Serenity desde Azure DevOps.
-                  <br>Saludos,
-                "@
-
-                # Convertir la contraseña a un formato seguro
-                $securePassword = ConvertTo-SecureString $smtpPassword -AsPlainText -Force
-                $credential = New-Object System.Management.Automation.PSCredential($smtpUser, $securePassword)
-
-                # Validar conexión SMTP
-                Write-Host "Validando conexión SMTP..."
-                $smtp = New-Object Net.Mail.SmtpClient($smtpServer, $smtpPort)
-                $smtp.EnableSsl = $true
-                $smtp.Credentials = $credential
-
-                try {
-                    $smtp.Send($smtpUser, $recipient, "Prueba de conexión SMTP", "Este es un mensaje de prueba.")
-                    Write-Host "Conexión SMTP exitosa. Enviando correo final..."
-
-                    # Enviar correo con el informe
-                    Send-MailMessage -From $smtpUser `
-                                     -To $recipient `
-                                     -Subject $subject `
-                                     -BodyAsHtml `
-                                     -Body $body `
-                                     -SmtpServer $smtpServer `
-                                     -Port $smtpPort `
-                                     -UseSsl `
-                                     -Credential $credential
-
-                    Write-Host "Correo enviado exitosamente."
-                } catch {
-                    Write-Error "Error al conectar o enviar el correo: $_"
+#          - task: PowerShell@2
+#            displayName: 'Validar conexión SMTP y enviar correo'
+#            inputs:
+#              targetType: 'inline'
+#              script: |
+#                $smtpServer = "smtp.office365.com"
+#                $smtpPort = 587
+#                $smtpUser = "$(SMTP_USER)"
+#                $smtpPassword = "$(SMTP_PASSWORD)"
+#                $recipient = "$(SMTP_RECIPIENT)"
+#                $subject = "Resultados de Pruebas Automatizadas"
+#                $body = @"
+#                  Hola equipo,<br><br>
+#                  Se han ejecutado las pruebas automatizadas para el pipeline $(Build.DefinitionName) con el ID $(Build.BuildNumber).<br>
+#                  <br> Pueden descargar el reporte de Serenity desde Azure DevOps.
+#                  <br>Saludos,
+#                "@
+#
+#                # Convertir la contraseña a un formato seguro
+#                $securePassword = ConvertTo-SecureString $smtpPassword -AsPlainText -Force
+#                $credential = New-Object System.Management.Automation.PSCredential($smtpUser, $securePassword)
+#
+#                # Validar conexión SMTP
+#                Write-Host "Validando conexión SMTP..."
+#                $smtp = New-Object Net.Mail.SmtpClient($smtpServer, $smtpPort)
+#                $smtp.EnableSsl = $true
+#                $smtp.Credentials = $credential
+#
+#                try {
+#                    $smtp.Send($smtpUser, $recipient, "Prueba de conexión SMTP", "Este es un mensaje de prueba.")
+#                    Write-Host "Conexión SMTP exitosa. Enviando correo final..."
+#
+#                    # Enviar correo con el informe
+#                    Send-MailMessage -From $smtpUser `
+#                                     -To $recipient `
+#                                     -Subject $subject `
+#                                     -BodyAsHtml `
+#                                     -Body $body `
+#                                     -SmtpServer $smtpServer `
+#                                     -Port $smtpPort `
+#                                     -UseSsl `
+#                                     -Credential $credential
+#
+#                    Write-Host "Correo enviado exitosamente."
+#                } catch {
+#                    Write-Error "Error al conectar o enviar el correo: $_"
 
           - task: PublishBuildArtifacts@1
             inputs:
