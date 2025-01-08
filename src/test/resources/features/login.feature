@@ -34,7 +34,7 @@ Feature: Iniciar sesión en la aplicación web
 
     Examples:
       | casoPrueba | tipoDocumento | usuario | mensaje               |
-      | CP11       | DN           | 71      | No es un campo valido |
+      | CP11       | DNI           | 71      | No es un campo valido |
 
 
   @unhappy @login @esc03
