@@ -36,8 +36,8 @@ parameters:
 variables:
   SERENITY_REPORTS: '$(Build.ArtifactStagingDirectory)/serenity-reports.zip'
   CUCUMBER_REPORTS: '$(Build.ArtifactStagingDirectory)/cucumber-reports.zip'
-  SMTP_USER: 'hdalvarpa@outlook.com'
-  SMTP_PASSWORD: 'gqezkmjhvjidsoaq'
+  SMTP_USER: 'pruebascalidad.arqti@sura.pe'
+  SMTP_PASSWORD: 'M(293103312731us1'
   SMTP_RECIPIENT: 'sotomallquibrandon708@gmail.com'
 
 stages:
