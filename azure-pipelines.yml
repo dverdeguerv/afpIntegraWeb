@@ -147,6 +147,7 @@ stages:
                     Write-Host "Correo enviado exitosamente."
                 } catch {
                     Write-Error "Error al conectar o enviar el correo: $_"
+                }
 
           - task: PublishBuildArtifacts@1
             inputs:
