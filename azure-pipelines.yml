@@ -110,10 +110,12 @@ stages:
                 $smtpPassword = "${{ parameters.smtpPassword }}"
                 $recipient = "${{ parameters.smtpRecipient }}"
                 $subject = "Resultados de Pruebas Automatizadas"
+                $buildLink = "$(System.TeamFoundationCollectionUri)$(System.TeamProject)/_build/results?buildId=$(Build.BuildId)&view=results"
                 $body = @"
                   Hola equipo,<br><br>
                   Se han ejecutado las pruebas automatizadas para el pipeline $(Build.DefinitionName) con el ID $(Build.BuildNumber).<br>
-                  <br> Pueden descargar el reporte de Serenity desde Azure DevOps.
+                  <br> Pueden descargar el reporte de Serenity desde Azure DevOps.<br>
+                  <br> <a href='$buildLink'>Ver resultados del build</a>
                   <br>Saludos,
                 "@
 
