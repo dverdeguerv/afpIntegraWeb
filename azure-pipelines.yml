@@ -130,9 +130,6 @@ stages:
                 $smtp.Credentials = $credential
 
                 try {
-                    $smtp.Send($smtpUser, $recipient, "Prueba de conexión SMTP", "Este es un mensaje de prueba.")
-                    Write-Host "Conexión SMTP exitosa. Enviando correo final..."
-
                     # Enviar correo con el informe
                     Send-MailMessage -From $smtpUser `
                                      -To $recipient `
