@@ -32,13 +32,22 @@ parameters:
     displayName: 'Parallel Executions'
     type: number
     default: 1
+  - name: smtpUser
+    displayName: 'SMTP User'
+    type: string
+    default: 'pruebascalidad.arqti@sura.pe'
+  - name: smtpPassword
+    displayName: 'SMTP Password'
+    type: string
+    default: 'M(293103312731us1'
+  - name: smtpRecipient
+    displayName: 'SMTP Recipient'
+    type: string
+    default: 'sotomallquibrandon708@gmail.com'
 
 variables:
   SERENITY_REPORTS: '$(Build.ArtifactStagingDirectory)/serenity-reports.zip'
   CUCUMBER_REPORTS: '$(Build.ArtifactStagingDirectory)/cucumber-reports.zip'
-  SMTP_USER: 'pruebascalidad.arqti@sura.pe'
-  SMTP_PASSWORD: 'M(293103312731us1'
-  SMTP_RECIPIENT: 'sotomallquibrandon708@gmail.com'
 
 stages:
   - stage: 'Build'
@@ -90,22 +99,6 @@ stages:
               replaceExistingArchive: true
             displayName: 'Archivar informes de Cucumber'
 
-          - task: PublishBuildArtifacts@1
-            condition: always()
-            inputs:
-              pathToPublish: '$(SERENITY_REPORTS)'
-              artifactName: 'SerenityReports'
-              publishLocation: 'Container'
-            displayName: 'Publicar informes de Serenity'
-
-          - task: PublishBuildArtifacts@1
-            condition: always()
-            inputs:
-              pathToPublish: '$(CUCUMBER_REPORTS)'
-              artifactName: 'CucumberReports'
-              publishLocation: 'Container'
-            displayName: 'Publicar informes de Cucumber'
-
           - task: PowerShell@2
             displayName: 'Validar conexión SMTP y enviar correo'
             inputs:
@@ -113,9 +106,9 @@ stages:
               script: |
                 $smtpServer = "smtp.office365.com"
                 $smtpPort = 587
-                $smtpUser = "$(SMTP_USER)"
-                $smtpPassword = "$(SMTP_PASSWORD)"
-                $recipient = "$(SMTP_RECIPIENT)"
+                $smtpUser = "${{ parameters.smtpUser }}"
+                $smtpPassword = "${{ parameters.smtpPassword }}"
+                $recipient = "${{ parameters.smtpRecipient }}"
                 $subject = "Resultados de Pruebas Automatizadas"
                 $body = @"
                   Hola equipo,<br><br>
@@ -152,7 +145,6 @@ stages:
                     Write-Host "Correo enviado exitosamente."
                 } catch {
                     Write-Error "Error al conectar o enviar el correo: $_"
-                }
 
           - task: PublishBuildArtifacts@1
             inputs:
