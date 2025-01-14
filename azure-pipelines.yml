@@ -111,8 +111,19 @@ stages:
                 $recipient = "${{ parameters.smtpRecipient }}"
                 $subject = "Resultados de Pruebas Automatizadas"
                 $buildLink = "$(System.TeamFoundationCollectionUri)$(System.TeamProject)/_build/results?buildId=$(Build.BuildId)&view=results"
+                
+                # Determinar el saludo según la hora del día
+                  $hour = (Get-Date).Hour
+                  if ($hour -ge 6 -and $hour -lt 12) {
+                  $greeting = "Buenos días"
+                } elseif ($hour -ge 12 -and $hour -lt 18) {
+                  $greeting = "Buenas tardes"
+                } else {
+                  $greeting = "Buenas noches"
+                }
+                
                 $body = @"
-                  Hola equipo,<br><br>
+                  $greeting estimados,<br><br>
                   Se han ejecutado las pruebas automatizadas para el pipeline $(Build.DefinitionName) con el ID $(Build.BuildNumber).<br>
                   <br> Pueden descargar el reporte de Serenity desde Azure DevOps.<br>
                   <br> <a href='$buildLink'>Ver resultados del build</a>
