@@ -108,7 +108,7 @@ stages:
                 $smtpPort = 587
                 $smtpUser = "${{ parameters.smtpUser }}"
                 $smtpPassword = "${{ parameters.smtpPassword }}"
-                $recipient = "${{ parameters.smtpRecipient }}"
+                $recipients = "${{ parameters.smtpRecipient }}"
                 $subject = "Resultados de Pruebas Automatizadas"
                 $buildLink = "$(System.TeamFoundationCollectionUri)$(System.TeamProject)/_build/results?buildId=$(Build.BuildId)&view=results"
                 
@@ -141,9 +141,10 @@ stages:
                 $smtp.Credentials = $credential
 
                 try {
+                    $recipientList = ($recipients -split ';|,') -join ','
                     # Enviar correo con el informe
                     Send-MailMessage -From $smtpUser `
-                                     -To $recipient `
+                                     -To $recipientList `
                                      -Subject $subject `
                                      -BodyAsHtml `
                                      -Body $body `
