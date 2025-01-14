@@ -141,7 +141,7 @@ stages:
                 $smtp.Credentials = $credential
 
                 try {
-                    $recipientList = ($recipients -split ';|,') -join ','
+                    $recipientList = -replace ';', ',' -split ','
                     # Enviar correo con el informe
                     Send-MailMessage -From $smtpUser `
                                      -To $recipientList `
