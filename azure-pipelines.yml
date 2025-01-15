@@ -112,9 +112,13 @@ stages:
                 $subject = "Resultados de Pruebas Automatizadas"
                 $buildLink = "$(System.TeamFoundationCollectionUri)$(System.TeamProject)/_build/results?buildId=$(Build.BuildId)&view=results"
                 
-                # Determinar el saludo según la hora del día
-                  $hour = (Get-Date).Hour
-                  if ($hour -ge 6 -and $hour -lt 12) {
+                # Obtener la hora local de PE 
+                $timeZone = [System.TimeZoneInfo]::FindSystemTimeZoneById('SA Pacific Standard Time')
+                $peTime = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([System.DateTime]::UtcNow, $timeZone.Id)
+                
+                # Determinar el saludo según la hora del día en PE
+                $hour = $peTime.Hour
+                if ($hour -ge 6 -and $hour -lt 12) {
                   $greeting = "Buenos días"
                 } elseif ($hour -ge 12 -and $hour -lt 18) {
                   $greeting = "Buenas tardes"
