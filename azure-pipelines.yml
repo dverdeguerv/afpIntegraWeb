@@ -32,14 +32,6 @@ parameters:
     displayName: 'Parallel Executions'
     type: number
     default: 1
-  - name: smtpUser
-    displayName: 'SMTP User'
-    type: string
-    default: 'pruebascalidad.arqti@sura.pe'
-  - name: smtpPassword
-    displayName: 'SMTP Password'
-    type: string
-    default: 'M(293103312731us1'
   - name: smtpRecipient
     displayName: 'SMTP Recipient'
     type: string
@@ -53,7 +45,9 @@ stages:
   - stage: 'Build'
     displayName: 'Construcción'
     variables:
+      # Referencia al nuevo grupo de variables
       - group: TestBase
+      - group: Email_Settings
     jobs:
       - job: 'Build'
         displayName: 'Construcción del artefacto'
@@ -106,8 +100,8 @@ stages:
               script: |
                 $smtpServer = "smtp.office365.com"
                 $smtpPort = 587
-                $smtpUser = "${{ parameters.smtpUser }}"
-                $smtpPassword = "${{ parameters.smtpPassword }}"
+                $smtpUser = "$(smtpUser)" # Usamos las variables del grupo aquí
+                $smtpPassword = "$(smtpPassword)" # Usamos las variables del grupo aquí
                 $recipients = "${{ parameters.smtpRecipient }}"
                 $subject = "Resultados de Pruebas Automatizadas"
                 $buildLink = "$(System.TeamFoundationCollectionUri)$(System.TeamProject)/_build/results?buildId=$(Build.BuildId)&view=results"
@@ -155,7 +149,8 @@ stages:
                                      -SmtpServer $smtpServer `
                                      -Port $smtpPort `
                                      -UseSsl `
-                                     -Credential $credential
+                                     -Credential $credential `
+                                     -Encoding ([System.Text.Encoding]::UTF8)
 
                     Write-Host "Correo enviado exitosamente."
                 } catch {
