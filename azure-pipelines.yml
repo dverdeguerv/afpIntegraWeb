@@ -33,10 +33,13 @@ parameters:
     type: number
     default: 1
   - name: smtpRecipient
-    displayName: 'SMTP Recipient'
+    displayName: 'Recipients'
     type: string
     default: 'sotomallquibrandon708@gmail.com'
-
+  - name: sendEmail
+    displayName: 'Send email'
+    type: boolean
+    default: true
 variables:
   SERENITY_REPORTS: '$(Build.ArtifactStagingDirectory)/serenity-reports.zip'
   CUCUMBER_REPORTS: '$(Build.ArtifactStagingDirectory)/cucumber-reports.zip'
@@ -94,7 +97,8 @@ stages:
             displayName: 'Archivar informes de Cucumber'
 
           - task: PowerShell@2
-            displayName: 'Validar conexión SMTP y enviar correo'
+            displayName: 'Enviar reporte por correo'
+            condition: and(succeeded(), eq('${{ parameters.sendEmail }}', true))
             inputs:
               targetType: 'inline'
               script: |
