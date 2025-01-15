@@ -32,14 +32,15 @@ parameters:
     displayName: 'Parallel Executions'
     type: number
     default: 1
-  - name: smtpRecipient
-    displayName: 'Recipients'
-    type: string
-    default: 'sotomallquibrandon708@gmail.com'
   - name: sendEmail
     displayName: 'Send email'
     type: boolean
     default: true
+  - name: smtpRecipient
+    displayName: 'Recipients'
+    type: string
+    default: 'sotomallquibrandon708@gmail.com'
+
 variables:
   SERENITY_REPORTS: '$(Build.ArtifactStagingDirectory)/serenity-reports.zip'
   CUCUMBER_REPORTS: '$(Build.ArtifactStagingDirectory)/cucumber-reports.zip'
@@ -124,13 +125,54 @@ stages:
                   $greeting = "Buenas noches"
                 }
                 
-                $body = @"
-                  $greeting estimados,<br><br>
-                  Se han ejecutado las pruebas automatizadas para el pipeline $(Build.DefinitionName) con el ID $(Build.BuildNumber).<br>
-                  <br> Pueden descargar el reporte de Serenity desde Azure DevOps.<br>
-                  <br> <a href='$buildLink'>Ver resultados del build</a>
-                  <br>Saludos,
-                "@
+                # Fecha y hora actuales 
+                $currentDate = $peTime.ToString("dd 'de' MMMM 'del' yyyy",[System.Globalization.CultureInfo]::GetCultureInfo("es-PE")) 
+                $currentTime = $peTime.ToString("hh:mm tt",[System.Globalization.CultureInfo]::GetCultureInfo("es-PE"))
+  
+                # Construir el cuerpo del correo 
+  
+                $body = @" </head>
+                <body>
+                  <div>
+                  <p>$greeting estimados,</p>
+                  <p>Se han completado las pruebas automatizadas para el siguiente flujo:</p>
+                  <p><strong>LOGIN</strong></p>
+                <p>Fecha: <strong>$currentDate</strong></p>
+                <p>Hora: <strong>$currentTime</strong></p>
+                <p>Pueden descargar el reporte desde Azure DevOps haciendo clic en el siguiente enlace: <a href='$buildLink'>Ver
+                  resultados</a></p>
+                <div style="border: 1px solid #ddd; padding: 10px; margin-top: 10px;">
+                  <p>Por favor, sigue estos pasos para acceder y revisar los reportes:</p>
+                  <ol>
+                  <li>Accede a los archivos generados: <ol>
+                    <li>Haz clic en el enlace que te he enviado en este correo.</li>
+                    <li>Busca y haz clic en el enlace que dice "1 published" para ver los archivos generados.</li>
+                    </ol>
+                  </li>
+                  <li>Revisar el reporte de Serenity: <ol>
+                    <li>Abre la carpeta llamada "AllReports".</li>
+                    <li>Descarga y descomprime el archivo <strong>serenity-reports.zip</strong>.</li>
+                    <li>Abre el archivo <strong>index.html</strong> para ver el reporte.</li>
+                    </ol>
+                  </li>
+                  <li>Revisar el reporte de Cucumber: <ol>
+                    <li>Descarga y descomprime el archivo <strong>cucumber-reports.zip</strong>.</li>
+                    <li>Busca el archivo <strong>cucumber.json</strong> para métricas.</li>
+                    </ol>
+                  </li>
+                  </ol>
+                  </div>
+                  <div>
+                  <p>Información técnica:</p>
+                <p>Nombre del pipeline: <strong>$(Build.DefinitionName)</strong></p>
+                <p>ID del Build: <strong>$(Build.BuildNumber)</strong></p>
+                  </div>
+                  <p>Gracias por su atención.</p>
+                  <p>Saludos,</p>
+                  </div>
+                </body>
+                
+                </html>"@
 
                 # Convertir la contraseña a un formato seguro
                 $securePassword = ConvertTo-SecureString $smtpPassword -AsPlainText -Force
