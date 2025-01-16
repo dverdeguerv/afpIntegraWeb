@@ -114,13 +114,10 @@ stages:
                 # Obtener la hora local de PE 
                 $timeZone = [System.TimeZoneInfo]::FindSystemTimeZoneById('SA Pacific Standard Time')
                 $peTime = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([System.DateTime]::UtcNow, $timeZone.Id)
-                
-                # Fecha y hora del lanzamiento del pipeline
-                $pipelineStartDate = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([System.DateTime]::Parse("$(Build.QueuedTime)"), $timeZone.Id).ToString("dd 'de' MMMM 'del' yyyy", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE"))
-                $pipelineStartTime = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([System.DateTime]::Parse("$(Build.QueuedTime)"), $timeZone.Id).ToString("hh:mm tt", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE"))
-                
 
-  # Determinar el saludo según la hora del día en PE
+
+                
+                # Determinar el saludo según la hora del día en PE
                 $hour = $peTime.Hour
                 if ($hour -ge 6 -and $hour -lt 12) {
                   $greeting = "Buenos días"
@@ -133,6 +130,10 @@ stages:
                 # Fecha y hora actuales 
                 $currentDate = $peTime.ToString("dd 'de' MMMM 'del' yyyy", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE")) 
                 $currentTime = $peTime.ToString("hh:mm tt", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE"))
+                
+                # Fecha y hora del lanzamiento del pipeline
+                $pipelineStartDate = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([System.DateTime]::Parse("$(Build.QueuedTime)"), $timeZone.Id).ToString("dd 'de' MMMM 'del' yyyy", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE"))
+                $pipelineStartTime = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([System.DateTime]::Parse("$(Build.QueuedTime)"), $timeZone.Id).ToString("hh:mm tt", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE"))
                 
                 $body = @"
                       <p>$greeting estimado/a,</p>
