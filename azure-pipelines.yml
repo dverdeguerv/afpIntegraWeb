@@ -130,7 +130,7 @@ stages:
                 $currentTime = $peTime.ToString("hh:mm tt", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE"))
                 
                 # Leer el archivo cucumber.json
-                $cucumberReportPath = "$(Build.ArtifactStagingDirectory)/target/cucumber-reports/cucumber.json"
+                $cucumberReportPath = "target/cucumber-reports/cucumber-reports/cucumber.json"
                 $cucumberReport = Get-Content $cucumberReportPath -Raw | ConvertFrom-Json
                 
                 # Obtener los nombres de las suites y casos de prueba
