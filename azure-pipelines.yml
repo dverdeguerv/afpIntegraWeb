@@ -115,6 +115,11 @@ stages:
                 $timeZone = [System.TimeZoneInfo]::FindSystemTimeZoneById('SA Pacific Standard Time')
                 $peTime = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([System.DateTime]::UtcNow, $timeZone.Id)
                 
+                $pipelineLaunchTimeUTC = [DateTime]$(Build.QueuedTime)
+                $pipelineLaunchTimePE = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId($pipelineLaunchTimeUTC, $timeZone.Id)
+                $launchDate = $pipelineLaunchTimePE.ToString("dd 'de' MMMM 'del' yyyy", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE"))
+                $launchTime = $pipelineLaunchTimePE.ToString("hh:mm tt", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE"))
+                
                 # Determinar el saludo según la hora del día en PE
                 $hour = $peTime.Hour
                 if ($hour -ge 6 -and $hour -lt 12) {
@@ -130,43 +135,45 @@ stages:
                 $currentTime = $peTime.ToString("hh:mm tt", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE"))
                 
                 $body = @"
-                  $greeting estimados,<br><br>
-                  <p>Se han completado las pruebas automatizadas para el siguiente flujo:</p>
-                  <p><strong>LOGIN</strong></p>
-                  <p>Fecha: <strong>$currentDate</strong></p>
-                  <p>Hora: <strong>$currentTime</strong></p>
-                  <p>Pueden descargar el reporte desde Azure DevOps haciendo clic en el siguiente enlace: <a href="$buildLink">Ver resultados</a></p>
-                  <div>
-                  <p>Por favor, sigue estos pasos para acceder y revisar los reportes:</p>
-                  <ol style="list-style-type: decimal;">
-                    <li>Accede a los archivos generados:
-                      <ol style="list-style-type: lower-alpha;">
-                        <li>Haz clic en el enlace que te he enviado en este correo.</li>
-                        <li>Busca y haz clic en el enlace que dice "1 published" para ver los archivos generados.</li>
+                      <p>$greeting estimado/a,</p>
+                      <p>Le informamos que se han completado las pruebas automatizadas para el siguiente flujo:</p>
+                      <p><strong>LOGIN</strong></p>
+                      <p>Fecha de lanzamiento del pipeline: <strong>$launchDate</strong></p>
+                      <p>Hora de lanzamiento del pipeline: <strong>$launchTime</strong></p>
+                      <p>Fecha de finalización: <strong>$currentDate</strong></p>
+                      <p>Hora de finalización: <strong>$currentTime</strong></p>
+                      <p>Puede descargar el reporte desde Azure DevOps haciendo clic en el siguiente enlace: <a href="$buildLink">Ver resultados</a></p>
+                      <div>
+                      <p>Por favor, siga estos pasos para acceder y revisar los reportes:</p>
+                      <ol>
+                      <li>Acceder a los archivos generados:
+                        <ol>
+                        <li>Hacer clic en el enlace proporcionado en este correo.</li>
+                        <li>Buscar y hacer clic en "1 published" para ver los archivos generados.</li>
+                        </ol>
+                      </li>
+                      <li>Revisar el reporte de Serenity:
+                        <ol>
+                        <li>Abrir la carpeta "AllReports".</li>
+                        <li>Descargar y descomprimir <strong>serenity-reports.zip</strong>.</li>
+                        <li>Abrir <strong>index.html</strong> para ver el reporte.</li>
+                        </ol>
+                      </li>
+                      <li>Revisar el reporte de Cucumber:
+                        <ol>
+                        <li>Descargar y descomprimir <strong>cucumber-reports.zip</strong>.</li>
+                        <li>Buscar <strong>cucumber.json</strong> para métricas.</li>
+                        </ol>
+                      </li>
                       </ol>
-                    </li>
-                    <li>Revisar el reporte de Serenity:
-                      <ol style="list-style-type: lower-alpha;">
-                        <li>Abre la carpeta llamada "AllReports".</li>
-                        <li>Descarga y descomprime el archivo <strong>serenity-reports.zip</strong>.</li>
-                        <li>Abre el archivo <strong>index.html</strong> para ver el reporte.</li>
-                      </ol>
-                    </li>
-                    <li>Revisar el reporte de Cucumber:
-                      <ol style="list-style-type: lower-alpha;">
-                        <li>Descarga y descomprime el archivo <strong>cucumber-reports.zip</strong>.</li>
-                        <li>Busca el archivo <strong>cucumber.json</strong> para métricas.</li>
-                      </ol>
-                    </li>
-                  </ol>
-                  </div>
-                  <div>
-                  <p>Información técnica:</p>
-                  <p>Nombre del pipeline: <strong>$(Build.DefinitionName)</strong></p>
-                  <p>ID del Build: <strong>$(Build.BuildNumber)</strong></p>
-                  </div>
-                  <p>Gracias por su atención.</p>
-                  <p>Saludos,</p>
+                      </div>
+                      <div>
+                      <p><strong>Información técnica:</strong></p>
+                      <p>Nombre del pipeline: <strong>$(Build.DefinitionName)</strong></p>
+                      <p>ID del Build: <strong>$(Build.BuildNumber)</strong></p>
+                      </div>
+                      <p>Gracias por su atención.</p>
+                      <p>Saludos,</p>
                 "@
 
                 # Convertir la contraseña a un formato seguro
