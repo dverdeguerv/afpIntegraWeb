@@ -60,10 +60,6 @@ stages:
         strategy:
           parallel: ${{ parameters.parallelExecutions }}
         steps:
-          - script: |
-              echo "##vso[task.setvariable variable=PIPELINE_STARTTIME]$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
-              displayName: 'Capturar hora de inicio del pipeline'
-
           - task: Maven@4
             inputs:
               mavenPomFile: 'pom.xml'
@@ -133,16 +129,27 @@ stages:
                 $currentDate = $peTime.ToString("dd 'de' MMMM 'del' yyyy", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE")) 
                 $currentTime = $peTime.ToString("hh:mm tt", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE"))
                 
-                # Fecha y hora del lanzamiento del pipeline
-                $pipelineStartDate = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([System.DateTime]::Parse("$env:PIPELINE_STARTTIME"), $timeZone.Id).ToString("dd 'de' MMMM 'del' yyyy", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE"))
-                $pipelineStartTime = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([System.DateTime]::Parse("$env:PIPELINE_STARTTIME"), $timeZone.Id).ToString("hh:mm tt", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE"))
+                # Leer el archivo cucumber.json
+                $cucumberReportPath = "$(Build.ArtifactStagingDirectory)/cucumber-reports/cucumber.json"
+                $cucumberReport = Get-Content $cucumberReportPath -Raw | ConvertFrom-Json
+                
+                # Obtener los nombres de las suites y casos de prueba
+                $suites = $cucumberReport | ForEach-Object { $_.name }
+                $cases = $cucumberReport | ForEach-Object { $_.elements.name }
+                
+                <p>Suites ejecutadas:</p>
+                <ul>
+                $suites | ForEach-Object { "<li>$_</li>" }
+                </ul>
+                <p>Casos de prueba ejecutados:</p>
+                <ul>
+                $cases | ForEach-Object { "<li>$_</li>" }
+                </ul> 
                 
                 $body = @"
                       <p>$greeting estimado/a,</p>
                       <p>Le informamos que se han completado las pruebas automatizadas para el siguiente flujo:</p>
                       <p><strong>LOGIN</strong></p>
-                      <p>Fecha de inicio del pipeline: <strong>$pipelineStartDate</strong></p>
-                      <p>Hora de inicio del pipeline: <strong>$pipelineStartTime</strong></p>
                       <p>Fecha de finalización: <strong>$currentDate</strong></p>
                       <p>Hora de finalización: <strong>$currentTime</strong></p>
                       <p>Puede descargar el reporte desde Azure DevOps haciendo clic en el siguiente enlace: <a href="$buildLink">Ver resultados</a></p>
