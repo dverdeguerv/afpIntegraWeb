@@ -115,12 +115,12 @@ stages:
                 $timeZone = [System.TimeZoneInfo]::FindSystemTimeZoneById('SA Pacific Standard Time')
                 $peTime = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([System.DateTime]::UtcNow, $timeZone.Id)
                 
-                $pipelineLaunchTimeUTC = [DateTime]$(Build.QueuedTime)
-                $pipelineLaunchTimePE = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId($pipelineLaunchTimeUTC, $timeZone.Id)
-                $launchDate = $pipelineLaunchTimePE.ToString("dd 'de' MMMM 'del' yyyy", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE"))
-                $launchTime = $pipelineLaunchTimePE.ToString("hh:mm tt", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE"))
+                # Fecha y hora del lanzamiento del pipeline
+                $pipelineStartDate = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([System.DateTime]::Parse("$(Build.QueuedTime)"), $timeZone.Id).ToString("dd 'de' MMMM 'del' yyyy", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE"))
+                $pipelineStartTime = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([System.DateTime]::Parse("$(Build.QueuedTime)"), $timeZone.Id).ToString("hh:mm tt", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE"))
                 
-                # Determinar el saludo según la hora del día en PE
+
+  # Determinar el saludo según la hora del día en PE
                 $hour = $peTime.Hour
                 if ($hour -ge 6 -and $hour -lt 12) {
                   $greeting = "Buenos días"
@@ -138,8 +138,8 @@ stages:
                       <p>$greeting estimado/a,</p>
                       <p>Le informamos que se han completado las pruebas automatizadas para el siguiente flujo:</p>
                       <p><strong>LOGIN</strong></p>
-                      <p>Fecha de lanzamiento del pipeline: <strong>$launchDate</strong></p>
-                      <p>Hora de lanzamiento del pipeline: <strong>$launchTime</strong></p>
+                      <p>Fecha de inicio del pipeline: <strong>$pipelineStartDate</strong></p>
+                      <p>Hora de inicio del pipeline: <strong>$pipelineStartTime</strong></p>
                       <p>Fecha de finalización: <strong>$currentDate</strong></p>
                       <p>Hora de finalización: <strong>$currentTime</strong></p>
                       <p>Puede descargar el reporte desde Azure DevOps haciendo clic en el siguiente enlace: <a href="$buildLink">Ver resultados</a></p>
