@@ -130,17 +130,11 @@ stages:
                 # Fecha y hora actuales 
                 $currentDate = $peTime.ToString("dd 'de' MMMM 'del' yyyy", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE")) 
                 $currentTime = $peTime.ToString("hh:mm tt", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE"))
-                
-                # Fecha y hora del lanzamiento del pipeline
-                $pipelineStartDate = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([System.DateTime]::Parse("$(Build.QueuedTime)"), $timeZone.Id).ToString("dd 'de' MMMM 'del' yyyy", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE"))
-                $pipelineStartTime = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([System.DateTime]::Parse("$(Build.QueuedTime)"), $timeZone.Id).ToString("hh:mm tt", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE"))
-                
+
                 $body = @"
                       <p>$greeting estimado/a,</p>
                       <p>Le informamos que se han completado las pruebas automatizadas para el siguiente flujo:</p>
                       <p><strong>LOGIN</strong></p>
-                      <p>Fecha de inicio del pipeline: <strong>$pipelineStartDate</strong></p>
-                      <p>Hora de inicio del pipeline: <strong>$pipelineStartTime</strong></p>
                       <p>Fecha de finalización: <strong>$currentDate</strong></p>
                       <p>Hora de finalización: <strong>$currentTime</strong></p>
                       <p>Puede descargar el reporte desde Azure DevOps haciendo clic en el siguiente enlace: <a href="$buildLink">Ver resultados</a></p>
