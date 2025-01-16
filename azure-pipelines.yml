@@ -60,13 +60,10 @@ stages:
         strategy:
           parallel: ${{ parameters.parallelExecutions }}
         steps:
-          - task: PowerShell@2
-            displayName: 'Capturar fecha y hora de inicio del pipeline'
-            inputs:
-              targetType: 'inline'
-              script: |
-                $startTime = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
-                Write-Host "##vso[task.setvariable variable=PIPELINESTARTTIME]$startTime"
+          - script: |
+              echo "##vso[task.setvariable variable=PIPELINE_STARTTIME]$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+              displayName: 'Capturar hora de inicio del pipeline'
+
           - task: Maven@4
             inputs:
               mavenPomFile: 'pom.xml'
@@ -136,10 +133,9 @@ stages:
                 $currentDate = $peTime.ToString("dd 'de' MMMM 'del' yyyy", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE")) 
                 $currentTime = $peTime.ToString("hh:mm tt", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE"))
                 
-                $pipelineLaunchTimeUTC = [DateTime]$PIPELINESTARTTIME
-                $pipelineLaunchTimePE = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId($pipelineLaunchTimeUTC, $timeZone.Id)
-                $launchDate = $pipelineLaunchTimePE.ToString("dd 'de' MMMM 'del' yyyy", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE"))
-                $launchTime = $pipelineLaunchTimePE.ToString("hh:mm tt", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE"))
+                # Fecha y hora del lanzamiento del pipeline
+                $pipelineStartDate = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([System.DateTime]::Parse("$env:PIPELINE_STARTTIME"), $timeZone.Id).ToString("dd 'de' MMMM 'del' yyyy", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE"))
+                $pipelineStartTime = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([System.DateTime]::Parse("$env:PIPELINE_STARTTIME"), $timeZone.Id).ToString("hh:mm tt", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE"))
                 
                 $body = @"
                       <p>$greeting estimado/a,</p>
