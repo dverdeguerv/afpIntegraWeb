@@ -132,24 +132,28 @@ stages:
                 $cucumberReportPath = "target/cucumber-reports/cucumber.json"
                 $cucumberReport = Get-Content $cucumberReportPath -Raw | ConvertFrom-Json
                 
-                # Obtener los nombres de las suites y casos de prueba
-                $suites = $cucumberReport | ForEach-Object { $_.name }
-                $cases = $cucumberReport | ForEach-Object { $_.elements.name }
+         
+                # Obtener los nombres de los features y escenarios
+                $features = $cucumberReport | ForEach-Object { $_.name }
+                $scenarios = $cucumberReport | ForEach-Object { $_.elements | ForEach-Object { $_.name } }
                 
+                # Crear listas HTML para features y escenarios
+                $featuresList = $features | ForEach-Object { "<li>$_</li>" } -join "`n"
+                $scenariosList = $scenarios | ForEach-Object { "<li>$_</li>" } -join "`n"
                 
                 
                 $body = @"
                       <p>$greeting estimado/a,</p>
                       <p>Le informamos que se han completado las pruebas automatizadas para el siguiente flujo:</p>
                       <p><strong>LOGIN</strong></p>
-                      <p>Suites ejecutadas:</p>
+                      <p>Features ejecutados:</p>
                       <ul>
-                      $suites | ForEach-Object { "<li>$_</li>" }
+                      $featuresList
                       </ul>
-                      <p>Casos de prueba ejecutados:</p>
+                      <p>Escenarios ejecutados:</p>
                       <ul>
-                      $cases | ForEach-Object { "<li>$_</li>" }
-                      </ul> 
+                      $scenariosList
+                      </ul>
                       <p>Fecha de finalización: <strong>$currentDate</strong></p>
                       <p>Hora de finalización: <strong>$currentTime</strong></p>
                       <p>Puede descargar el reporte desde Azure DevOps haciendo clic en el siguiente enlace: <a href="$buildLink">Ver resultados</a></p>
