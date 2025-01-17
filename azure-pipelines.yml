@@ -130,9 +130,9 @@ stages:
                 
                 # Leer el archivo cucumber.json
                 $cucumberReportPath = "target/cucumber-reports/cucumber.json"
-                $cucumberReport = Get-Content $cucumberReportPath -Raw | ConvertFrom-Json
+                #$cucumberReport = Get-Content $cucumberReportPath -Raw | ConvertFrom-Json
+                $cucumberReport = Get-Content $cucumberReportPath -Raw -Encoding UTF8 | ConvertFrom-Json                
                 
-         
                 # Obtener los nombres de los features y escenarios
                 $features = $cucumberReport | ForEach-Object { $_.name }
                 $scenarios = $cucumberReport | ForEach-Object { $_.elements | ForEach-Object { $_.name } }
@@ -146,7 +146,6 @@ stages:
                 $body = @"
                       <p>$greeting estimado/a,</p>
                       <p>Le informamos que se han completado las pruebas automatizadas para el siguiente flujo:</p>
-                      <p><strong>LOGIN</strong></p>
                       <p>Features ejecutados:</p>
                       <ul>
                       $featuresList
