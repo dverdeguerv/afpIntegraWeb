@@ -138,10 +138,11 @@ stages:
                 $scenarios = $cucumberReport | ForEach-Object { $_.elements | ForEach-Object { $_.name } }
                 
                 # Crear listas HTML para features y escenarios
-                $featuresList = $features | ForEach-Object { "<li>$_</li>" } -join "`n"
-                $scenariosList = $scenarios | ForEach-Object { "<li>$_</li>" } -join "`n"
-                
-                
+                $featuresList = $features | ForEach-Object { "<li>$_</li>" }
+                $featuresList = $featuresList -join "`n"
+                $scenariosList = $scenarios | ForEach-Object { "<li>$_</li>" }
+                $scenariosList = $scenariosList -join "`n"
+
                 $body = @"
                       <p>$greeting estimado/a,</p>
                       <p>Le informamos que se han completado las pruebas automatizadas para el siguiente flujo:</p>
