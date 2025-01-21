@@ -1,4 +1,4 @@
-package tasks;
+package tasks.resetPassword;
 
 import net.serenitybdd.annotations.Step;
 import net.serenitybdd.model.environment.ConfiguredEnvironment;
@@ -6,26 +6,26 @@ import net.serenitybdd.model.environment.EnvironmentSpecificConfiguration;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.actions.Open;
+import net.serenitybdd.screenplay.actions.Switch;
 import net.thucydides.model.util.EnvironmentVariables;
 
 import static net.serenitybdd.screenplay.Tasks.instrumented;
 
 
-
-public class OpenUrl implements Task {
+public class OpenUrlOutlook implements Task {
 
     private final String url;
     private final EnvironmentVariables environmentVariables;
 
-    public OpenUrl(String url) {
+    public OpenUrlOutlook(String url) {
         this.url = url;
         this.environmentVariables = ConfiguredEnvironment.getEnvironmentVariables();
 
     }
 
-    public static Task loginAFP() {
-        String url = "login.url";
-        return instrumented(OpenUrl.class, url);
+    public static Task loginOutlook() {
+        String url = "outlook.url";
+        return instrumented(OpenUrlOutlook.class, url);
     }
 
 
@@ -38,7 +38,9 @@ public class OpenUrl implements Task {
         if (targetUrl == null) {
             throw new IllegalArgumentException("URL not found in environment variables: " + url);
         } else {
-            actor.attemptsTo(Open.url(targetUrl));
+            actor.attemptsTo(
+                    Switch.toNewWindow(),
+                    Open.url(targetUrl));
         }
     }
 }

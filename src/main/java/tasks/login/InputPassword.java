@@ -1,4 +1,4 @@
-package tasks;
+package tasks.login;
 
 
 import net.serenitybdd.screenplay.Actor;
@@ -7,8 +7,6 @@ import net.serenitybdd.screenplay.actions.Enter;
 import net.serenitybdd.screenplay.matchers.WebElementStateMatchers;
 import net.serenitybdd.screenplay.waits.WaitUntil;
 import ui.CookiesPage;
-
-import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isVisible;
 
 public class InputPassword implements Task {
     private final String enterPassword;

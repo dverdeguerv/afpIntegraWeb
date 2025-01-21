@@ -1,4 +1,4 @@
-package tasks;
+package tasks.login;
 
 
 import net.serenitybdd.screenplay.Actor;

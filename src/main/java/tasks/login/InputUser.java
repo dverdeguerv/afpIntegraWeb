@@ -1,4 +1,4 @@
-package tasks;
+package tasks.login;
 
 
 
@@ -11,9 +11,6 @@ import net.serenitybdd.screenplay.actions.Enter;
 import net.serenitybdd.screenplay.matchers.WebElementStateMatchers;
 import net.serenitybdd.screenplay.waits.WaitUntil;
 import ui.CookiesPage;
-
-import static net.serenitybdd.screenplay.Tasks.instrumented;
-import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isVisible;
 
 public class InputUser implements Task {
     private final String enterUser;

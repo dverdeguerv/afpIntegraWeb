@@ -1,0 +1,19 @@
+package ui;
+
+
+import net.serenitybdd.core.annotations.findby.By;
+import net.serenitybdd.screenplay.targets.Target;
+
+public class ResetPasswordPage {
+    public static final Target BTN_RECOVER_PASSWORD = Target.the("Hacer el click en el Botón ¿Olvidé mi Contraseña?")
+            .located(By.xpath("(//*[@class='i-text-aqua i-cursor-pointer i-small-medium'])[1]"));
+    public static final Target MESSAGE_EMAIL_VERIFICATION = Target.the("Mensaje de Verificación del Correo de Electrónico")
+            .located(By.cssSelector(".i-spacing-4x i-body i-text-white"));
+    public static final Target INP_EMAIL_USER = Target.the("Ingresar el usuario del correo")
+            .located(By.id("i0116"));
+    public static final Target NEXT_BUTTON = Target.the("Click on the login button")
+            .located(By.xpath("//*[@type='submit']"));
+    public static final Target INP_PASSWORD_USER = Target.the("Enter Password Email Outlook")
+            .located(By.id("i0118"));
+
+}

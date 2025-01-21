@@ -1,0 +1,64 @@
+package com.sura.web.stepdefinitions;
+
+import io.cucumber.java.en.And;
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import questions.LoginQuestions;
+import questions.ResetPasswordQuestions;
+import tasks.*;
+import tasks.login.ButtonEnter;
+import tasks.login.OpenUrl;
+import tasks.resetPassword.*;
+
+import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
+import static net.serenitybdd.screenplay.actors.OnStage.theActorCalled;
+import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
+import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.equalTo;
+
+public class ResetPasswordStepDefinitions {
+
+
+
+
+    @When("el usuario selecciona la opción de ¿Olvidaste tu contraseña?")
+    public void elUsuarioSeleccionaLaOpciónDe() {
+        theActorInTheSpotlight().attemptsTo(new ButonResetPassword());
+    }
+
+
+    @And("el usuario envía el mensaje de verificación al correo electrónico")
+    public void elUsuarioHaceClicEnElBotónDeContinuar() {
+        theActorInTheSpotlight().attemptsTo(new ButtonEnter());
+        theActorInTheSpotlight().attemptsTo(new ButtonEnter());
+    }
+
+
+    @Then("el usuario debería ver el mensaje de confirmación {string}")
+    public void elUsuarioDeberíaVerElMensajeDeConfirmación(String message) {
+        theActorInTheSpotlight().should(seeThat(ResetPasswordQuestions.ValidateMessageConfirmation(), equalTo(message)));
+    }
+
+    @When("el usuario abre el enlace en su correo")
+    public void elUsuarioAbreElEnlaceEnSuCorreo() {
+        theActorInTheSpotlight().wasAbleTo(OpenUrlOutlook.loginOutlook());
+    }
+
+    @And("el usuario ingresa el usuario {string} del correo")
+    public void elUsuarioIngresaElUsuarioDelCorreo(String userEmail) {
+        theActorInTheSpotlight().attemptsTo(InputUserEmail.withData(userEmail));
+    }
+
+    @And("el usuario hace clic en el siguiente botón")
+    public void elUsuarioHaceClicEnElSiguienteBotón() {
+        theActorInTheSpotlight().attemptsTo(new ButtonNext());
+    }
+
+    @And("el usuario ingresa la contraseña {string} del correo")
+    public void elUsuarioIngresaLaContraseñaDelCorreo(String passwordEmail) {
+        theActorInTheSpotlight().attemptsTo(InputPasswordEmail.withData(passwordEmail));
+    }
+
+
+}
