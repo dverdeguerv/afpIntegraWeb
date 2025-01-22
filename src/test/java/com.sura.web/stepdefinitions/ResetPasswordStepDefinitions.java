@@ -1,20 +1,14 @@
 package com.sura.web.stepdefinitions;
 
 import io.cucumber.java.en.And;
-import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import questions.LoginQuestions;
 import questions.ResetPasswordQuestions;
-import tasks.*;
 import tasks.login.ButtonEnter;
-import tasks.login.OpenUrl;
 import tasks.resetPassword.*;
 
 import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
-import static net.serenitybdd.screenplay.actors.OnStage.theActorCalled;
 import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
-import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.equalTo;
 
 public class ResetPasswordStepDefinitions {
@@ -24,7 +18,7 @@ public class ResetPasswordStepDefinitions {
 
     @When("el usuario selecciona la opción de ¿Olvidaste tu contraseña?")
     public void elUsuarioSeleccionaLaOpciónDe() {
-        theActorInTheSpotlight().attemptsTo(new ButonResetPassword());
+        theActorInTheSpotlight().attemptsTo(new ButtonResetPassword());
     }
 
 
@@ -77,5 +71,11 @@ public class ResetPasswordStepDefinitions {
     @And("el usuario ingresa una nueva contraseña {string}")
     public void elUsuarioIngresaUnaNuevaContraseña(String newPassword) {
         theActorInTheSpotlight().attemptsTo(InputNewPassword.withData(newPassword));
+    }
+
+    @Then("el usuario debería ver el mensaje de verificación {string}")
+    public void elUsuarioDeberíaVerElMensajeDeVerificación(String messageVerificationEmail) {
+        theActorInTheSpotlight().should(seeThat(ResetPasswordQuestions.ValidateMessageConfirmationEmail(), equalTo(messageVerificationEmail)));
+        theActorInTheSpotlight().attemptsTo(new ButtonUnderStood());
     }
 }

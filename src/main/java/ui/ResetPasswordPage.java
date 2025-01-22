@@ -27,4 +27,10 @@ public class ResetPasswordPage {
             .located(By.cssSelector("ms-outlook-linkify"));
     public static final Target INP_NEW_PASSWORD = Target.the("Ingresa la nueva Contraseña")
             .located(By.id("inpNewPassword"));
+    public static final Target MESSAGE_HAPPY_VERIFICATION_EMAIL = Target.the("Mensaje de verificación del cambio de contraseña exitoso")
+            .located(By.cssSelector("i-body-medium i-text-blue"));
+    public static final Target BTN_UNDERSTOOD = Target.the("Mensaje de verificación del cambio de contraseña exitoso")
+            .located(By.xpath("//a[@href= '/']"));
+
 }
+

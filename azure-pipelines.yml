@@ -5,7 +5,7 @@ parameters:
   - name: tags
     displayName: 'Tags'
     type: string
-    default: '@esc02'
+    default: '@esc01resetPassword'
   - name: environment
     displayName: 'Environment'
     type: string
@@ -35,7 +35,7 @@ parameters:
   - name: sendEmail
     displayName: 'Send email'
     type: boolean
-    default: true
+    default: false
 
 variables:
   SERENITY_REPORTS: '$(Build.ArtifactStagingDirectory)/serenity-reports.zip'

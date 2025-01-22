@@ -6,10 +6,9 @@ import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.actions.Click;
 import net.serenitybdd.screenplay.matchers.WebElementStateMatchers;
 import net.serenitybdd.screenplay.waits.WaitUntil;
-import ui.CookiesPage;
 import ui.ResetPasswordPage;
 
-public class ButonResetPassword implements Task {
+public class ButtonResetPassword implements Task {
 
 
     public <T extends Actor> void performAs(T actor) {

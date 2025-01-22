@@ -10,5 +10,7 @@ public class ResetPasswordQuestions {
         return actor -> ResetPasswordPage.MESSAGE_EMAIL_VERIFICATION.resolveFor(actor).waitUntilVisible().getText().trim();
     }
 
-
+    public static Question<String> ValidateMessageConfirmationEmail() {
+        return actor -> ResetPasswordPage.MESSAGE_HAPPY_VERIFICATION_EMAIL.resolveFor(actor).waitUntilVisible().getText().trim();
+    }
 }
