@@ -17,4 +17,14 @@ public class ResetPasswordPage {
             .located(By.id("i0118"));
     public static final Target BTN_YES_NOT_OPTION = Target.the("Click en el botón '{0}' recordar sesión")
             .locatedBy("//input[@value='{0}']");
+    public static final Target INP_SEARCH_TITLE = Target.the("Buscar el correo para cambiar la contraseña")
+            .located(By.id("topSearchInput"));
+    public static final Target BTN_SEARCH = Target.the("Hacer click en el boton buscar")
+            .located(By.xpath("//*[@title = 'Buscar']"));
+    public static final Target SELECT_FIRST_EMAIL = Target.the("Seleciona el correo mas reciente")
+            .locatedBy("(//*[@class = 'jGG6V'])[1]");
+    public static final Target CLICK_URL_CHOOSE = Target.the("Hace click en la URL")
+            .located(By.cssSelector("ms-outlook-linkify"));
+    public static final Target INP_NEW_PASSWORD = Target.the("Ingresa la nueva Contraseña")
+            .located(By.id("inpNewPassword"));
 }

@@ -14,6 +14,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     And   el usuario ingresa la contraseña "<contraseñaOutlook>" del correo
     And   el usuario hace clic en el siguiente botón
     And   el usuario "Si" desea recordar la sesión
+    And   el usuario busca el correo "AFP Integra - Generación de contraseña"
     And   el usuario ingresa una nueva contraseña "<nuevaContraseña>"
     And   el usuario confirma la nueva contraseña "<nuevaContraseña>"
     And   el usuario hace clic en el botón de "Cambiar contraseña"
@@ -26,8 +27,8 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     Then  el usuario debería ver el mensaje de "<mensaje>"
 
     Examples:
-      | casoPrueba | tipoDocumento | usuario    | usuarioOutlook               | contraseñaOutlook | nuevaContraseña | mensaje                         |
-      | CP01       | DNI           | 72159283   | pruebascalidad.arqti@sura.pe | M(293103312731us  | Cercania2025    | Bienvenido a tu Agencia Digital |
+      | casoPrueba | tipoDocumento | usuario  | usuarioOutlook               | contraseñaOutlook | nuevaContraseña | mensaje                         |
+      | CP01       | DNI           | 72159283 | pruebascalidad.arqti@sura.pe | Cercania2025      | Cercania2025    | Bienvenido a tu Agencia Digital |
 #      | CP02       | CE            | 001108718  | pruebascalidad.arqti@sura.pe | M(293103312731us  | NuevaClave2025  | Bienvenido a tu Agencia Digital |
 #      | CP03       | PAS           | D588394    | pruebascalidad.arqti@sura.pe | M(293103312731us  | NuevaClave2025  | Bienvenido a tu Agencia Digital |
 #      | CP04       | PTP           | 85808405   | pruebascalidad.arqti@sura.pe | M(293103312731us  | NuevaClave2025  | Bienvenido a tu Agencia Digital |

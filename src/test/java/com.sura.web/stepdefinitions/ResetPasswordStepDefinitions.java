@@ -65,4 +65,17 @@ public class ResetPasswordStepDefinitions {
     public void elUsuarioDeseaRecordarLaSesión(String opcion) {
         theActorInTheSpotlight().attemptsTo(ButtonYesNotSession.withData(opcion));
     }
+
+    @And("el usuario busca el correo {string}")
+    public void elUsuarioBuscaElCorreo(String titleEmail) {
+        theActorInTheSpotlight().attemptsTo(InputSearchEmail.withData(titleEmail));
+        theActorInTheSpotlight().attemptsTo(new ButtonSearch());
+        theActorInTheSpotlight().attemptsTo(new ClickLinkChoose());
+        theActorInTheSpotlight().attemptsTo(new ButtonNext());
+    }
+
+    @And("el usuario ingresa una nueva contraseña {string}")
+    public void elUsuarioIngresaUnaNuevaContraseña(String newPassword) {
+        theActorInTheSpotlight().attemptsTo(InputNewPassword.withData(newPassword));
+    }
 }
