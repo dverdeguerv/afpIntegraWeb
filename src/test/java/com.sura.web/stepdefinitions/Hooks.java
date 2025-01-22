@@ -12,7 +12,7 @@ import static drivers.AWSDeviceFarmDriverFactory.createRemoteDriver;
 
 public class Hooks {
     private static final EnvironmentVariables environmentVariables = ConfiguredEnvironment.getEnvironmentVariables();
-    //private static final String BROWSER_DRIVER = environmentVariables.getProperty("webdriver.driver");
+   // private static final String BROWSER_DRIVER = environmentVariables.getProperty("webdriver.driver");
     private static final String BROWSER = environmentVariables.getProperty("browser");
 
     @Before

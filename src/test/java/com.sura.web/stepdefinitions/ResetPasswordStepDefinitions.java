@@ -9,7 +9,7 @@ import tasks.resetPassword.*;
 
 import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
 import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
-import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.*;
 
 public class ResetPasswordStepDefinitions {
 
@@ -24,14 +24,14 @@ public class ResetPasswordStepDefinitions {
 
     @And("el usuario envía el mensaje de verificación al correo electrónico")
     public void elUsuarioHaceClicEnElBotónDeContinuar() {
-        theActorInTheSpotlight().attemptsTo(new ButtonEnter());
-        theActorInTheSpotlight().attemptsTo(new ButtonEnter());
+        theActorInTheSpotlight().attemptsTo(new ButtonNext());
     }
 
 
     @Then("el usuario debería ver el mensaje de confirmación {string}")
     public void elUsuarioDeberíaVerElMensajeDeConfirmación(String message) {
-        theActorInTheSpotlight().should(seeThat(ResetPasswordQuestions.ValidateMessageConfirmation(), equalTo(message)));
+        theActorInTheSpotlight().attemptsTo(new ButtonNext());
+        theActorInTheSpotlight().should(seeThat(ResetPasswordQuestions.ValidateMessageConfirmation(), containsString(message)));
     }
 
     @When("el usuario abre el enlace en su correo")

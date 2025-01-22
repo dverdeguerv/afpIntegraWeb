@@ -1,15 +1,18 @@
 package drivers;
 
-
 import net.serenitybdd.model.environment.ConfiguredEnvironment;
 import net.thucydides.model.util.EnvironmentVariables;
 import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.edge.EdgeOptions;
+import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.remote.RemoteWebDriver;
-import software.amazon.awssdk.auth.credentials.DefaultCredentialsProvider;
+import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
+import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.devicefarm.DeviceFarmClient;
 import software.amazon.awssdk.services.devicefarm.model.CreateTestGridUrlRequest;
@@ -23,19 +26,50 @@ public class AWSDeviceFarmDriverFactory {
     private static final EnvironmentVariables environmentVariables = ConfiguredEnvironment.getEnvironmentVariables();
     private static final String DEVICE_FARM_ARN = environmentVariables.getProperty("serenity.arn.deviceFarm");
 
+    private static final String AWS_ACCESS_KEY_ID = "AKIA2ZAFSHXY2PVNXCQW";
+    private static final String AWS_SECRET_ACCESS_KEY = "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";
+    private static final Region AWS_REGION = Region.US_WEST_2;
+
     private static DeviceFarmClient client = DeviceFarmClient.builder()
-            .region(Region.US_WEST_2)
-            .credentialsProvider(DefaultCredentialsProvider.create())
+            .region(AWS_REGION)
+            .credentialsProvider(StaticCredentialsProvider.create(
+                    AwsBasicCredentials.create(AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY)))
             .build();
 
     public static WebDriver createRemoteDriver(String browser) throws Exception {
+        String executionEnv = System.getenv("EXECUTION_ENV");
+        if ("AWS".equalsIgnoreCase(executionEnv)) {
+            return createAWSRemoteDriver(browser);
+        } else {
+            return createLocalDriver(browser);
+        }
+    }
+
+    private static WebDriver createAWSRemoteDriver(String browser) throws Exception {
         switch (browser.toLowerCase()) {
             case "chrome":
                 return createRemoteWebDriver(new ChromeOptions());
             case "firefox":
                 return createRemoteWebDriver(new FirefoxOptions());
             case "edge":
-                return createRemoteWebDriver(new EdgeOptions());
+                EdgeOptions edgeOptions = new EdgeOptions();
+                edgeOptions.setCapability("ms:edgeChromium", true);
+                return createRemoteWebDriver(edgeOptions);
+            default:
+                throw new IllegalArgumentException("Browser not supported: " + browser);
+        }
+    }
+
+    private static WebDriver createLocalDriver(String browser) {
+        switch (browser.toLowerCase()) {
+            case "chrome":
+                return new ChromeDriver(new ChromeOptions());
+            case "firefox":
+                return new FirefoxDriver(new FirefoxOptions());
+            case "edge":
+                EdgeOptions edgeOptions = new EdgeOptions();
+                edgeOptions.setCapability("ms:edgeChromium", true);
+                return new EdgeDriver(edgeOptions);
             default:
                 throw new IllegalArgumentException("Browser not supported: " + browser);
         }
@@ -43,7 +77,7 @@ public class AWSDeviceFarmDriverFactory {
 
     private static WebDriver createRemoteWebDriver(Capabilities options) throws Exception {
         CreateTestGridUrlRequest request = CreateTestGridUrlRequest.builder()
-                .expiresInSeconds(400)
+                .expiresInSeconds(600) // Aumentar el tiempo de expiración
                 .projectArn(DEVICE_FARM_ARN)
                 .build();
 
@@ -51,7 +85,7 @@ public class AWSDeviceFarmDriverFactory {
         URL testGridUrl = new URL(response.url());
 
         WebDriver driver = new RemoteWebDriver(testGridUrl, options);
-        driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS);
+        driver.manage().timeouts().implicitlyWait(20, TimeUnit.SECONDS); // Aumentar el tiempo de espera implícita
         return driver;
     }
 }

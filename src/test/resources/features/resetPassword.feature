@@ -29,8 +29,8 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
 #      | CP01       | DNI           | 72159283 | pruebascalidad.arqti@sura.pe | Cercania2027      | Cercania2025    | Bienvenido a tu Agencia Digital | Cercania2027 |
 #      | CP02       | CE            | 001108718  | pruebascalidad.arqti@sura.pe | M(293103312731us  | NuevaClave2025  | Bienvenido a tu Agencia Digital |
 #      | CP03       | PAS           | D588394    | pruebascalidad.arqti@sura.pe | M(293103312731us  | NuevaClave2025  | Bienvenido a tu Agencia Digital |
-      | CP04       | PTP           | 85808405 | pruebascalidad.arqti@sura.pe | c6KJBv4zB0        | NuevaClave2025  | Bienvenido a tu Agencia Digital | NuevaClave2025 |
-#      | CP05       | CRE           | 09783628   | pruebascalidad.arqti@sura.pe | M(293103312731us  | NuevaClave2025  | Bienvenida a tu Agencia Digital |
+#      | CP04       | PTP           | 85808405 | pruebascalidad.arqti@sura.pe | c6KJBv4zB0        | NuevaClave2025  | Bienvenido a tu Agencia Digital | NuevaClave2025 |
+      | CP05       | CRE           | 09783628   | pruebascalidad.arqti@sura.pe | c6KJBv4zB0  | NuevaClave2025  | Bienvenida a tu Agencia Digital |NuevaClave2025|
 #      | CP06       | CIE           | 0962710232 | pruebascalidad.arqti@sura.pe | M(293103312731us  | NuevaClave2025  | Bienvenida a tu Agencia Digital |
 #      | CP07       | CSR           | 742402050  | pruebascalidad.arqti@sura.pe | M(293103312731us  | NuevaClave2025  | Bienvenido a tu Agencia Digital |
 #      | CP08       | CPP           | 1234567890 | pruebascalidad.arqti@sura.pe | M(293103312731us  | NuevaClave2025  | Bienvenido a tu Agencia Digital |

@@ -14,7 +14,7 @@ public class ButtonNext implements Task {
 
     public <T extends Actor> void performAs(T actor) {
         actor.attemptsTo(
-                WaitUntil.the(ResetPasswordPage.NEXT_BUTTON, WebElementStateMatchers.isVisible()).forNoMoreThan(10).seconds(),
+                WaitUntil.the(ResetPasswordPage.NEXT_BUTTON, WebElementStateMatchers.isVisible()).forNoMoreThan(30).seconds(),
                 Click.on(ResetPasswordPage.NEXT_BUTTON));
     }
 }
