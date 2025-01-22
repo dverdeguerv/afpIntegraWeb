@@ -30,8 +30,8 @@ public class ResetPasswordStepDefinitions {
 
     @Then("el usuario debería ver el mensaje de confirmación {string}")
     public void elUsuarioDeberíaVerElMensajeDeConfirmación(String message) {
-        theActorInTheSpotlight().attemptsTo(new ButtonNext());
-        theActorInTheSpotlight().should(seeThat(ResetPasswordQuestions.ValidateMessageConfirmation(), containsString(message)));
+        theActorInTheSpotlight().attemptsTo(new ButtonNext()); //Bien
+        theActorInTheSpotlight().should(seeThat(ResetPasswordQuestions.ValidateMessageConfirmation(), containsString(message))); // B
     }
 
     @When("el usuario abre el enlace en su correo")

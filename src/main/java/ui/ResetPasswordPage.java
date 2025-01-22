@@ -11,7 +11,7 @@ public class ResetPasswordPage {
             .located(By.cssSelector(".i-spacing-4x i-body i-text-white"));
     public static final Target INP_EMAIL_USER = Target.the("Ingresar el usuario del correo")
             .located(By.id("i0116"));
-    public static final Target NEXT_BUTTON = Target.the("Click on the login button")
+    public static final Target NEXT_BUTTON = Target.the("next button")
             .located(By.xpath("//*[@type='submit']"));
     public static final Target INP_PASSWORD_USER = Target.the("Enter Password Email Outlook")
             .located(By.id("i0118"));

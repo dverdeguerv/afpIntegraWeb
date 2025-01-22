@@ -13,7 +13,7 @@ public class ButtonResetPassword implements Task {
 
     public <T extends Actor> void performAs(T actor) {
         actor.attemptsTo(
-                WaitUntil.the(ResetPasswordPage.BTN_RECOVER_PASSWORD, WebElementStateMatchers.isVisible()).forNoMoreThan(20).seconds(),
+                WaitUntil.the(ResetPasswordPage.BTN_RECOVER_PASSWORD, WebElementStateMatchers.isVisible()).forNoMoreThan(10).seconds(),
                 Click.on(ResetPasswordPage.BTN_RECOVER_PASSWORD));
     }
 }
