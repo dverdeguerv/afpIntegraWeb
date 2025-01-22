@@ -36,10 +36,6 @@ parameters:
     displayName: 'Send email'
     type: boolean
     default: true
-  - name: smtpRecipient
-    displayName: 'Recipients'
-    type: string
-    default: 'heberdv.96@gmail.com;hdalvarpa@gmail.com;proveedorheber.alvarez@sura.pe'
 
 variables:
   SERENITY_REPORTS: '$(Build.ArtifactStagingDirectory)/serenity-reports.zip'
@@ -51,6 +47,7 @@ stages:
     variables:
       - group: TestBase
       - group: Email_Settings
+      - group: Email_Recipients
     jobs:
       - job: 'Build'
         displayName: 'Construcción del artefacto'
@@ -106,7 +103,7 @@ stages:
                 $smtpPort = 587
                 $smtpUser = "$(smtpUser)" # Usamos las variables del grupo aquí
                 $smtpPassword = "$(smtpPassword)" # Usamos las variables del grupo aquí
-                $recipients = "${{ parameters.smtpRecipient }}"
+                $recipients = "$(smtpRecipients)" # Usamos las variables del grupo aquí
                 $subject = "Resultados de Pruebas Automatizadas"
                 $buildLink = "$(System.TeamFoundationCollectionUri)$(System.TeamProject)/_build/results?buildId=$(Build.BuildId)&view=results"
                 
