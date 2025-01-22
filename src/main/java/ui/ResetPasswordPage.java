@@ -15,5 +15,6 @@ public class ResetPasswordPage {
             .located(By.xpath("//*[@type='submit']"));
     public static final Target INP_PASSWORD_USER = Target.the("Enter Password Email Outlook")
             .located(By.id("i0118"));
-
+    public static final Target BTN_YES_NOT_OPTION = Target.the("Click en el botón '{0}' recordar sesión")
+            .locatedBy("//input[@value='{0}']");
 }

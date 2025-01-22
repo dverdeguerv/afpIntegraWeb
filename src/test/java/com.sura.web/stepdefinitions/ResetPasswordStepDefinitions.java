@@ -61,4 +61,8 @@ public class ResetPasswordStepDefinitions {
     }
 
 
+    @And("el usuario {string} desea recordar la sesión")
+    public void elUsuarioDeseaRecordarLaSesión(String opcion) {
+        theActorInTheSpotlight().attemptsTo(ButtonYesNotSession.withData(opcion));
+    }
 }
