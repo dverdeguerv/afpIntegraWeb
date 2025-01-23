@@ -22,7 +22,7 @@ public class ButtonYesNotSession implements Task {
     }
 
     public static Performable withData(String option) {
-        return Tasks.instrumented(InputUser.class, option);
+        return Tasks.instrumented(ButtonYesNotSession.class, option);
     }
 
     @Override
