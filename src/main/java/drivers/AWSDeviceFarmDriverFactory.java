@@ -48,12 +48,17 @@ public class AWSDeviceFarmDriverFactory {
     private static WebDriver createAWSRemoteDriver(String browser) throws Exception {
         switch (browser.toLowerCase()) {
             case "chrome":
-                return createRemoteWebDriver(new ChromeOptions());
+                ChromeOptions chromeOptions = new ChromeOptions();
+                chromeOptions.addArguments("--start-maximized");
+                return createRemoteWebDriver(chromeOptions);
             case "firefox":
-                return createRemoteWebDriver(new FirefoxOptions());
+                FirefoxOptions firefoxOptions = new FirefoxOptions();
+                firefoxOptions.addArguments("--start-maximized");
+                return createRemoteWebDriver(firefoxOptions);
             case "edge":
                 EdgeOptions edgeOptions = new EdgeOptions();
                 edgeOptions.setCapability("ms:edgeChromium", true);
+                edgeOptions.addArguments("--start-maximized");
                 return createRemoteWebDriver(edgeOptions);
             default:
                 throw new IllegalArgumentException("Browser not supported: " + browser);
@@ -63,12 +68,17 @@ public class AWSDeviceFarmDriverFactory {
     private static WebDriver createLocalDriver(String browser) {
         switch (browser.toLowerCase()) {
             case "chrome":
-                return new ChromeDriver(new ChromeOptions());
+                ChromeOptions chromeOptions = new ChromeOptions();
+                chromeOptions.addArguments("--start-maximized");
+                return new ChromeDriver(chromeOptions);
             case "firefox":
-                return new FirefoxDriver(new FirefoxOptions());
+                FirefoxOptions firefoxOptions = new FirefoxOptions();
+                firefoxOptions.addArguments("--start-maximized");
+                return new FirefoxDriver(firefoxOptions);
             case "edge":
                 EdgeOptions edgeOptions = new EdgeOptions();
                 edgeOptions.setCapability("ms:edgeChromium", true);
+                edgeOptions.addArguments("--start-maximized");
                 return new EdgeDriver(edgeOptions);
             default:
                 throw new IllegalArgumentException("Browser not supported: " + browser);

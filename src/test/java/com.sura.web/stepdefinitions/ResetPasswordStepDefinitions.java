@@ -69,6 +69,7 @@ public class ResetPasswordStepDefinitions {
         theActorInTheSpotlight().attemptsTo(InputSearchEmail.withData(titleEmail));
         theActorInTheSpotlight().attemptsTo(new ButtonSearch());
         theActorInTheSpotlight().attemptsTo(new SelectFirstEmail());
+    // theActorInTheSpotlight().attemptsTo(new ButtonShowContent());
         theActorInTheSpotlight().attemptsTo(new ClickLinkChoose());
         theActorInTheSpotlight().attemptsTo(new ButtonNext());
     }

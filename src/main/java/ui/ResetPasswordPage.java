@@ -26,13 +26,16 @@ public class ResetPasswordPage {
     public static final Target SELECT_FIRST_EMAIL = Target.the("Seleciona el correo mas reciente")
             .locatedBy("(//div[@role='listbox']//div[@role='group'])[1]");
     public static final Target CLICK_URL_CHOOSE = Target.the("Hace click en la URL")
-            .located(By.cssSelector("ms-outlook-linkify"));
+            .located(By.xpath("//*[@class = 'ms-outlook-linkify']/.."));
     public static final Target INP_NEW_PASSWORD = Target.the("Ingresa la nueva Contraseña")
             .located(By.id("inpNewPassword"));
     public static final Target MESSAGE_HAPPY_VERIFICATION_EMAIL = Target.the("Mensaje de verificación del cambio de contraseña exitoso")
             .located(By.cssSelector("i-body-medium i-text-blue"));
     public static final Target BTN_UNDERSTOOD = Target.the("Mensaje de verificación del cambio de contraseña exitoso")
             .located(By.xpath("//a[@href= '/']"));
-
+    public static final Target BTN_SHOW_CONTENT = Target.the("Boton de mostrar contenido")
+            .located(By.xpath("//*[contains(text(), 'Mostrar contenido bloqueado')]"));
+    public static final Target IMG_LINK_URL = Target.the("Click en la imagen de ingresa aqui")
+            .located(By.xpath("(//*[@data-imagetype])[2]"));
 }
 
