@@ -25,13 +25,17 @@ public class ResetPasswordStepDefinitions {
     @And("el usuario envía el mensaje de verificación al correo electrónico")
     public void elUsuarioHaceClicEnElBotónDeContinuar() {
         theActorInTheSpotlight().attemptsTo(new ButtonNext());
-    }
 
+    }
+    @And("el usuario hace click en el boton {string}")
+    public void elUsuarioHaceClickEnElBoton(String text) {
+        theActorInTheSpotlight().attemptsTo(ButtonSendEmail.withData(text));
+    }
 
     @Then("el usuario debería ver el mensaje de confirmación {string}")
     public void elUsuarioDeberíaVerElMensajeDeConfirmación(String message) {
-        theActorInTheSpotlight().attemptsTo(new ButtonNext()); //Bien
-        theActorInTheSpotlight().should(seeThat(ResetPasswordQuestions.ValidateMessageConfirmation(), containsString(message))); // B
+         //Bien
+        theActorInTheSpotlight().should(seeThat(ResetPasswordQuestions.ValidateMessageConfirmation(), containsString(message.trim())));
     }
 
     @When("el usuario abre el enlace en su correo")
@@ -78,4 +82,6 @@ public class ResetPasswordStepDefinitions {
         theActorInTheSpotlight().should(seeThat(ResetPasswordQuestions.ValidateMessageConfirmationEmail(), equalTo(messageVerificationEmail)));
         theActorInTheSpotlight().attemptsTo(new ButtonUnderStood());
     }
+
+
 }
