@@ -9,6 +9,8 @@ import net.serenitybdd.screenplay.waits.WaitUntil;
 import net.serenitybdd.screenplay.matchers.WebElementStateMatchers;
 import ui.ResetPasswordPage;
 
+import java.util.NoSuchElementException;
+
 
 public class ButtonShowContent implements Task {
 
@@ -19,12 +21,9 @@ public class ButtonShowContent implements Task {
     @Override
     @Step("Hacer clic en el botón Show Content si existe")
     public <T extends Actor> void performAs(T actor) {
-        actor.attemptsTo(
-                Check.whether(ResetPasswordPage.BTN_SHOW_CONTENT.resolveFor(actor).isVisible())
-                        .andIfSo(
-                                WaitUntil.the(ResetPasswordPage.BTN_SHOW_CONTENT, WebElementStateMatchers.isVisible()).forNoMoreThan(10).seconds(),
-                                Click.on(ResetPasswordPage.BTN_SHOW_CONTENT)
-                        )
-        );
+        if(ResetPasswordPage.BTN_SHOW_CONTENT.resolveFor(actor).isVisible()){
+                actor.attemptsTo( WaitUntil.the(ResetPasswordPage.BTN_SHOW_CONTENT, WebElementStateMatchers.isVisible()).forNoMoreThan(10).seconds(),
+                Click.on(ResetPasswordPage.BTN_SHOW_CONTENT));
+        }
     }
 }
