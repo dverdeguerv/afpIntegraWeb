@@ -71,7 +71,10 @@ public class ResetPasswordStepDefinitions {
         theActorInTheSpotlight().attemptsTo(new SelectFirstEmail());
     // theActorInTheSpotlight().attemptsTo(new ButtonShowContent());
         theActorInTheSpotlight().attemptsTo(new ClickLinkChoose());
-        theActorInTheSpotlight().attemptsTo(new ButtonNext());
+
+        theActorInTheSpotlight().attemptsTo(SwitchToNewTab.now());
+
+        theActorInTheSpotlight().attemptsTo(new ButtonOk());
     }
 
     @And("el usuario ingresa una nueva contraseña {string}")

@@ -37,5 +37,7 @@ public class ResetPasswordPage {
             .located(By.xpath("//*[contains(text(), 'Mostrar contenido bloqueado')]"));
     public static final Target IMG_LINK_URL = Target.the("Click en la imagen de ingresa aqui")
             .located(By.xpath("(//*[@data-imagetype])[2]"));
+    public static final Target OK_BUTTON = Target.the("Click al botón Entendido")
+            .locatedBy("((//div[text()='Entendido'])/..)[3]");
 }
 
