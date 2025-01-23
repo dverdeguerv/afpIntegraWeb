@@ -24,7 +24,7 @@ public class ResetPasswordPage {
     public static final Target BTN_SEARCH = Target.the("Hacer click en el boton buscar")
             .located(By.xpath("//*[@title = 'Buscar']"));
     public static final Target SELECT_FIRST_EMAIL = Target.the("Seleciona el correo mas reciente")
-            .locatedBy("(//div[@role='listbox']//div[@role='group'])[1]");
+            .locatedBy("//div[@title='Todos los resultados']/ancestor::div[@data-animatable='true']//following-sibling::div[@id]");
     public static final Target CLICK_URL_CHOOSE = Target.the("Hace click en la URL")
             .located(By.xpath("//*[@class = 'ms-outlook-linkify']/.."));
     public static final Target INP_NEW_PASSWORD = Target.the("Ingresa la nueva Contraseña")
