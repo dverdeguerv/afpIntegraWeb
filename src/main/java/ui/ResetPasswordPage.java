@@ -39,5 +39,7 @@ public class ResetPasswordPage {
             .located(By.xpath("(//*[@data-imagetype])[2]"));
     public static final Target OK_BUTTON = Target.the("Click al botón Entendido")
             .locatedBy("((//div[text()='Entendido'])/..)[3]");
+    public static final Target CONTINUE_BUTTON = Target.the("Click al botón Entendido")
+            .locatedBy("(//div[text()='Continuar']/..)");
 }
 

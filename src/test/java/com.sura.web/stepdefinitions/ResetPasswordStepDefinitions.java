@@ -89,4 +89,8 @@ public class ResetPasswordStepDefinitions {
     }
 
 
+    @And("el usuario hace clic en el siguiente")
+    public void elUsuarioHaceClicEnElSiguiente() {
+        theActorInTheSpotlight().attemptsTo(new ButtonContinue());
+    }
 }

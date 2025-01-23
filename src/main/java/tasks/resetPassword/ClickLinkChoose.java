@@ -13,9 +13,11 @@ public class ClickLinkChoose implements Task {
 
 
     public <T extends Actor> void performAs(T actor) {
-        actor.attemptsTo(Scroll.to(ResetPasswordPage.IMG_LINK_URL));
+
+
         actor.attemptsTo(
                 WaitUntil.the(ResetPasswordPage.IMG_LINK_URL, WebElementStateMatchers.isVisible()).forNoMoreThan(10).seconds(),
+                Scroll.to(ResetPasswordPage.IMG_LINK_URL),
                 Click.on(ResetPasswordPage.IMG_LINK_URL));
     }
 }
