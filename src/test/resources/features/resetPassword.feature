@@ -14,7 +14,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     And   el usuario hace clic en el siguiente botón
     And   el usuario ingresa la contraseña "<contraseñaOutlook>" del correo
     And   el usuario hace clic en el siguiente botón
-    And   el usuario "Si" desea recordar la sesión
+    And   el usuario "Sí" desea recordar la sesión
     And   el usuario busca el correo "AFP Integra - Generación de contraseña"
     And   el usuario ingresa una nueva contraseña "<nuevaContraseña>"
     And   el usuario hace clic en el siguiente botón
