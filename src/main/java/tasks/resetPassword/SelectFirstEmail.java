@@ -18,6 +18,8 @@ public class SelectFirstEmail implements Task {
                 WaitUntil.the(ResetPasswordPage.SELECT_FIRST_EMAIL, WebElementStateMatchers.isVisible()).forNoMoreThan(10).seconds(),
                 Click.on(ResetPasswordPage.SELECT_FIRST_EMAIL),
                 Hit.the(Keys.ESCAPE).into(ResetPasswordPage.SELECT_FIRST_EMAIL),
+                Click.on(ResetPasswordPage.SELECT_FIRST_EMAIL),
+                Hit.the(Keys.ESCAPE).into(ResetPasswordPage.SELECT_FIRST_EMAIL),
                 Click.on(ResetPasswordPage.SELECT_FIRST_EMAIL)
         );
     }

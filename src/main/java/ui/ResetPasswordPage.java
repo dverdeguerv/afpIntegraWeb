@@ -34,7 +34,7 @@ public class ResetPasswordPage {
     public static final Target BTN_UNDERSTOOD = Target.the("Mensaje de verificación del cambio de contraseña exitoso")
             .located(By.xpath("//a[@href= '/']"));
     public static final Target BTN_SHOW_CONTENT = Target.the("Boton de mostrar contenido")
-            .located(By.xpath("//*[contains(text(), 'Mostrar contenido bloqueado')]"));
+            .located(By.xpath("//button[contains(text(), 'Mostrar contenido bloqueado')]"));
     public static final Target IMG_LINK_URL = Target.the("Click en la imagen de ingresa aqui")
             .located(By.xpath("(//*[@data-imagetype])[2]"));
     public static final Target OK_BUTTON = Target.the("Click al botón Entendido")
