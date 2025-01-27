@@ -126,30 +126,25 @@ stages:
                 $currentTime = $peTime.ToString("hh:mm tt", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE"))
                 
                 # Leer el archivo cucumber.json
-                $cucumberReportPath = "target/cucumber-reports/cucumber.json"
-                #$cucumberReport = Get-Content $cucumberReportPath -Raw | ConvertFrom-Json
-                $cucumberReport = Get-Content $cucumberReportPath -Raw -Encoding UTF8 | ConvertFrom-Json                
-                
-                # Obtener los nombres de los features y escenarios
-                $features = $cucumberReport | ForEach-Object { $_.name }
-                $scenarios = $cucumberReport | ForEach-Object { $_.elements | ForEach-Object { $_.name } }
-                
+                  $cucumberReportPath = "target/cucumber-reports/cucumber.json"
+                  $cucumberReport = Get-Content $cucumberReportPath -Raw -Encoding UTF8 | ConvertFrom-Json
+                  
                 # Crear listas HTML para features y escenarios
-                $featuresList = $features | ForEach-Object { "<li>$_</li>" }
-                $featuresList = $featuresList -join "`n"
-                $scenariosList = $scenarios | ForEach-Object { "<li>$_</li>" }
-                $scenariosList = $scenariosList -join "`n"
+                $featuresList = ""
+                foreach ($feature in $cucumberReport) {
+                  $featuresList += "<li>$($feature.name)<ul>"
+                  foreach ($scenario in $feature.elements) {
+                    $featuresList += "<li>$($scenario.name)</li>"
+                  }
+                  $featuresList += "</ul></li>"
+                }
 
                 $body = @"
                       <p>$greeting estimados,</p>
                       <p>Le informamos que se han completado las pruebas automatizadas para el siguiente flujo:</p>
-                      <p>Features ejecutados:</p>
+                      <p>Features y escenarios ejecutados:</p>
                       <ul>
                       $featuresList
-                      </ul>
-                      <p>Escenarios ejecutados:</p>
-                      <ul>
-                      $scenariosList
                       </ul>
                       <p>Fecha de finalización: <strong>$currentDate</strong></p>
                       <p>Hora de finalización: <strong>$currentTime</strong></p>
