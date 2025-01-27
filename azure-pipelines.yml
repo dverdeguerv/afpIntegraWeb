@@ -95,7 +95,7 @@ stages:
 
           - task: PowerShell@2
             displayName: 'Enviar reporte por correo'
-            condition: and(succeeded(), eq('${{ parameters.sendEmail }}', true))
+            condition: and(always(), eq('${{ parameters.sendEmail }}', true))
             inputs:
               targetType: 'inline'
               script: |
