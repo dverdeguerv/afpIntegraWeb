@@ -35,7 +35,7 @@ parameters:
   - name: sendEmail
     displayName: 'Send email'
     type: boolean
-    default: false
+    default: true
 
 variables:
   SERENITY_REPORTS: '$(Build.ArtifactStagingDirectory)/serenity-reports.zip'
