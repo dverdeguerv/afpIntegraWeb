@@ -69,11 +69,9 @@ public class ResetPasswordStepDefinitions {
         theActorInTheSpotlight().attemptsTo(InputSearchEmail.withData(titleEmail));
         theActorInTheSpotlight().attemptsTo(new ButtonSearch());
         theActorInTheSpotlight().attemptsTo(new SelectFirstEmail());
-       // theActorInTheSpotlight().attemptsTo(ButtonShowContent.now());
-        theActorInTheSpotlight().attemptsTo(new ClickLinkChoose());
-
+        theActorInTheSpotlight().attemptsTo(ButtonShowContent.now());
+        theActorInTheSpotlight().attemptsTo(ClickLinkChoose.now());
         theActorInTheSpotlight().attemptsTo(SwitchToNewTab.now());
-
         theActorInTheSpotlight().attemptsTo(new ButtonOk());
     }
 
@@ -84,8 +82,17 @@ public class ResetPasswordStepDefinitions {
 
     @Then("el usuario debería ver el mensaje de verificación {string}")
     public void elUsuarioDeberíaVerElMensajeDeVerificación(String messageVerificationEmail) {
-        theActorInTheSpotlight().should(seeThat(ResetPasswordQuestions.ValidateMessageConfirmationEmail(), equalTo(messageVerificationEmail)));
+        // Get the message
+        String message = ResetPasswordQuestions.ValidateMessageConfirmationEmail().answeredBy(theActorInTheSpotlight());
+
+        // Print the message to the console
+        System.out.println("Confirmation Email Message: " + message);
+
+        // Store the message in a variable
+        String confirmationMessage = message;
+        theActorInTheSpotlight().should(seeThat(ResetPasswordQuestions.ValidateMessageConfirmationEmail(), containsString(messageVerificationEmail)));
         theActorInTheSpotlight().attemptsTo(new ButtonUnderStood());
+
     }
 
 

@@ -50,15 +50,26 @@ public class AWSDeviceFarmDriverFactory {
             case "chrome":
                 ChromeOptions chromeOptions = new ChromeOptions();
                 chromeOptions.addArguments("--start-maximized");
+                chromeOptions.addArguments("--disable-popup-blocking");
+                chromeOptions.addArguments("--disable-notifications");
+                chromeOptions.addArguments("--no-default-browser-check");
+                chromeOptions.addArguments("--no-first-run");
                 return createRemoteWebDriver(chromeOptions);
             case "firefox":
                 FirefoxOptions firefoxOptions = new FirefoxOptions();
                 firefoxOptions.addArguments("--start-maximized");
+                firefoxOptions.addPreference("dom.disable_open_during_load", true);
+                firefoxOptions.addPreference("dom.webnotifications.enabled", false);
+                firefoxOptions.addPreference("browser.shell.checkDefaultBrowser", false);
                 return createRemoteWebDriver(firefoxOptions);
             case "edge":
                 EdgeOptions edgeOptions = new EdgeOptions();
                 edgeOptions.setCapability("ms:edgeChromium", true);
                 edgeOptions.addArguments("--start-maximized");
+                edgeOptions.addArguments("--disable-popup-blocking");
+                edgeOptions.addArguments("--disable-notifications");
+                edgeOptions.addArguments("--no-default-browser-check");
+                edgeOptions.addArguments("--no-first-run");
                 return createRemoteWebDriver(edgeOptions);
             default:
                 throw new IllegalArgumentException("Browser not supported: " + browser);
@@ -70,15 +81,26 @@ public class AWSDeviceFarmDriverFactory {
             case "chrome":
                 ChromeOptions chromeOptions = new ChromeOptions();
                 chromeOptions.addArguments("--start-maximized");
+                chromeOptions.addArguments("--disable-popup-blocking");
+                chromeOptions.addArguments("--disable-notifications");
+                chromeOptions.addArguments("--no-default-browser-check");
+                chromeOptions.addArguments("--no-first-run");
                 return new ChromeDriver(chromeOptions);
             case "firefox":
                 FirefoxOptions firefoxOptions = new FirefoxOptions();
                 firefoxOptions.addArguments("--start-maximized");
+                firefoxOptions.addPreference("dom.disable_open_during_load", true);
+                firefoxOptions.addPreference("dom.webnotifications.enabled", false);
+                firefoxOptions.addPreference("browser.shell.checkDefaultBrowser", false);
                 return new FirefoxDriver(firefoxOptions);
             case "edge":
                 EdgeOptions edgeOptions = new EdgeOptions();
                 edgeOptions.setCapability("ms:edgeChromium", true);
                 edgeOptions.addArguments("--start-maximized");
+                edgeOptions.addArguments("--disable-popup-blocking");
+                edgeOptions.addArguments("--disable-notifications");
+                edgeOptions.addArguments("--no-default-browser-check");
+                edgeOptions.addArguments("--no-first-run");
                 return new EdgeDriver(edgeOptions);
             default:
                 throw new IllegalArgumentException("Browser not supported: " + browser);
