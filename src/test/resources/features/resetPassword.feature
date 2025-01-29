@@ -35,8 +35,8 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
 #      | CP06       | CIE           | 0962710232 | pruebascalidad.arqti@sura.pe | c6KJBv4zB0        | NuevaClave0025  | Bienvenida a tu Agencia Digital | NuevaClave0025 |
 #      | CP07       | CSR           | 742402050 | pruebascalidad.arqti@sura.pe | c6KJBv4zB0        | NuevaClave0025  | Bienvenido a tu Agencia Digital | NuevaClave0025 |
 #      | CP08       | CPP           | 1234567890 | pruebascalidad.arqti@sura.pe | c6KJBv4zB0        | NuevaClave0015  | Bienvenido a tu Agencia Digital | NuevaClave0015 |
-      | CP09       | CIA           | 72777884 | pruebascalidad.arqti@sura.pe | c6KJBv4zB0        | NuevaClave0095  | Bienvenido a tu Agencia Digital | NuevaClave0095 |
-#      | CP10       | CFA           | 31974330   | pruebascalidad.arqti@sura.pe | M(293103312731us  | NuevaClave2025  | Bienvenido a tu Agencia Digital |
+#      | CP09       | CIA           | 72777884 | pruebascalidad.arqti@sura.pe | c6KJBv4zB0        | NuevaClave0095  | Bienvenido a tu Agencia Digital | NuevaClave0095 |
+      | CP10       | CFA           | 31974330 | pruebascalidad.arqti@sura.pe | c6KJBv4zB0        | NuevaClave0095  | Bienvenido a tu Agencia Digital | NuevaClave0095 |
 
 #  @unhappy @forgotPassword @esc02
 #  Scenario Outline: El usuario no puede cambiar la contraseña por usuario incompleto
