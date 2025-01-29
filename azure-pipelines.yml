@@ -129,13 +129,13 @@ stages:
                 $cucumberReportPath = "target/cucumber-reports/cucumber.json"
                 $cucumberReport = Get-Content $cucumberReportPath -Raw -Encoding UTF8 | ConvertFrom-Json
                   
-                # Crear la tabla HTML para features y escenarios
-                $featuresTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenarios</th></tr>"
+                # Crear la tabla HTML para features y escenarios con el estado
+                $featuresTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th></tr>"
                 foreach ($feature in $cucumberReport) {
                   $rowspan = $feature.elements.Count
-                  $featuresTable += "<tr><td rowspan='$rowspan'>$($feature.name)</td><td>$($feature.elements[0].name)</td></tr>"
-                  for ($i = 1; $i -lt $rowspan; $i++) {
-                    $featuresTable += "<tr><td>$($feature.elements[$i].name)</td></tr>"
+                  $featuresTable += "<tr><td rowspan='$rowspan'>$($feature.name)</td><td>$($feature.elements[0].name)</td><td>$($feature.elements[0].steps[-1].result.status)</td></tr>"
+                    for ($i = 1; $i -lt $rowspan; $i++) {
+                    $featuresTable += "<tr><td>$($feature.elements[$i].name)</td><td>$($feature.elements[$i].steps[-1].result.status)</td></tr>"
                   }
                 }
                 $featuresTable += "</table>"
