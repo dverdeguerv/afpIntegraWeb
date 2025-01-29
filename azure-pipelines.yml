@@ -139,13 +139,24 @@ stages:
                 $endTimeFormatted = $endTime.ToString("MMM dd, yyyy HH:mm:ss")
                 $durationFormatted = $duration.TotalSeconds.ToString("0") + "s"
                 
-                # Crear la tabla HTML para features y escenarios con el estado
                 $featuresTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th></tr>"
                 foreach ($feature in $cucumberReport) {
                   $rowspan = $feature.elements.Count
-                  $featuresTable += "<tr><td rowspan='$rowspan'>$($feature.name)</td><td>$($feature.elements[0].name)</td><td>$($feature.elements[0].steps[-1].result.status)</td></tr>"
-                    for ($i = 1; $i -lt $rowspan; $i++) {
-                    $featuresTable += "<tr><td>$($feature.elements[$i].name)</td><td>$($feature.elements[$i].steps[-1].result.status)</td></tr>"
+                  $scenarioStatus = "passed"
+                  foreach ($element in $feature.elements) {
+                    foreach ($step in $element.steps) {
+                      if ($step.result.status -eq "failed") {
+                        $scenarioStatus = "failed"
+                        break
+                      }
+                    }
+                    if ($scenarioStatus -eq "failed") {
+                      break
+                    }
+                  }
+                  $featuresTable += "<tr><td rowspan='$rowspan'>$($feature.name)</td><td>$($feature.elements[0].name)</td><td>$scenarioStatus</td></tr>"
+                  for ($i = 1; $i -lt $rowspan; $i++) {
+                    $featuresTable += "<tr><td>$($feature.elements[$i].name)</td><td>$scenarioStatus</td></tr>"
                   }
                 }
                 $featuresTable += "</table>"
