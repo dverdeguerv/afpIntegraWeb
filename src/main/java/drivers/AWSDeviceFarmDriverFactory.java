@@ -56,6 +56,12 @@ public class AWSDeviceFarmDriverFactory {
                 chromeOptions.addArguments("--no-first-run");
                 chromeOptions.addArguments("--allow-running-insecure-content");
                 chromeOptions.addArguments("--ignore-certificate-errors");
+                chromeOptions.addArguments("--disable-infobars");
+                chromeOptions.addArguments("--disable-extensions");
+                chromeOptions.addArguments("--disable-web-security");
+                chromeOptions.addArguments("--disable-blink-features=AutomationControlled");
+                chromeOptions.addArguments("--incognito");
+                chromeOptions.addArguments("--disable-features=IsolateOrigins,site-per-process"); // Deshabilitar aislamiento de sitios
                 return createRemoteWebDriver(chromeOptions);
             case "firefox":
                 FirefoxOptions firefoxOptions = new FirefoxOptions();
@@ -64,6 +70,13 @@ public class AWSDeviceFarmDriverFactory {
                 firefoxOptions.addPreference("dom.webnotifications.enabled", false);
                 firefoxOptions.addPreference("browser.shell.checkDefaultBrowser", false);
                 firefoxOptions.addPreference("network.http.prompt-temp-redirect", false);
+                firefoxOptions.addPreference("permissions.default.desktop-notification", 2);
+                firefoxOptions.addPreference("permissions.default.geo", 2);
+                firefoxOptions.addPreference("permissions.default.camera", 2);
+                firefoxOptions.addPreference("permissions.default.microphone", 2);
+                firefoxOptions.addPreference("permissions.default.xr", 2);
+                firefoxOptions.addArguments("-private");
+                firefoxOptions.addPreference("dom.popup_allowed_events", "click dblclick mousedown pointerdown");
                 return createRemoteWebDriver(firefoxOptions);
             case "edge":
                 EdgeOptions edgeOptions = new EdgeOptions();
@@ -75,6 +88,12 @@ public class AWSDeviceFarmDriverFactory {
                 edgeOptions.addArguments("--no-first-run");
                 edgeOptions.addArguments("--allow-running-insecure-content");
                 edgeOptions.addArguments("--ignore-certificate-errors");
+                edgeOptions.addArguments("--disable-infobars");
+                edgeOptions.addArguments("--disable-extensions");
+                edgeOptions.addArguments("--disable-web-security");
+                edgeOptions.addArguments("--disable-blink-features=AutomationControlled");
+                edgeOptions.addArguments("--inprivate");
+                edgeOptions.addArguments("--disable-features=IsolateOrigins,site-per-process"); // Deshabilitar aislamiento de sitios
                 return createRemoteWebDriver(edgeOptions);
             default:
                 throw new IllegalArgumentException("Browser not supported: " + browser);
@@ -92,6 +111,12 @@ public class AWSDeviceFarmDriverFactory {
                 chromeOptions.addArguments("--no-first-run");
                 chromeOptions.addArguments("--allow-running-insecure-content");
                 chromeOptions.addArguments("--ignore-certificate-errors");
+                chromeOptions.addArguments("--disable-infobars");
+                chromeOptions.addArguments("--disable-extensions");
+                chromeOptions.addArguments("--disable-web-security");
+                chromeOptions.addArguments("--disable-blink-features=AutomationControlled");
+                chromeOptions.addArguments("--incognito");
+                chromeOptions.addArguments("--disable-features=IsolateOrigins,site-per-process"); // Deshabilitar aislamiento de sitios
                 return new ChromeDriver(chromeOptions);
             case "firefox":
                 FirefoxOptions firefoxOptions = new FirefoxOptions();
@@ -100,6 +125,13 @@ public class AWSDeviceFarmDriverFactory {
                 firefoxOptions.addPreference("dom.webnotifications.enabled", false);
                 firefoxOptions.addPreference("browser.shell.checkDefaultBrowser", false);
                 firefoxOptions.addPreference("network.http.prompt-temp-redirect", false);
+                firefoxOptions.addPreference("permissions.default.desktop-notification", 2);
+                firefoxOptions.addPreference("permissions.default.geo", 2);
+                firefoxOptions.addPreference("permissions.default.camera", 2);
+                firefoxOptions.addPreference("permissions.default.microphone", 2);
+                firefoxOptions.addPreference("permissions.default.xr", 2);
+                firefoxOptions.addArguments("-private");
+                firefoxOptions.addPreference("dom.popup_allowed_events", "click dblclick mousedown pointerdown");
                 return new FirefoxDriver(firefoxOptions);
             case "edge":
                 EdgeOptions edgeOptions = new EdgeOptions();
@@ -111,6 +143,12 @@ public class AWSDeviceFarmDriverFactory {
                 edgeOptions.addArguments("--no-first-run");
                 edgeOptions.addArguments("--allow-running-insecure-content");
                 edgeOptions.addArguments("--ignore-certificate-errors");
+                edgeOptions.addArguments("--disable-infobars");
+                edgeOptions.addArguments("--disable-extensions");
+                edgeOptions.addArguments("--disable-web-security");
+                edgeOptions.addArguments("--disable-blink-features=AutomationControlled");
+                edgeOptions.addArguments("--inprivate");
+                edgeOptions.addArguments("--disable-features=IsolateOrigins,site-per-process"); // Deshabilitar aislamiento de sitios
                 return new EdgeDriver(edgeOptions);
             default:
                 throw new IllegalArgumentException("Browser not supported: " + browser);

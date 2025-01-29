@@ -22,11 +22,12 @@ public class ButtonShowContent implements Task {
     @Override
     @Step("Hacer clic en el botón Show Content si existe")
     public <T extends Actor> void performAs(T actor) {
-        long endTime = System.currentTimeMillis() + 20000; // 10 segundos
+        long endTime = System.currentTimeMillis() + 10000; // 10 segundos
         boolean clicked = false;
 
         while (System.currentTimeMillis() < endTime && !clicked) {
             try {
+                Thread.sleep(2000); // Espera inicial de 2000 milisegundos
                 if (ResetPasswordPage.BTN_SHOW_CONTENT.resolveFor(actor).isVisible()) {
                     actor.attemptsTo(
                             WaitUntil.the(ResetPasswordPage.BTN_SHOW_CONTENT, WebElementStateMatchers.isClickable()).forNoMoreThan(10).seconds(),
@@ -48,7 +49,7 @@ public class ButtonShowContent implements Task {
         }
 
         if (!clicked) {
-            LOGGER.error("No se pudo hacer clic en el botón Show Content después de 10 segundos.");
+            LOGGER.error("No se pudo hacer clic en el botón Show Content después de 15 segundos.");
         }
     }
 }

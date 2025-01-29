@@ -23,13 +23,14 @@ public class ClickLinkChoose implements Task {
     @Override
     @Step("Hacer clic en el enlace IMG_LINK_URL si existe")
     public <T extends Actor> void performAs(T actor) {
-        long endTime = System.currentTimeMillis() + 20000; // 10 segundos
+        long endTime = System.currentTimeMillis() + 10000; // 10 segundos
         boolean clicked = false;
 
         while (System.currentTimeMillis() < endTime && !clicked) {
             try {
+                Thread.sleep(500); // Espera inicial de 500 milisegundos
                 if (ResetPasswordPage.IMG_LINK_URL.resolveFor(actor).isVisible()) {
-                    actor.attemptsTo(WaitUntil.the(ResetPasswordPage.IMG_LINK_URL, WebElementStateMatchers.isVisible()).forNoMoreThan(10).seconds(), Scroll.to(ResetPasswordPage.IMG_LINK_URL));
+                    actor.attemptsTo(WaitUntil.the(ResetPasswordPage.IMG_LINK_URL, WebElementStateMatchers.isClickable()).forNoMoreThan(10).seconds(), Scroll.to(ResetPasswordPage.IMG_LINK_URL));
                     actor.attemptsTo(WaitUntil.the(ResetPasswordPage.IMG_LINK_URL, WebElementStateMatchers.isClickable()).forNoMoreThan(10).seconds(), Click.on(ResetPasswordPage.IMG_LINK_URL));
                     clicked = true;
                 } else {

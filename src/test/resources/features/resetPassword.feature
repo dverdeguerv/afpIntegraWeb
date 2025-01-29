@@ -26,8 +26,16 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     Then  el usuario debería ver el mensaje de "<mensaje>"
 
     Examples:
-      | casoPrueba | tipoDocumento | usuario | usuarioOutlook | contraseñaOutlook | nuevaContraseña | mensaje | contraseña |
-      | PRUEBA       | DNI           | 6636861 | pruebascalidad.arqti@sura.pe | c6KJBv4zB0      | Cercania2024    | Bienvenido a tu Agencia Digital | Cercania2024 |
+      | casoPrueba   | tipoDocumento | usuario | usuarioOutlook               | contraseñaOutlook | nuevaContraseña | mensaje                         | contraseña   |
+#      | PRUEBA     | DNI           | 07374061 | pruebascalidad.arqti@sura.pe | c6KJBv4zB0        | Cercania2024    | Bienvenido a tu Agencia Digital | Cercania2024 |
+#      | PRUEBA 2   | DNI           | 07186832 | pruebascalidad.arqti@sura.pe | c6KJBv4zB0        | Cercania2024    | Bienvenido a tu Agencia Digital | Cercania2024 |
+#      | PRUEBA 3   | CE            | 00277579 | pruebascalidad.arqti@sura.pe | c6KJBv4zB0        | Cercania2025    | Bienvenido a tu Agencia Digital | Cercania2025 |
+#      | PRUEBA 4 -1  | CE            | 000255460 | pruebascalidad.arqti@sura.pe | c6KJBv4zB0        | Cercania2003    | Bienvenido a tu Agencia Digital | Cercania2003 |
+#      | PRUEBA 5  - 1 | CE            | 00029623 | pruebascalidad.arqti@sura.pe | c6KJBv4zB0        | Cercania2003    | Bienvenido a tu Agencia Digital | Cercania2003 |
+#      | PRUEBA 6 - 1 | CE            | N68133  | pruebascalidad.arqti@sura.pe | c6KJBv4zB0        | Cercania2003    | Bienvenido a tu Agencia Digital | Cercania2003 |
+#      | PRUEBA 7 - 1 | PAS           | CG6NFV54Z | pruebascalidad.arqti@sura.pe | c6KJBv4zB0        | Cercania2085    | Bienvenido a tu Agencia Digital | Cercania2085 |
+#      | PRUEBA 8   | PAS           | AP485283 | pruebascalidad.arqti@sura.pe | c6KJBv4zB0        | Cercania2060    | Bienvenido a tu Agencia Digital | Cercania2065 |
+      | PRUEBA 9 - 1 | PAS           | 1514568 | pruebascalidad.arqti@sura.pe | c6KJBv4zB0        | Cercania2061    | Bienvenido a tu Agencia Digital | Cercania2061 |
 #      | CP01       | DNI           | 72159283 | pruebascalidad.arqti@sura.pe | c6KJBv4zB0      | Cercania2001    | Bienvenido a tu Agencia Digital | Cercania2001 |
 #      | CP02       | CE            | 001108718 | pruebascalidad.arqti@sura.pe | c6KJBv4zB0        | NuevaClave2010  | Bienvenido a tu Agencia Digital | NuevaClave2010 |
 #      | CP03       | PAS           | D588394 | pruebascalidad.arqti@sura.pe | c6KJBv4zB0        | NuevaClave2001  | Bienvenido a tu Agencia Digital | NuevaClave2001 |

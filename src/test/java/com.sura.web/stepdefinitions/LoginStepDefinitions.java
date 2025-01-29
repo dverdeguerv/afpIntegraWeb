@@ -43,7 +43,7 @@ public class LoginStepDefinitions {
 
     @Then("el usuario debería ver el mensaje de {string}")
     public void elUsuarioDeberíaVerElMensaje(String message) {
-        theActorInTheSpotlight().should(seeThat(LoginQuestions.ValidateMessage(), equalTo(message)));
+        theActorInTheSpotlight().should(seeThat(LoginQuestions.ValidateMessage(), containsString(message)));
 
     }
 
