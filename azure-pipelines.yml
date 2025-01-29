@@ -198,12 +198,8 @@ stages:
                       </li>
                       </ol>
                       </div>
-                      <div>
-                      <p><strong>Información técnica:</strong></p>
-                      <p>Nombre del pipeline: <strong>$(Build.DefinitionName)</strong></p>
-                      <p>ID del Build: <strong>$(Build.BuildNumber)</strong></p>
-                      </div>
-                      <p>Gracias por su atención.</p>
+                      <p>Por favor, revisa los resultados y avísame si tienes alguna pregunta o necesitas alguna aclaración adicional.</p>
+                      <p>Gracias por tu atención.</p>
                       <p>Saludos,</p>
                 "@
 
