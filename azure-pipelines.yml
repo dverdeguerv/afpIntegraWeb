@@ -126,26 +126,25 @@ stages:
                 $currentTime = $peTime.ToString("hh:mm tt", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE"))
                 
                 # Leer el archivo cucumber.json
-                  $cucumberReportPath = "target/cucumber-reports/cucumber.json"
-                  $cucumberReport = Get-Content $cucumberReportPath -Raw -Encoding UTF8 | ConvertFrom-Json
+                $cucumberReportPath = "target/cucumber-reports/cucumber.json"
+                $cucumberReport = Get-Content $cucumberReportPath -Raw -Encoding UTF8 | ConvertFrom-Json
                   
-                # Crear listas HTML para features y escenarios
-                $featuresList = ""
+                # Crear la tabla HTML para features y escenarios
+                $featuresTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenarios</th></tr>"
                 foreach ($feature in $cucumberReport) {
-                  $featuresList += "<li>$($feature.name)<ul>"
-                  foreach ($scenario in $feature.elements) {
-                    $featuresList += "<li>$($scenario.name)</li>"
+                  $rowspan = $feature.elements.Count
+                  $featuresTable += "<tr><td rowspan='$rowspan'>$($feature.name)</td><td>$($feature.elements[0].name)</td></tr>"
+                  for ($i = 1; $i -lt $rowspan; $i++) {
+                    $featuresTable += "<tr><td>$($feature.elements[$i].name)</td></tr>"
                   }
-                  $featuresList += "</ul></li>"
                 }
-
+                $featuresTable += "</table>"
+                
                 $body = @"
                       <p>$greeting estimados,</p>
                       <p>Le informamos que se han completado las pruebas automatizadas para el siguiente flujo:</p>
                       <p>Features y escenarios ejecutados:</p>
-                      <ul>
-                      $featuresList
-                      </ul>
+                      $featuresTable
                       <p>Fecha de finalización: <strong>$currentDate</strong></p>
                       <p>Hora de finalización: <strong>$currentTime</strong></p>
                       <p>Puede descargar el reporte desde Azure DevOps haciendo clic en el siguiente enlace: <a href="$buildLink">Ver resultados</a></p>
