@@ -54,6 +54,8 @@ public class AWSDeviceFarmDriverFactory {
                 chromeOptions.addArguments("--disable-notifications");
                 chromeOptions.addArguments("--no-default-browser-check");
                 chromeOptions.addArguments("--no-first-run");
+                chromeOptions.addArguments("--allow-running-insecure-content");
+                chromeOptions.addArguments("--ignore-certificate-errors");
                 return createRemoteWebDriver(chromeOptions);
             case "firefox":
                 FirefoxOptions firefoxOptions = new FirefoxOptions();
@@ -61,6 +63,7 @@ public class AWSDeviceFarmDriverFactory {
                 firefoxOptions.addPreference("dom.disable_open_during_load", true);
                 firefoxOptions.addPreference("dom.webnotifications.enabled", false);
                 firefoxOptions.addPreference("browser.shell.checkDefaultBrowser", false);
+                firefoxOptions.addPreference("network.http.prompt-temp-redirect", false);
                 return createRemoteWebDriver(firefoxOptions);
             case "edge":
                 EdgeOptions edgeOptions = new EdgeOptions();
@@ -70,6 +73,8 @@ public class AWSDeviceFarmDriverFactory {
                 edgeOptions.addArguments("--disable-notifications");
                 edgeOptions.addArguments("--no-default-browser-check");
                 edgeOptions.addArguments("--no-first-run");
+                edgeOptions.addArguments("--allow-running-insecure-content");
+                edgeOptions.addArguments("--ignore-certificate-errors");
                 return createRemoteWebDriver(edgeOptions);
             default:
                 throw new IllegalArgumentException("Browser not supported: " + browser);
@@ -85,6 +90,8 @@ public class AWSDeviceFarmDriverFactory {
                 chromeOptions.addArguments("--disable-notifications");
                 chromeOptions.addArguments("--no-default-browser-check");
                 chromeOptions.addArguments("--no-first-run");
+                chromeOptions.addArguments("--allow-running-insecure-content");
+                chromeOptions.addArguments("--ignore-certificate-errors");
                 return new ChromeDriver(chromeOptions);
             case "firefox":
                 FirefoxOptions firefoxOptions = new FirefoxOptions();
@@ -92,6 +99,7 @@ public class AWSDeviceFarmDriverFactory {
                 firefoxOptions.addPreference("dom.disable_open_during_load", true);
                 firefoxOptions.addPreference("dom.webnotifications.enabled", false);
                 firefoxOptions.addPreference("browser.shell.checkDefaultBrowser", false);
+                firefoxOptions.addPreference("network.http.prompt-temp-redirect", false);
                 return new FirefoxDriver(firefoxOptions);
             case "edge":
                 EdgeOptions edgeOptions = new EdgeOptions();
@@ -101,6 +109,8 @@ public class AWSDeviceFarmDriverFactory {
                 edgeOptions.addArguments("--disable-notifications");
                 edgeOptions.addArguments("--no-default-browser-check");
                 edgeOptions.addArguments("--no-first-run");
+                edgeOptions.addArguments("--allow-running-insecure-content");
+                edgeOptions.addArguments("--ignore-certificate-errors");
                 return new EdgeDriver(edgeOptions);
             default:
                 throw new IllegalArgumentException("Browser not supported: " + browser);
