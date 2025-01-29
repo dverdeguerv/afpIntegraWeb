@@ -129,15 +129,15 @@ stages:
                 $cucumberReportPath = "target/cucumber-reports/cucumber.json"
                 $cucumberReport = Get-Content $cucumberReportPath -Raw -Encoding UTF8 | ConvertFrom-Json
                 
-                # Obtener la fecha y hora de inicio y finalización del primer y último escenario
+              # Obtener la fecha y hora de inicio y finalización del primer y último escenario
                 $startTime = [DateTime]::Parse($cucumberReport[0].elements[0].start_timestamp)
                 $lastScenario = $cucumberReport[-1].elements[-1]
-                $endTime = [DateTime]::Parse($lastScenario.start_timestamp).AddSeconds($lastScenario.steps[-1].result.duration / 1000000000)
+                $endTime = [DateTime]::Parse($lastScenario.start_timestamp).AddMilliseconds($lastScenario.steps[-1].result.duration / 1000000)
                 $duration = $endTime - $startTime
                 
-                $startTimeFormatted = $startTime.ToString("dd/MM/yyyy HH:mm:ss")
-                $endTimeFormatted = $endTime.ToString("dd/MM/yyyy HH:mm:ss")
-                $durationFormatted = $duration.ToString("hh\:mm\:ss")
+                $startTimeFormatted = $startTime.ToString("MMM dd, yyyy HH:mm:ss")
+                $endTimeFormatted = $endTime.ToString("MMM dd, yyyy HH:mm:ss")
+                $durationFormatted = $duration.TotalSeconds.ToString("0") + "s"
                 
                 # Crear la tabla HTML para features y escenarios con el estado
                 $featuresTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th></tr>"
@@ -153,9 +153,9 @@ stages:
                 $body = @"
                       <p>$greeting estimados,</p>
                       <p>Le informamos que se han completado las pruebas automatizadas para el siguiente flujo:</p>
-                      <p>Features y escenarios ejecutados:</p>
+                      <p><strong>Features y escenarios ejecutados:</strong></p>
                       $featuresTable
-                      <p>Detalles de la Ejecución:</p>
+                      <p><strong>Detalles de la Ejecución:</strong></p>
                       <ul>
                       <li>Fecha y Hora de Inicio: <strong>$startTimeFormatted</strong></li>
                       <li>Fecha y Hora de Finalización: <strong>$endTimeFormatted</strong></li>
