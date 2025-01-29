@@ -131,7 +131,8 @@ stages:
                 
                 # Obtener la fecha y hora de inicio y finalización del primer y último escenario
                 $startTime = [DateTime]::Parse($cucumberReport[0].elements[0].start_timestamp)
-                $endTime = [DateTime]::Parse($cucumberReport[-1].elements[-1].steps[-1].result.duration / 10000000 + $cucumberReport[-1].elements[-1].start_timestamp)
+                $lastScenario = $cucumberReport[-1].elements[-1]
+                $endTime = [DateTime]::Parse($lastScenario.start_timestamp).AddSeconds($lastScenario.steps[-1].result.duration / 1000000000)
                 $duration = $endTime - $startTime
                 
                 $startTimeFormatted = $startTime.ToString("dd/MM/yyyy HH:mm:ss")
