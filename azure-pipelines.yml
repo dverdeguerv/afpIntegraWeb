@@ -129,6 +129,11 @@ stages:
                 $cucumberReportPath = "target/cucumber-reports/cucumber.json"
                 $cucumberReport = Get-Content $cucumberReportPath -Raw -Encoding UTF8 | ConvertFrom-Json
                 
+                # Obtener la fecha y hora de inicio y finalización del primer y último escenario
+                $startTime = [DateTime]::Parse($cucumberReport[0].elements[0].start_timestamp)
+                $endTime = [DateTime]::Parse($cucumberReport[-1].elements[-1].steps[-1].result.duration / 10000000 + $cucumberReport[-1].elements[-1].start_timestamp)
+                $duration = $endTime - $startTime
+                
                 $startTimeFormatted = $startTime.ToString("dd/MM/yyyy HH:mm:ss")
                 $endTimeFormatted = $endTime.ToString("dd/MM/yyyy HH:mm:ss")
                 $durationFormatted = $duration.ToString("hh\:mm\:ss")
