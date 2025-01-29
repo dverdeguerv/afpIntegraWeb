@@ -128,7 +128,11 @@ stages:
                 # Leer el archivo cucumber.json
                 $cucumberReportPath = "target/cucumber-reports/cucumber.json"
                 $cucumberReport = Get-Content $cucumberReportPath -Raw -Encoding UTF8 | ConvertFrom-Json
-                  
+                
+                $startTimeFormatted = $startTime.ToString("dd/MM/yyyy HH:mm:ss")
+                $endTimeFormatted = $endTime.ToString("dd/MM/yyyy HH:mm:ss")
+                $durationFormatted = $duration.ToString("hh\:mm\:ss")
+                
                 # Crear la tabla HTML para features y escenarios con el estado
                 $featuresTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th></tr>"
                 foreach ($feature in $cucumberReport) {
@@ -145,8 +149,12 @@ stages:
                       <p>Le informamos que se han completado las pruebas automatizadas para el siguiente flujo:</p>
                       <p>Features y escenarios ejecutados:</p>
                       $featuresTable
-                      <p>Fecha de finalización: <strong>$currentDate</strong></p>
-                      <p>Hora de finalización: <strong>$currentTime</strong></p>
+                      <p>Detalles de la Ejecución:</p>
+                      <ul>
+                      <li>Fecha y Hora de Inicio: <strong>$startTimeFormatted</strong></li>
+                      <li>Fecha y Hora de Finalización: <strong>$endTimeFormatted</strong></li>
+                      <li>Duración Total: <strong>$durationFormatted</strong></li>
+                      </ul>
                       <p>Puede descargar el reporte desde Azure DevOps haciendo clic en el siguiente enlace: <a href="$buildLink">Ver resultados</a></p>
                       <div>
                       <p>Por favor, siga estos pasos para acceder y revisar los reportes:</p>
