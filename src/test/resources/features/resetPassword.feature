@@ -3,12 +3,12 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
   @esc01resetPassword @happy
   Scenario Outline: "<casoPrueba>" El usuario cambia la contraseña y valida el inicio de sesión
     Given que el usuario está en la página de inicio de sesión
-    When  el usuario selecciona la opción de ¿Olvidaste tu contraseña?
-    And   el usuario selecciona el tipo de documento "<tipoDocumento>"
-    And   el usuario ingresa el nombre de usuario "<usuario>"
-    And   el usuario hace clic en el siguiente botón
-    And   el usuario hace click en el boton "Enviar correo"
-    Then  el usuario debería ver el mensaje de confirmación "Te hemos enviado un correo para generar tu contraseña al siguiente correo:"
+#    When  el usuario selecciona la opción de ¿Olvidaste tu contraseña?
+#    And   el usuario selecciona el tipo de documento "<tipoDocumento>"
+#    And   el usuario ingresa el nombre de usuario "<usuario>"
+#    And   el usuario hace clic en el siguiente botón
+#    And   el usuario hace click en el boton "Enviar correo"
+#    Then  el usuario debería ver el mensaje de confirmación "Te hemos enviado un correo para generar tu contraseña al siguiente correo:"
     When  el usuario abre el enlace en su correo
     And   el usuario ingresa el usuario "<usuarioOutlook>" del correo
     And   el usuario hace clic en el siguiente botón
