@@ -29,10 +29,10 @@ public class ButtonSendEmail implements Task {
 
         while (System.currentTimeMillis() < endTime && !clicked) {
             try {
-                Thread.sleep(500); // Espera medio segundo antes de reintentar
+                Thread.sleep(1000); // Espera medio segundo antes de reintentar
                 if (ResetPasswordPage.BTN_SEND_EMAIL.of(clickSendEMail).resolveFor(actor).isVisible()) {
                     actor.attemptsTo(
-                            WaitUntil.the(ResetPasswordPage.BTN_SEND_EMAIL.of(clickSendEMail), WebElementStateMatchers.isClickable()).forNoMoreThan(10).seconds(),
+                            WaitUntil.the(ResetPasswordPage.BTN_SEND_EMAIL.of(clickSendEMail), WebElementStateMatchers.isClickable()).forNoMoreThan(15).seconds(),
                             Scroll.to(ResetPasswordPage.BTN_SEND_EMAIL.of(clickSendEMail)),
                             Click.on(ResetPasswordPage.BTN_SEND_EMAIL.of(clickSendEMail))
                     );

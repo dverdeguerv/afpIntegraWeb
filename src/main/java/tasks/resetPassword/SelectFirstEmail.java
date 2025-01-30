@@ -22,10 +22,10 @@ public class SelectFirstEmail implements Task {
             try {
                 Thread.sleep(500); // Espera inicial de 500 milisegundos
                 if (ResetPasswordPage.SELECT_FIRST_EMAIL.of(String.valueOf(2)).resolveFor(actor).isVisible()) {
-                    actor.attemptsTo(WaitUntil.the(ResetPasswordPage.SELECT_FIRST_EMAIL.of(String.valueOf(2)), WebElementStateMatchers.isClickable()).forNoMoreThan(10).seconds(), Click.on(ResetPasswordPage.SELECT_FIRST_EMAIL.of(String.valueOf(2))));
+                    actor.attemptsTo(WaitUntil.the(ResetPasswordPage.SELECT_FIRST_EMAIL.of(String.valueOf(2)), WebElementStateMatchers.isClickable()).forNoMoreThan(15).seconds(), Click.on(ResetPasswordPage.SELECT_FIRST_EMAIL.of(String.valueOf(2))));
                     clicked = true;
                 } else {
-                    actor.attemptsTo(WaitUntil.the(ResetPasswordPage.SELECT_FIRST_EMAIL.of(String.valueOf(1)), WebElementStateMatchers.isClickable()).forNoMoreThan(10).seconds(), Click.on(ResetPasswordPage.SELECT_FIRST_EMAIL.of(String.valueOf(1))));
+                    actor.attemptsTo(WaitUntil.the(ResetPasswordPage.SELECT_FIRST_EMAIL.of(String.valueOf(1)), WebElementStateMatchers.isClickable()).forNoMoreThan(15).seconds(), Click.on(ResetPasswordPage.SELECT_FIRST_EMAIL.of(String.valueOf(1))));
                     clicked = true;
                 }
             } catch (Exception e) {

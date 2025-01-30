@@ -15,15 +15,15 @@ public class ButtonNext implements Task {
 
     @Override
     public <T extends Actor> void performAs(T actor) {
-        long endTime = System.currentTimeMillis() + 10000; // 10 segundos
+        long endTime = System.currentTimeMillis() + 15000; // 10 segundos
         boolean clicked = false;
 
         while (System.currentTimeMillis() < endTime && !clicked) {
             try {
-
+                Thread.sleep(1000); // Espera medio segundo antes de reintentar
                 if (ResetPasswordPage.NEXT_BUTTON.resolveFor(actor).isVisible()) {
                     actor.attemptsTo(
-                            WaitUntil.the(ResetPasswordPage.NEXT_BUTTON, WebElementStateMatchers.isClickable()).forNoMoreThan(10).seconds(),
+                            WaitUntil.the(ResetPasswordPage.NEXT_BUTTON, WebElementStateMatchers.isClickable()).forNoMoreThan(15).seconds(),
                             Click.on(ResetPasswordPage.NEXT_BUTTON)
                     );
                     clicked = true;

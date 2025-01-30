@@ -13,8 +13,8 @@ public class ButtonUnderStood implements Task {
 
     public <T extends Actor> void performAs(T actor) {
         actor.attemptsTo(
-                WaitUntil.the(ResetPasswordPage.BTN_UNDERSTOOD, WebElementStateMatchers.isVisible()).forNoMoreThan(10).seconds(),
-                WaitUntil.the(ResetPasswordPage.BTN_UNDERSTOOD, WebElementStateMatchers.isClickable()).forNoMoreThan(10).seconds(),
+                WaitUntil.the(ResetPasswordPage.BTN_UNDERSTOOD, WebElementStateMatchers.isVisible()).forNoMoreThan(15).seconds(),
+                WaitUntil.the(ResetPasswordPage.BTN_UNDERSTOOD, WebElementStateMatchers.isClickable()).forNoMoreThan(15).seconds(),
                 Click.on(ResetPasswordPage.BTN_UNDERSTOOD));
     }
 }

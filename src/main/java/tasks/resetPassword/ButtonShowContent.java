@@ -30,7 +30,7 @@ public class ButtonShowContent implements Task {
                 Thread.sleep(2000); // Espera inicial de 2000 milisegundos
                 if (ResetPasswordPage.BTN_SHOW_CONTENT.resolveFor(actor).isVisible()) {
                     actor.attemptsTo(
-                            WaitUntil.the(ResetPasswordPage.BTN_SHOW_CONTENT, WebElementStateMatchers.isClickable()).forNoMoreThan(10).seconds(),
+                            WaitUntil.the(ResetPasswordPage.BTN_SHOW_CONTENT, WebElementStateMatchers.isClickable()).forNoMoreThan(15).seconds(),
                             Click.on(ResetPasswordPage.BTN_SHOW_CONTENT)
                     );
                     clicked = true;

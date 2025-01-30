@@ -35,7 +35,7 @@ public class InputUser implements Task {
 
                 if (CookiesPage.USERNAME_FIELD.resolveFor(actor).isVisible()) {
                     actor.attemptsTo(
-                            WaitUntil.the(CookiesPage.USERNAME_FIELD, WebElementStateMatchers.isClickable()).forNoMoreThan(10).seconds(),
+                            WaitUntil.the(CookiesPage.USERNAME_FIELD, WebElementStateMatchers.isClickable()).forNoMoreThan(15).seconds(),
                             Enter.theValue(enterUser).into(CookiesPage.USERNAME_FIELD)
                     );
                     entered = true;

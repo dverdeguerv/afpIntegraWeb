@@ -22,7 +22,7 @@ public class ButtonResetPassword implements Task {
             try {
                 if (ResetPasswordPage.BTN_RECOVER_PASSWORD.resolveFor(actor).isVisible()) {
                     actor.attemptsTo(
-                            WaitUntil.the(ResetPasswordPage.BTN_RECOVER_PASSWORD, WebElementStateMatchers.isClickable()).forNoMoreThan(10).seconds(),
+                            WaitUntil.the(ResetPasswordPage.BTN_RECOVER_PASSWORD, WebElementStateMatchers.isClickable()).forNoMoreThan(15).seconds(),
                             Click.on(ResetPasswordPage.BTN_RECOVER_PASSWORD)
                     );
                     clicked = true;

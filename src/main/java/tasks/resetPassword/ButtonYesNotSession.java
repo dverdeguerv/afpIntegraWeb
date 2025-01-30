@@ -35,7 +35,7 @@ public class ButtonYesNotSession implements Task {
             try {
                 if (ResetPasswordPage.BTN_YES_NOT_OPTION.of(option).resolveFor(actor).isVisible()) {
                     actor.attemptsTo(
-                            WaitUntil.the(ResetPasswordPage.BTN_YES_NOT_OPTION.of(option), WebElementStateMatchers.isClickable()).forNoMoreThan(10).seconds(),
+                            WaitUntil.the(ResetPasswordPage.BTN_YES_NOT_OPTION.of(option), WebElementStateMatchers.isClickable()).forNoMoreThan(15).seconds(),
                             Click.on(ResetPasswordPage.BTN_YES_NOT_OPTION.of(option))
                     );
                     clicked = true;

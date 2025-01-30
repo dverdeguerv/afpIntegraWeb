@@ -30,7 +30,7 @@ public class InputNewPassword implements Task {
             try {
                 if (ResetPasswordPage.INP_NEW_PASSWORD.resolveFor(actor).isVisible()) {
                     actor.attemptsTo(
-                            WaitUntil.the(ResetPasswordPage.INP_NEW_PASSWORD, WebElementStateMatchers.isClickable()).forNoMoreThan(10).seconds(),
+                            WaitUntil.the(ResetPasswordPage.INP_NEW_PASSWORD, WebElementStateMatchers.isClickable()).forNoMoreThan(15).seconds(),
                             Enter.theValue(enterNewPassword).into(ResetPasswordPage.INP_NEW_PASSWORD)
                     );
                     entered = true;

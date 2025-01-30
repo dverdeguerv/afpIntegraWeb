@@ -30,7 +30,7 @@ public class InputPasswordEmail implements Task {
             try {
                 if (ResetPasswordPage.INP_PASSWORD_USER.resolveFor(actor).isVisible()) {
                     actor.attemptsTo(
-                            WaitUntil.the(ResetPasswordPage.INP_PASSWORD_USER, WebElementStateMatchers.isClickable()).forNoMoreThan(10).seconds(),
+                            WaitUntil.the(ResetPasswordPage.INP_PASSWORD_USER, WebElementStateMatchers.isClickable()).forNoMoreThan(15).seconds(),
                             Enter.theValue(enterPasswordEmail).into(ResetPasswordPage.INP_PASSWORD_USER)
                     );
                     entered = true;

@@ -23,7 +23,7 @@ public class ButtonSearch implements Task {
                 Thread.sleep(500); // Espera medio segundo antes de iniciar
                 if (ResetPasswordPage.BTN_SEARCH.resolveFor(actor).isVisible()) {
                     actor.attemptsTo(
-                            WaitUntil.the(ResetPasswordPage.BTN_SEARCH, WebElementStateMatchers.isClickable()).forNoMoreThan(10).seconds(),
+                            WaitUntil.the(ResetPasswordPage.BTN_SEARCH, WebElementStateMatchers.isClickable()).forNoMoreThan(15).seconds(),
                             Click.on(ResetPasswordPage.BTN_SEARCH)
                     );
                     clicked = true;

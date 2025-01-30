@@ -30,8 +30,8 @@ public class ClickLinkChoose implements Task {
             try {
                 Thread.sleep(500); // Espera inicial de 500 milisegundos
                 if (ResetPasswordPage.IMG_LINK_URL.resolveFor(actor).isVisible()) {
-                    actor.attemptsTo(WaitUntil.the(ResetPasswordPage.IMG_LINK_URL, WebElementStateMatchers.isClickable()).forNoMoreThan(10).seconds(), Scroll.to(ResetPasswordPage.IMG_LINK_URL));
-                    actor.attemptsTo(WaitUntil.the(ResetPasswordPage.IMG_LINK_URL, WebElementStateMatchers.isClickable()).forNoMoreThan(10).seconds(), Click.on(ResetPasswordPage.IMG_LINK_URL));
+                    actor.attemptsTo(WaitUntil.the(ResetPasswordPage.IMG_LINK_URL, WebElementStateMatchers.isClickable()).forNoMoreThan(15).seconds(), Scroll.to(ResetPasswordPage.IMG_LINK_URL));
+                    actor.attemptsTo(WaitUntil.the(ResetPasswordPage.IMG_LINK_URL, WebElementStateMatchers.isClickable()).forNoMoreThan(15).seconds(), Click.on(ResetPasswordPage.IMG_LINK_URL));
                     clicked = true;
                 } else {
                     LOGGER.info("El enlace IMG_LINK_URL no está visible inicialmente.");

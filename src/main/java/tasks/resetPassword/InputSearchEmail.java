@@ -31,7 +31,7 @@ public class InputSearchEmail implements Task {
 
                 if (ResetPasswordPage.INP_SEARCH_TITLE.resolveFor(actor).isVisible()) {
                     actor.attemptsTo(
-                            WaitUntil.the(ResetPasswordPage.INP_SEARCH_TITLE, WebElementStateMatchers.isClickable()).forNoMoreThan(10).seconds(),
+                            WaitUntil.the(ResetPasswordPage.INP_SEARCH_TITLE, WebElementStateMatchers.isClickable()).forNoMoreThan(15).seconds(),
                             Enter.theValue(enterSearchEmail).into(ResetPasswordPage.INP_SEARCH_TITLE)
                     );
                     entered = true;

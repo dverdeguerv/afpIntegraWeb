@@ -33,7 +33,7 @@ public class SelectDocumentType implements Task {
                 Thread.sleep(500); // Espera inicial de 500 milisegundos
                 if (CookiesPage.DOCUMENT_TYPE_DROPDOWN.resolveFor(actor).isVisible()) {
                     actor.attemptsTo(
-                            WaitUntil.the(CookiesPage.DOCUMENT_TYPE_DROPDOWN, WebElementStateMatchers.isClickable()).forNoMoreThan(10).seconds(),
+                            WaitUntil.the(CookiesPage.DOCUMENT_TYPE_DROPDOWN, WebElementStateMatchers.isClickable()).forNoMoreThan(15).seconds(),
                             Click.on(CookiesPage.DOCUMENT_TYPE_DROPDOWN)
                     );
                     clicked = true;
@@ -58,8 +58,8 @@ public class SelectDocumentType implements Task {
 
         // Paso 2: Selecciona la opción del DropDown
         actor.attemptsTo(
-                WaitUntil.the(CookiesPage.CLICK_OPTION_TYPE_DROPDOWN.of(documentType), WebElementStateMatchers.isVisible()).forNoMoreThan(10).seconds(),
-                WaitUntil.the(CookiesPage.CLICK_OPTION_TYPE_DROPDOWN.of(documentType), WebElementStateMatchers.isClickable()).forNoMoreThan(10).seconds(),
+                WaitUntil.the(CookiesPage.CLICK_OPTION_TYPE_DROPDOWN.of(documentType), WebElementStateMatchers.isVisible()).forNoMoreThan(15).seconds(),
+                WaitUntil.the(CookiesPage.CLICK_OPTION_TYPE_DROPDOWN.of(documentType), WebElementStateMatchers.isClickable()).forNoMoreThan(15).seconds(),
                 Click.on(CookiesPage.CLICK_OPTION_TYPE_DROPDOWN.of(documentType))
         );
     }

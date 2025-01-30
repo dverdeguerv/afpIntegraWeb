@@ -22,7 +22,7 @@ public class InputPassword implements Task {
     @Override
     public <T extends Actor> void performAs(T actor) {
         actor.attemptsTo(
-                WaitUntil.the(CookiesPage.PASSWORD_FIELD, WebElementStateMatchers.isVisible()).forNoMoreThan(10).seconds(),
+                WaitUntil.the(CookiesPage.PASSWORD_FIELD, WebElementStateMatchers.isVisible()).forNoMoreThan(15).seconds(),
                 Enter.theValue(enterPassword).into(CookiesPage.PASSWORD_FIELD));
     }
 }

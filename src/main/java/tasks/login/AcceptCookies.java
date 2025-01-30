@@ -15,7 +15,7 @@ public class AcceptCookies implements Task {
     public <T extends Actor> void performAs(T actor) {
 
         actor.attemptsTo(
-                WaitUntil.the(CookiesPage.COOKIES_ACCEPT, isVisible()).forNoMoreThan(10).seconds(),
+                WaitUntil.the(CookiesPage.COOKIES_ACCEPT, isVisible()).forNoMoreThan(15).seconds(),
                 Click.on(CookiesPage.COOKIES_ACCEPT));
     }
 

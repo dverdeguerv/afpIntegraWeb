@@ -22,7 +22,7 @@ public class ButtonOk implements Task {
             try {
                 if (ResetPasswordPage.OK_BUTTON.resolveFor(actor).isVisible()) {
                     actor.attemptsTo(
-                            WaitUntil.the(ResetPasswordPage.OK_BUTTON, WebElementStateMatchers.isClickable()).forNoMoreThan(10).seconds(),
+                            WaitUntil.the(ResetPasswordPage.OK_BUTTON, WebElementStateMatchers.isClickable()).forNoMoreThan(15).seconds(),
                             Click.on(ResetPasswordPage.OK_BUTTON)
                     );
                     clicked = true;

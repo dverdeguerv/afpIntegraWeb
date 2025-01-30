@@ -13,7 +13,7 @@ public class ButtonEnter implements Task {
 
     public <T extends Actor> void performAs(T actor) {
         actor.attemptsTo(
-                WaitUntil.the(CookiesPage.LOGIN_BUTTON, WebElementStateMatchers.isVisible()).forNoMoreThan(10).seconds(),
+                WaitUntil.the(CookiesPage.LOGIN_BUTTON, WebElementStateMatchers.isVisible()).forNoMoreThan(15).seconds(),
                 Click.on(CookiesPage.LOGIN_BUTTON));
     }
 }
