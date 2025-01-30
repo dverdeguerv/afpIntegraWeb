@@ -32,14 +32,20 @@ public class AWSDeviceFarmDriverFactory {
             case "chrome":
                 ChromeOptions chromeOptions = new ChromeOptions();
                 chromeOptions.addArguments("--incognito");
+                chromeOptions.addArguments("--lang=es");
+                chromeOptions.addArguments("--start-maximized");
                 return createRemoteWebDriver(chromeOptions);
             case "firefox":
                 FirefoxOptions firefoxOptions = new FirefoxOptions();
                 firefoxOptions.addArguments("-private");
+                firefoxOptions.addArguments("--lang=es");
+                firefoxOptions.addArguments("--start-maximized");
                 return createRemoteWebDriver(firefoxOptions);
             case "edge":
                 EdgeOptions edgeOptions = new EdgeOptions();
                 edgeOptions.addArguments("-inprivate");
+                edgeOptions.addArguments("--lang=es");
+                edgeOptions.addArguments("--start-maximized");
                 return createRemoteWebDriver(edgeOptions);
             default:
                 throw new IllegalArgumentException("Browser not supported: " + browser);
