@@ -34,7 +34,7 @@ public class ResetPasswordPage {
     public static final Target BTN_UNDERSTOOD = Target.the("Mensaje de verificación del cambio de contraseña exitoso")
             .located(By.xpath("//*[@class = 'Button_c_button__I_x2_ Button_c_button__SizeMedium__lNORL Button_c_button__container_theme__uEpvR  ']"));
     public static final Target BTN_SHOW_CONTENT = Target.the("Boton de mostrar contenido")
-            .located(By.xpath("(//*[@class = 'fui-MessageBarActions r1t4x98y ___91fxuk0 f1e8xxv9 f1gaxbfw fqcjy3b fibjyge f1p3vkop'])/button[2]"));
+            .locatedBy("//button[text()='Mostrar contenido bloqueado']");
     public static final Target IMG_LINK_URL = Target.the("Click en la imagen de ingresa aqui")
             .located(By.xpath("(//*[@data-imagetype])[2]"));
     public static final Target OK_BUTTON = Target.the("Click al botón Entendido")
