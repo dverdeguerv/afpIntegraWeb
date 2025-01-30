@@ -121,23 +121,29 @@ stages:
                   $greeting = "Buenas noches"
                 }
                 
-                # Fecha y hora actuales 
-                $currentDate = $peTime.ToString("dd 'de' MMMM 'del' yyyy", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE")) 
-                $currentTime = $peTime.ToString("hh:mm tt", [System.Globalization.CultureInfo]::GetCultureInfo("es-PE"))
-                
                 # Leer el archivo cucumber.json
                 $cucumberReportPath = "target/cucumber-reports/cucumber.json"
                 $cucumberReport = Get-Content $cucumberReportPath -Raw -Encoding UTF8 | ConvertFrom-Json
                 
-                # Obtener la fecha y hora de inicio y finalización del primer y último escenario
+                # Inicializar variables para la hora de inicio y duración total
                 $startTime = [DateTime]::Parse($cucumberReport[0].elements[0].start_timestamp)
-                $lastScenario = $cucumberReport[-1].elements[-1]
-                $endTime = [DateTime]::Parse($lastScenario.start_timestamp).AddMilliseconds($lastScenario.steps[-1].result.duration / 1000000)
-                $duration = $endTime - $startTime
+                $totalDuration = [TimeSpan]::Zero
                 
+                # Sumar las duraciones de todos los escenarios
+                foreach ($feature in $cucumberReport) {
+                  foreach ($scenario in $feature.elements) {
+                    $scenarioStartTime = [DateTime]::Parse($scenario.start_timestamp)
+                    $scenarioEndTime = $scenarioStartTime.AddMilliseconds($scenario.steps[-1].result.duration / 1000000)
+                    $totalDuration += $scenarioEndTime - $scenarioStartTime
+                  }
+                }
+                
+                $endTime = $startTime.Add($totalDuration)
+                
+                # Formatear las fechas y la duración
                 $startTimeFormatted = $startTime.ToString("MMM dd, yyyy HH:mm:ss")
                 $endTimeFormatted = $endTime.ToString("MMM dd, yyyy HH:mm:ss")
-                $durationFormatted = $duration.TotalSeconds.ToString("0") + "s"
+                $durationFormatted = $totalDuration.TotalSeconds.ToString("0") + "s"
                 
                 $featuresTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th></tr>"
                 foreach ($feature in $cucumberReport) {
