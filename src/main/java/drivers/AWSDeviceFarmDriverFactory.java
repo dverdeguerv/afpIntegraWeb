@@ -1,6 +1,5 @@
 package drivers;
 
-
 import net.serenitybdd.model.environment.ConfiguredEnvironment;
 import net.thucydides.model.util.EnvironmentVariables;
 import org.openqa.selenium.Capabilities;
@@ -31,11 +30,17 @@ public class AWSDeviceFarmDriverFactory {
     public static WebDriver createRemoteDriver(String browser) throws Exception {
         switch (browser.toLowerCase()) {
             case "chrome":
-                return createRemoteWebDriver(new ChromeOptions());
+                ChromeOptions chromeOptions = new ChromeOptions();
+                chromeOptions.addArguments("--incognito");
+                return createRemoteWebDriver(chromeOptions);
             case "firefox":
-                return createRemoteWebDriver(new FirefoxOptions());
+                FirefoxOptions firefoxOptions = new FirefoxOptions();
+                firefoxOptions.addArguments("-private");
+                return createRemoteWebDriver(firefoxOptions);
             case "edge":
-                return createRemoteWebDriver(new EdgeOptions());
+                EdgeOptions edgeOptions = new EdgeOptions();
+                edgeOptions.addArguments("-inprivate");
+                return createRemoteWebDriver(edgeOptions);
             default:
                 throw new IllegalArgumentException("Browser not supported: " + browser);
         }
