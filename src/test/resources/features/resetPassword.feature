@@ -26,14 +26,14 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     Then  el usuario debería ver el mensaje de "<mensaje>"
 
     Examples:
-      | casoPrueba | tipoDocumento | usuario  | usuarioOutlook                | contraseñaOutlook | nuevaContraseña | mensaje                         | contraseña   |
+      | casoPrueba | tipoDocumento | usuario  | usuarioOutlook                | contraseñaOutlook | nuevaContraseña | mensaje                         | contraseña     |
 #      | PRUEBA     | DNI           | 07374061 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | Cercania2002    | Bienvenido a tu Agencia Digit  al | Cercania2002 |
 #      | PRUEBA 2   | DNI           | 07186832 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | Nueva123        | Bienvenido a tu Agencia Digital | Nueva123   |
 #      | PRUEBA 3   | CE            | 00277579 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | Nueva123        | Bienvenido a tu Agencia Digital | Nueva123   |
 #      | CP01       | DNI           | 72159283 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | Cercania2006    | Bienvenido a tu Agencia Digital | Cercania2006 |
 #      | CP02       | CE            | 001108718 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave2110  | Bienvenido a tu Agencia Digital | NuevaClave2110 |
-      | CP03       | PAS           | D588394 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave2140  | Bienvenido a tu Agencia Digital | NuevaClave2140 |
-#      | CP04       | PTP           | 85808405 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave2595  | Bienvenido a tu Agencia Digital | NuevaClave2595 |
+#      | CP03       | PAS           | D588394 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave2140  | Bienvenido a tu Agencia Digital | NuevaClave2140 |
+      | CP04       | PTP           | 85808405 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave2555  | Bienvenido a tu Agencia Digital | NuevaClave2555 |
 #      | CP05       | CRE           | 09783628 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave0525  | Bienvenida a tu Agencia Digital | NuevaClave0525 |
 #      | CP06       | CIE           | 0962710232 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave0025  | Bienvenida a tu Agencia Digital | NuevaClave0025 |
 #      | CP07       | CSR           | 742402050 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave0025  | Bienvenido a tu Agencia Digital | NuevaClave0025 |
