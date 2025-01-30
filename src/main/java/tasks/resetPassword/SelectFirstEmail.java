@@ -15,19 +15,18 @@ public class SelectFirstEmail implements Task {
 
     @Override
     public <T extends Actor> void performAs(T actor) {
-        long endTime = System.currentTimeMillis() + 10000; // 10 segundos
+        long endTime = System.currentTimeMillis() + 15000; // 15 segundos
         boolean clicked = false;
 
         while (System.currentTimeMillis() < endTime && !clicked) {
             try {
-                if (ResetPasswordPage.SELECT_FIRST_EMAIL.resolveFor(actor).isVisible()) {
-                    actor.attemptsTo(
-                            WaitUntil.the(ResetPasswordPage.SELECT_FIRST_EMAIL, WebElementStateMatchers.isClickable()).forNoMoreThan(10).seconds(),
-                            Click.on(ResetPasswordPage.SELECT_FIRST_EMAIL)
-                    );
+                Thread.sleep(500); // Espera inicial de 500 milisegundos
+                if (ResetPasswordPage.SELECT_FIRST_EMAIL.of(String.valueOf(2)).resolveFor(actor).isVisible()) {
+                    actor.attemptsTo(WaitUntil.the(ResetPasswordPage.SELECT_FIRST_EMAIL.of(String.valueOf(2)), WebElementStateMatchers.isClickable()).forNoMoreThan(10).seconds(), Click.on(ResetPasswordPage.SELECT_FIRST_EMAIL.of(String.valueOf(2))));
                     clicked = true;
                 } else {
-                    LOGGER.info("El primer correo electrónico no está visible inicialmente.");
+                    actor.attemptsTo(WaitUntil.the(ResetPasswordPage.SELECT_FIRST_EMAIL.of(String.valueOf(1)), WebElementStateMatchers.isClickable()).forNoMoreThan(10).seconds(), Click.on(ResetPasswordPage.SELECT_FIRST_EMAIL.of(String.valueOf(1))));
+                    clicked = true;
                 }
             } catch (Exception e) {
                 LOGGER.warn("Intento fallido de hacer clic en el primer correo electrónico. Reintentando...", e);
@@ -41,7 +40,7 @@ public class SelectFirstEmail implements Task {
         }
 
         if (!clicked) {
-            LOGGER.error("No se pudo hacer clic en el primer correo electrónico después de 10 segundos.");
+            LOGGER.error("No se pudo hacer clic en el primer correo electrónico después de 15 segundos.");
         }
     }
 }

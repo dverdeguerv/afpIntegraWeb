@@ -20,6 +20,7 @@ public class ButtonContinue implements Task {
 
         while (System.currentTimeMillis() < endTime && !clicked) {
             try {
+                Thread.sleep(500); // Espera medio segundo antes de inciar
                 if (ResetPasswordPage.CONTINUE_BUTTON.resolveFor(actor).isVisible()) {
                     actor.attemptsTo(
                             WaitUntil.the(ResetPasswordPage.CONTINUE_BUTTON, WebElementStateMatchers.isClickable()).forNoMoreThan(10).seconds(),

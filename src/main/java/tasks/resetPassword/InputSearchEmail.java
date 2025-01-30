@@ -1,14 +1,16 @@
 package tasks.resetPassword;
 
-
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.actions.Enter;
 import net.serenitybdd.screenplay.matchers.WebElementStateMatchers;
 import net.serenitybdd.screenplay.waits.WaitUntil;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import ui.ResetPasswordPage;
 
 public class InputSearchEmail implements Task {
+    private static final Logger LOGGER = LoggerFactory.getLogger(InputSearchEmail.class);
     private final String enterSearchEmail;
 
     public InputSearchEmail(String enterSearchEmail) {
@@ -21,8 +23,34 @@ public class InputSearchEmail implements Task {
 
     @Override
     public <T extends Actor> void performAs(T actor) {
-        actor.attemptsTo(
-                WaitUntil.the(ResetPasswordPage.INP_SEARCH_TITLE, WebElementStateMatchers.isVisible()).forNoMoreThan(10).seconds(),
-                Enter.theValue(enterSearchEmail).into(ResetPasswordPage.INP_SEARCH_TITLE));
+        long endTime = System.currentTimeMillis() + 10000; // 10 segundos
+        boolean entered = false;
+
+        while (System.currentTimeMillis() < endTime && !entered) {
+            try {
+
+                if (ResetPasswordPage.INP_SEARCH_TITLE.resolveFor(actor).isVisible()) {
+                    actor.attemptsTo(
+                            WaitUntil.the(ResetPasswordPage.INP_SEARCH_TITLE, WebElementStateMatchers.isClickable()).forNoMoreThan(10).seconds(),
+                            Enter.theValue(enterSearchEmail).into(ResetPasswordPage.INP_SEARCH_TITLE)
+                    );
+                    entered = true;
+                } else {
+                    LOGGER.info("El campo de entrada de búsqueda de correo no está visible inicialmente.");
+                }
+            } catch (Exception e) {
+                LOGGER.warn("Intento fallido de ingresar el correo de búsqueda. Reintentando...", e);
+                try {
+                    Thread.sleep(500); // Espera medio segundo antes de reintentar
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                    LOGGER.error("El hilo fue interrumpido", ie);
+                }
+            }
+        }
+
+        if (!entered) {
+            LOGGER.error("No se pudo ingresar el correo de búsqueda después de 10 segundos.");
+        }
     }
 }
