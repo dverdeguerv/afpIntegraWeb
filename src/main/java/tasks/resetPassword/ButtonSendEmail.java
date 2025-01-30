@@ -24,11 +24,12 @@ public class ButtonSendEmail implements Task {
 
     @Override
     public <T extends Actor> void performAs(T actor) {
-        long endTime = System.currentTimeMillis() + 10000; // 10 segundos
+        long endTime = System.currentTimeMillis() + 15000; // 10 segundos
         boolean clicked = false;
 
         while (System.currentTimeMillis() < endTime && !clicked) {
             try {
+                Thread.sleep(500); // Espera medio segundo antes de reintentar
                 if (ResetPasswordPage.BTN_SEND_EMAIL.of(clickSendEMail).resolveFor(actor).isVisible()) {
                     actor.attemptsTo(
                             WaitUntil.the(ResetPasswordPage.BTN_SEND_EMAIL.of(clickSendEMail), WebElementStateMatchers.isClickable()).forNoMoreThan(10).seconds(),
