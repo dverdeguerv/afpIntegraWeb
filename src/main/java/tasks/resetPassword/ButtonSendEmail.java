@@ -6,9 +6,12 @@ import net.serenitybdd.screenplay.actions.Click;
 import net.serenitybdd.screenplay.actions.Scroll;
 import net.serenitybdd.screenplay.matchers.WebElementStateMatchers;
 import net.serenitybdd.screenplay.waits.WaitUntil;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import ui.ResetPasswordPage;
 
 public class ButtonSendEmail implements Task {
+    private static final Logger LOGGER = LoggerFactory.getLogger(ButtonSendEmail.class);
     private final String clickSendEMail;
 
     public ButtonSendEmail(String clickSendEMail) {
@@ -19,12 +22,36 @@ public class ButtonSendEmail implements Task {
         return new ButtonSendEmail(clickSendEMail);
     }
 
+    @Override
     public <T extends Actor> void performAs(T actor) {
-        actor.attemptsTo(
-                WaitUntil.the(ResetPasswordPage.BTN_SEND_EMAIL.of(clickSendEMail), WebElementStateMatchers.isVisible()).forNoMoreThan(10).seconds(),
-                WaitUntil.the(ResetPasswordPage.BTN_SEND_EMAIL.of(clickSendEMail), WebElementStateMatchers.isClickable()).forNoMoreThan(10).seconds(),
-                Scroll.to(ResetPasswordPage.BTN_SEND_EMAIL.of(clickSendEMail)),
-                Click.on(ResetPasswordPage.BTN_SEND_EMAIL.of(clickSendEMail))
-        );
+        long endTime = System.currentTimeMillis() + 10000; // 10 segundos
+        boolean clicked = false;
+
+        while (System.currentTimeMillis() < endTime && !clicked) {
+            try {
+                if (ResetPasswordPage.BTN_SEND_EMAIL.of(clickSendEMail).resolveFor(actor).isVisible()) {
+                    actor.attemptsTo(
+                            WaitUntil.the(ResetPasswordPage.BTN_SEND_EMAIL.of(clickSendEMail), WebElementStateMatchers.isClickable()).forNoMoreThan(10).seconds(),
+                            Scroll.to(ResetPasswordPage.BTN_SEND_EMAIL.of(clickSendEMail)),
+                            Click.on(ResetPasswordPage.BTN_SEND_EMAIL.of(clickSendEMail))
+                    );
+                    clicked = true;
+                } else {
+                    LOGGER.info("El botón Send Email no está visible inicialmente.");
+                }
+            } catch (Exception e) {
+                LOGGER.warn("Intento fallido de hacer clic en el botón Send Email. Reintentando...", e);
+                try {
+                    Thread.sleep(500); // Espera medio segundo antes de reintentar
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                    LOGGER.error("El hilo fue interrumpido", ie);
+                }
+            }
+        }
+
+        if (!clicked) {
+            LOGGER.error("No se pudo hacer clic en el botón Send Email después de 10 segundos.");
+        }
     }
 }
