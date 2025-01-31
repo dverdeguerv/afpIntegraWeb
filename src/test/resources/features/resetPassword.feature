@@ -27,7 +27,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
 
     Examples:
       | casoPrueba | tipoDocumento | usuario  | usuarioOutlook                | contraseñaOutlook | nuevaContraseña | mensaje                         | contraseña     |
-#      | PRUEBA     | DNI           | 07374061 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | Cercania2002    | Bienvenido a tu Agencia Digit  al | Cercania2002 |
+      | PRUEBA     | DNI           | 07374061 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | Cercania2099    | Bienvenido a tu Agencia Digit  al | Cercania2099 |
 #      | PRUEBA 2   | DNI           | 07186832 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | Nueva123        | Bienvenido a tu Agencia Digital | Nueva123   |
 #      | PRUEBA 3   | CE            | 00277579 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | Nueva123        | Bienvenido a tu Agencia Digital | Nueva123   |
 #      | CP01       | DNI           | 72159283 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | Cercania2006    | Bienvenido a tu Agencia Digital | Cercania2006 |
@@ -39,7 +39,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
 #      | CP07       | CSR           | 742402050 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave0025  | Bienvenido a tu Agencia Digital | NuevaClave0025 |
 #       | CP08       | CPP           | 1234567890 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave0115  | Bienvenido a tu Agencia Digital | NuevaClave0115 |
 #      | CP09       | CIA           | 72777884 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave0095  | Bienvenido a tu Agencia Digital | NuevaClave0095 |
-      | CP10       | CFA           | 31974330 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave0095  | Bienvenido a tu Agencia Digital | NuevaClave0095 |
+#     | CP10       | CFA           | 31974330 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave0095  | Bienvenido a tu Agencia Digital | NuevaClave0095 |
 
 #  @unhappy @forgotPassword @esc02
 #  Scenario Outline: El usuario no puede cambiar la contraseña por usuario incompleto
