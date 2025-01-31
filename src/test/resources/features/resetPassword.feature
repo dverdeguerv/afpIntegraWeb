@@ -27,8 +27,8 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
 
     Examples:
       | casoPrueba | tipoDocumento | usuario  | usuarioOutlook                | contraseñaOutlook | nuevaContraseña | mensaje                         | contraseña     |
-      | PRUEBA     | DNI           | 07374061 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | Cercania2099    | Bienvenido a tu Agencia Digit  al | Cercania2099 |
-#      | PRUEBA 2   | DNI           | 07186832 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | Nueva123        | Bienvenido a tu Agencia Digital | Nueva123   |
+#      | PRUEBA     | DNI           | 07374061 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | Cercania2099    | Bienvenido a tu Agencia Digital | Cercania2099 |
+      | PRUEBA 2   | DNI           | 07186832 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | Nueva999        | Bienvenido a tu Agencia Digital | Nueva999   |
 #      | PRUEBA 3   | CE            | 00277579 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | Nueva123        | Bienvenido a tu Agencia Digital | Nueva123   |
 #      | CP01       | DNI           | 72159283 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | Cercania2006    | Bienvenido a tu Agencia Digital | Cercania2006 |
 #      | CP02       | CE            | 001108718 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave2110  | Bienvenido a tu Agencia Digital | NuevaClave2110 |
