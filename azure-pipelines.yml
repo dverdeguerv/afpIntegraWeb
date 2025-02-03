@@ -92,164 +92,152 @@ stages:
               archiveFile: '$(CUCUMBER_REPORTS)'
               replaceExistingArchive: true
             displayName: 'Archivar informes de Cucumber'
-#
-#          - task: PowerShell@2
-#            displayName: 'Enviar reporte por correo'
-#            condition: and(always(), eq('${{ parameters.sendEmail }}', true))
-#            inputs:
-#              targetType: 'inline'
-#              script: |
-#                $smtpServer = "smtp.office365.com"
-#                $smtpPort = 587
-#                $smtpUser = "$(smtpUser)" # Usamos las variables del grupo aquí
-#                $smtpPassword = "$(smtpPassword)" # Usamos las variables del grupo aquí
-#                $recipients = "$(smtpRecipients)" # Usamos las variables del grupo aquí
-#                $subject = "Resultados de Pruebas Automatizadas"
-#                $buildLink = "$(System.TeamFoundationCollectionUri)$(System.TeamProject)/_build/results?buildId=$(Build.BuildId)&view=results"
-#
-#                # Obtener la hora local de PE
-#                $timeZone = [System.TimeZoneInfo]::FindSystemTimeZoneById('SA Pacific Standard Time')
-#                $peTime = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([System.DateTime]::UtcNow, $timeZone.Id)
-#
-#                # Determinar el saludo según la hora del día en PE
-#                $hour = $peTime.Hour
-#                if ($hour -ge 6 -and $hour -lt 12) {
-#                  $greeting = "Buenos días"
-#                } elseif ($hour -ge 12 -and $hour -lt 18) {
-#                  $greeting = "Buenas tardes"
-#                } else {
-#                  $greeting = "Buenas noches"
-#                }
-#
-#                # Leer el archivo index.html con codificación UTF8
-#                $htmlPath = "target/site/serenity/index.html"
-#                $htmlContent = Get-Content $htmlPath -Raw -Encoding UTF8
-#
-#                # Extraer la fecha y hora de inicio y finalización usando expresiones regulares
-#                $startTimeMatch = [regex]::Match($htmlContent, '(?<=Tests Started\s*<\/td>\s*<td>)(.*?)(?=<\/td>)')
-#                $endTimeMatch = [regex]::Match($htmlContent, '(?<=Tests Finished\s*<\/td>\s*<td>)(.*?)(?=<\/td>)')
-#                $durationMatch = [regex]::Match($htmlContent, '(?<=Total Duration\s*<\/td>\s*<td>)(.*?)(?=<\/td>)')
-#
-#                $startTimeString = $startTimeMatch.Value
-#                $endTimeString = $endTimeMatch.Value
-#
-#                # Imprimir las fechas extraídas para diagnóstico
-#                Write-Host "Start Time String: $startTimeString"
-#                Write-Host "End Time String: $endTimeString"
-#
-#                # Tratar de convertir las fechas de inicio y finalización
-#                try {
-#                  $startTime = [DateTime]::Parse($startTimeString)
-#                  $endTime = [DateTime]::Parse($endTimeString)
-#                } catch {
-#                  Write-Error "Error al convertir las fechas: $_"
-#                  $startTime = [DateTime]::Now
-#                  $endTime = [DateTime]::Now
-#                }
-#
-#                $totalDurationSeconds = $durationMatch.Value.Replace("s", "") -as [double]
-#
-#                # Formatear las fechas y la duración
-#                $startTimeFormatted = $startTime.ToString("MMM dd, yyyy HH:mm:ss")
-#                $endTimeFormatted = $endTime.ToString("MMM dd, yyyy HH:mm:ss")
-#                $durationFormatted = $totalDurationSeconds.ToString("0.00") + "s"
-#
-#                # Leer el archivo cucumber.json
-#                $cucumberReportPath = "target/cucumber-reports/cucumber.json"
-#                $cucumberReport = Get-Content $cucumberReportPath -Raw -Encoding UTF8 | ConvertFrom-Json
-#
-#                $featuresTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th></tr>"
-#                foreach ($feature in $cucumberReport) {
-#                  $rowspan = $feature.elements.Count
-#                  $scenarioStatus = "passed"
-#                  foreach ($element in $feature.elements) {
-#                    foreach ($step in $element.steps) {
-#                      if ($step.result.status -eq "failed") {
-#                        $scenarioStatus = "failed"
-#                        break
-#                      }
-#                    }
-#                    if ($scenarioStatus -eq "failed") {
-#                      break
-#                    }
-#                  }
-#                  $featuresTable += "<tr><td rowspan='$rowspan'>$($feature.name)</td><td>$($feature.elements[0].name)</td><td>$scenarioStatus</td></tr>"
-#                  for ($i = 1; $i -lt $rowspan; $i++) {
-#                    $featuresTable += "<tr><td>$($feature.elements[$i].name)</td><td>$scenarioStatus</td></tr>"
-#                  }
-#                }
-#                $featuresTable += "</table>"
-#
-#                $body = @"
-#                      <p>$greeting estimados,</p>
-#                      <p>Le informamos que se han completado las pruebas automatizadas para el siguiente flujo:</p>
-#                      <p><strong>Features y escenarios ejecutados:</strong></p>
-#                      $featuresTable
-#                      <p><strong>Detalles de la Ejecución:</strong></p>
-#                      <ul>
-#                      <li>Fecha y Hora de Inicio: <strong>$startTimeFormatted</strong></li>
-#                      <li>Fecha y Hora de Finalización: <strong>$endTimeFormatted</strong></li>
-#                      <li>Duración Total: <strong>$durationFormatted</strong></li>
-#                      </ul>
-#                      <p>Puede descargar el reporte desde Azure DevOps haciendo clic en el siguiente enlace: <a href="$buildLink">Ver resultados</a></p>
-#                      <div>
-#                      <p>Por favor, siga estos pasos para acceder y revisar los reportes:</p>
-#                      <ol>
-#                      <li>Acceder a los archivos generados:
-#                        <ol>
-#                        <li>Hacer clic en el enlace proporcionado en este correo.</li>
-#                        <li>Buscar y hacer clic en "1 published" para ver los archivos generados.</li>
-#                        </ol>
-#                      </li>
-#                      <li>Revisar el reporte de Serenity:
-#                        <ol>
-#                        <li>Abrir la carpeta "AllReports".</li>
-#                        <li>Verificar que nos encontremos en la página "Artifacts".</li>
-#                        <li>Descargar y descomprimir <strong>serenity-reports.zip</strong>.</li>
-#                        <li>Abrir <strong>index.html</strong> para ver el reporte.</li>
-#                        </ol>
-#                      </li>
-#                      <li>Revisar el reporte de Cucumber:
-#                        <ol>
-#                        <li>Descargar y descomprimir <strong>cucumber-reports.zip</strong>.</li>
-#                        <li>Buscar <strong>cucumber.json</strong> para métricas.</li>
-#                        </ol>
-#                      </li>
-#                      </ol>
-#                      </div>
-#                      <p>Por favor, revisa los resultados y avísame si tienes alguna pregunta o necesitas alguna aclaración adicional.</p>
-#                      <p>Gracias por tu atención.</p>
-#                      <p>Saludos,</p>
-#                "@
-#
-#                # Convertir la contraseña a un formato seguro
-#                $securePassword = ConvertTo-SecureString $smtpPassword -AsPlainText -Force
-#                $credential = New-Object System.Management.Automation.PSCredential($smtpUser, $securePassword)
-#
-#                # Validar conexión SMTP
-#                Write-Host "Validando conexión SMTP..."
-#                $smtp = New-Object Net.Mail.SmtpClient($smtpServer, $smtpPort)
-#                $smtp.EnableSsl = $true
-#                $smtp.Credentials = $credential
-#
-#                try {
-#                    $recipientList = $recipients -replace ';', ',' -split ','
-#                    # Enviar correo con el informe
-#                    Send-MailMessage -From $smtpUser `
-#                                     -To $recipientList `
-#                                     -Subject $subject `
-#                                     -BodyAsHtml `
-#                                     -Body $body `
-#                                     -SmtpServer $smtpServer `
-#                                     -Port $smtpPort `
-#                                     -UseSsl `
-#                                     -Credential $credential `
-#                                     -Encoding ([System.Text.Encoding]::UTF8)
-#
-#                    Write-Host "Correo enviado exitosamente."
-#                } catch {
-#                    Write-Error "Error al conectar o enviar el correo: $_"
-#                }
+
+          - task: PowerShell@2
+            displayName: 'Enviar reporte por correo'
+            condition: and(always(), eq('${{ parameters.sendEmail }}', true))
+            inputs:
+              targetType: 'inline'
+              script: |
+                $smtpServer = "smtp.office365.com"
+                $smtpPort = 587
+                $smtpUser = "$(smtpUser)" # Usamos las variables del grupo aquí
+                $smtpPassword = "$(smtpPassword)" # Usamos las variables del grupo aquí
+                $recipients = "$(smtpRecipients)" # Usamos las variables del grupo aquí
+                $subject = "Resultados de Pruebas Automatizadas"
+                $buildLink = "$(System.TeamFoundationCollectionUri)$(System.TeamProject)/_build/results?buildId=$(Build.BuildId)&view=results"
+                
+                # Obtener la hora local de PE 
+                $timeZone = [System.TimeZoneInfo]::FindSystemTimeZoneById('SA Pacific Standard Time')
+                $peTime = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([System.DateTime]::UtcNow, $timeZone.Id)
+
+                # Determinar el saludo según la hora del día en PE
+                $hour = $peTime.Hour
+                if ($hour -ge 6 -and $hour -lt 12) {
+                  $greeting = "Buenos días"
+                } elseif ($hour -ge 12 -and $hour -lt 18) {
+                  $greeting = "Buenas tardes"
+                } else {
+                  $greeting = "Buenas noches"
+                }
+                
+                # Leer el archivo index.html con codificación UTF8
+                $htmlPath = "target/site/serenity/index.html"
+                $htmlContent = Get-Content $htmlPath -Raw -Encoding UTF8
+                
+                # Extraer la fecha y hora de inicio usando expresiones regulares
+                $startMatch = [regex]::Match($htmlContent, "(?<=Tests Started\s*<\/td>\s*<td>)[^<]+")
+                $startTimeString = if ($startMatch.Success) { $startMatch.Value } else { $null }
+          
+                # Extraer la fecha y hora de fin usando expresiones regulares
+                $endMatch = [regex]::Match($htmlContent, "(?<=Tests\s*Finished\s*<\/td>\s*<td>)[^<]+")
+                $endTimeString = if ($endMatch.Success) { $endMatch.Value } else { $null }
+          
+                # Extraer la duración usando expresiones regulares
+                $durationMatch = [regex]::Match($htmlContent, "(?<=Total\s*Duration\s*<\/td>\s*<td>)[^<]+")
+                $durationString = if ($durationMatch.Success) { $durationMatch.Value } else { $null }
+                
+                # Imprimir las fechas extraídas para diagnóstico
+                Write-Host "Start Time String: $startTimeString"
+                Write-Host "End Time String: $endTimeString"
+                Write-Host "Duration String: $durationString"
+                
+                # Leer el archivo cucumber.json
+                $cucumberReportPath = "target/cucumber-reports/cucumber.json"
+                $cucumberReport = Get-Content $cucumberReportPath -Raw -Encoding UTF8 | ConvertFrom-Json
+
+                $featuresTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th></tr>"
+                foreach ($feature in $cucumberReport) {
+                  $rowspan = $feature.elements.Count
+                  $scenarioStatus = "passed"
+                  foreach ($element in $feature.elements) {
+                    foreach ($step in $element.steps) {
+                      if ($step.result.status -eq "failed") {
+                        $scenarioStatus = "failed"
+                        break
+                      }
+                    }
+                    if ($scenarioStatus -eq "failed") {
+                      break
+                    }
+                  }
+                  $featuresTable += "<tr><td rowspan='$rowspan'>$($feature.name)</td><td>$($feature.elements[0].name)</td><td>$scenarioStatus</td></tr>"
+                  for ($i = 1; $i -lt $rowspan; $i++) {
+                    $featuresTable += "<tr><td>$($feature.elements[$i].name)</td><td>$scenarioStatus</td></tr>"
+                  }
+                }
+                $featuresTable += "</table>"
+                
+                $body = @"
+                      <p>$greeting estimados,</p>
+                      <p>Le informamos que se han completado las pruebas automatizadas para el siguiente flujo:</p>
+                      <p><strong>Features y escenarios ejecutados:</strong></p>
+                      $featuresTable
+                      <p><strong>Detalles de la Ejecución:</strong></p>
+                      <ul>
+                      <li>Fecha y Hora de Inicio: <strong>$startTimeString</strong></li>
+                      <li>Fecha y Hora de Finalización: <strong>$endTimeString</strong></li>
+                      <li>Duración Total: <strong>$durationString</strong></li>
+                      </ul>
+                      <p>Puede descargar el reporte desde Azure DevOps haciendo clic en el siguiente enlace: <a href="$buildLink">Ver resultados</a></p>
+                      <div>
+                      <p>Por favor, siga estos pasos para acceder y revisar los reportes:</p>
+                      <ol>
+                      <li>Acceder a los archivos generados:
+                        <ol>
+                        <li>Hacer clic en el enlace proporcionado en este correo.</li>
+                        <li>Buscar y hacer clic en "1 published" para ver los archivos generados.</li>
+                        </ol>
+                      </li>
+                      <li>Revisar el reporte de Serenity:
+                        <ol>
+                        <li>Abrir la carpeta "AllReports".</li>
+                        <li>Verificar que nos encontremos en la página "Artifacts".</li>
+                        <li>Descargar y descomprimir <strong>serenity-reports.zip</strong>.</li>
+                        <li>Abrir <strong>index.html</strong> para ver el reporte.</li>
+                        </ol>
+                      </li>
+                      <li>Revisar el reporte de Cucumber:
+                        <ol>
+                        <li>Descargar y descomprimir <strong>cucumber-reports.zip</strong>.</li>
+                        <li>Buscar <strong>cucumber.json</strong> para métricas.</li>
+                        </ol>
+                      </li>
+                      </ol>
+                      </div>
+                      <p>Por favor, revisa los resultados y avísame si tienes alguna pregunta o necesitas alguna aclaración adicional.</p>
+                      <p>Gracias por tu atención.</p>
+                      <p>Saludos,</p>
+                "@
+
+                # Convertir la contraseña a un formato seguro
+                $securePassword = ConvertTo-SecureString $smtpPassword -AsPlainText -Force
+                $credential = New-Object System.Management.Automation.PSCredential($smtpUser, $securePassword)
+
+                # Validar conexión SMTP
+                Write-Host "Validando conexión SMTP..."
+                $smtp = New-Object Net.Mail.SmtpClient($smtpServer, $smtpPort)
+                $smtp.EnableSsl = $true
+                $smtp.Credentials = $credential
+
+                try {
+                    $recipientList = $recipients -replace ';', ',' -split ','
+                    # Enviar correo con el informe
+                    Send-MailMessage -From $smtpUser `
+                                     -To $recipientList `
+                                     -Subject $subject `
+                                     -BodyAsHtml `
+                                     -Body $body `
+                                     -SmtpServer $smtpServer `
+                                     -Port $smtpPort `
+                                     -UseSsl `
+                                     -Credential $credential `
+                                     -Encoding ([System.Text.Encoding]::UTF8)
+
+                    Write-Host "Correo enviado exitosamente."
+                } catch {
+                    Write-Error "Error al conectar o enviar el correo: $_"
+                }
 
           - task: PublishBuildArtifacts@1
             inputs:
