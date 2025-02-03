@@ -26,7 +26,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     Then  el usuario debería ver el mensaje de "<mensaje>"
 
     Examples:
-      | casoPrueba | tipoDocumento | usuario  | usuarioOutlook                | contraseñaOutlook | nuevaContraseña | mensaje                         | contraseña     |
+      | casoPrueba | tipoDocumento | usuario  | usuarioOutlook                | contraseñaOutlook | nuevaContraseña | mensaje                         | contraseña   |
 #      | PRUEBA     | DNI           | 07374061 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | Cercania2099    | Bienvenido a tu Agencia Digital | Cercania2099 |
 #      | PRUEBA 2   | DNI           | 07186832 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | Nueva999        | Bienvenido a tu Agencia Digital | Nueva999   |
 #      | PRUEBA 3   | CE            | 00277579 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | Nueva123        | Bienvenido a tu Agencia Digital | Nueva123   |
