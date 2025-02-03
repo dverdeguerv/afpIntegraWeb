@@ -132,6 +132,10 @@ stages:
           
                 $startTimeString = $startTimeMatch.Value
                 $endTimeString = $endTimeMatch.Value
+                
+                # Imprimir las fechas extraídas para diagnóstico
+                Write-Host "Start Time String: $startTimeString"
+                Write-Host "End Time String: $endTimeString"
           
                 # Tratar de convertir las fechas de inicio y finalización
                 try {
