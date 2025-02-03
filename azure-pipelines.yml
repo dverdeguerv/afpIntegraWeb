@@ -130,8 +130,19 @@ stages:
                 $endTimeMatch = [regex]::Match($htmlContent, '(?<=Tests Finished\s*<\/td>\s*<td>)(.*?)(?=<\/td>)')
                 $durationMatch = [regex]::Match($htmlContent, '(?<=Total Duration\s*<\/td>\s*<td>)(.*?)(?=<\/td>)')
           
-                $startTime = [DateTime]::Parse($startTimeMatch.Value)
-                $endTime = [DateTime]::Parse($endTimeMatch.Value)
+                $startTimeString = $startTimeMatch.Value
+                $endTimeString = $endTimeMatch.Value
+          
+                # Tratar de convertir las fechas de inicio y finalización
+                try {
+                  $startTime = [DateTime]::Parse($startTimeString)
+                  $endTime = [DateTime]::Parse($endTimeString)
+                } catch {
+                  Write-Error "Error al convertir las fechas: $_"
+                  $startTime = [DateTime]::Now
+                  $endTime = [DateTime]::Now
+                }
+          
                 $totalDurationSeconds = $durationMatch.Value.Replace("s", "") -as [double]
           
                 # Formatear las fechas y la duración
