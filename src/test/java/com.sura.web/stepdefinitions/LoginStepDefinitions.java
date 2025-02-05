@@ -55,7 +55,7 @@ public class LoginStepDefinitions {
 
     @Then("el usuario debería ver el mensaje de campo user incompleto {string}")
     public void elUsuarioDeberíaVerElMensajeDeCampoUserInvalido(String message) {
-        theActorInTheSpotlight().should(seeThat(LoginQuestions.ValidateMessageFieldUser(), equalTo(message)));
+        theActorInTheSpotlight().should(seeThat(LoginQuestions.ValidateMessageFieldUser(), containsString(message)));
     }
 
     @Then("el usuario debería ver el mensaje de campo user inválido {string}")

@@ -41,38 +41,39 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
 #      | CP09       | CIA           | 72777884 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave0095  | Bienvenido a tu Agencia Digital | NuevaClave0095 |
 #     | CP10       | CFA           | 31974330 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave0095  | Bienvenido a tu Agencia Digital | NuevaClave0095 |
 
-#  @unhappy @forgotPassword @esc02
-#  Scenario Outline: El usuario no puede cambiar la contraseña por usuario incompleto
-#    Given que el usuario está en la página de inicio de sesión
-#    When  el usuario selecciona la opción de "¿Olvidaste tu contraseña?"
-#    And   el usuario ingresa el tipo de documento "<tipoDocumento>"
-#    And   el usuario ingresa el nombre de usuario "<usuario>"
-#    Then  el usuario debería ver el mensaje de campo user incompleto "<mensaje>"
-#
-#    Examples:
-#      | casoPrueba | tipoDocumento | usuario | mensaje               |
-#      | CP11       | DNI           | 71      | No es un campo válido |
-#
-#  @unhappy @forgotPassword @esc03
-#  Scenario Outline: El usuario no puede cambiar la contraseña porque el usuario es inválido
-#    Given que el usuario está en la página de inicio de sesión
-#    When  el usuario selecciona la opción de "¿Olvidaste tu contraseña?"
-#    And   el usuario ingresa el tipo de documento "<tipoDocumento>"
-#    And   el usuario ingresa el nombre de usuario "<usuario>"
-#    Then  el usuario debería ver el mensaje de campo user inválido "<mensaje>"
-#
-#    Examples:
-#      | casoPrueba | tipoDocumento | usuario   | mensaje                                                                                    |
-#      | CP12       | CE            | 001108710 | Puede que no hayas ingresado correctamente tus datos o que no seas cliente de AFP Integra. |
-#
-#  @unhappy @forgotPassword @esc04
+  @esc02resetPassword @happy
+  Scenario Outline: El usuario no puede cambiar la contraseña por usuario incompleto
+    Given que el usuario está en la página de inicio de sesión
+    When  el usuario selecciona la opción de ¿Olvidaste tu contraseña?
+    And   el usuario selecciona el tipo de documento "<tipoDocumento>"
+    And   el usuario ingresa el nombre de usuario "<usuario>"
+    Then  el usuario debería ver el mensaje de campo user incompleto "<mensaje>"
+
+    Examples:
+      | casoPrueba | tipoDocumento | usuario | mensaje               |
+      | CP11       | DNI           | 71      | No es un campo valido |
+
+  @esc03resetPassword @happy
+  Scenario Outline: El usuario no puede cambiar la contraseña porque el usuario es inválido
+    Given que el usuario está en la página de inicio de sesión
+    When  el usuario selecciona la opción de ¿Olvidaste tu contraseña?
+    And   el usuario selecciona el tipo de documento "<tipoDocumento>"
+    And   el usuario ingresa el nombre de usuario "<usuario>"
+    And   el usuario hace clic en el siguiente botón
+    Then  el usuario debería ver el mensaje de campo user inválido "<mensaje>"
+
+    Examples:
+      | casoPrueba | tipoDocumento | usuario   | mensaje                                                                                    |
+      | CP12       | CE            | 001108710 | Puede que no hayas ingresado correctamente tus datos o que no seas cliente de AFP Integra. |
+
+#  @esc04resetPassword @happy  ES MANUAL
 #  Scenario Outline: El usuario no puede cambiar la contraseña porque el correo no está registrado
 #    Given que el usuario está en la página de inicio de sesión
-#    When  el usuario selecciona la opción de "¿Olvidaste tu contraseña?"
-#    And   el usuario ingresa el tipo de documento "<tipoDocumento>"
+#    When  el usuario selecciona la opción de ¿Olvidaste tu contraseña?
+#    And   el usuario selecciona el tipo de documento "<tipoDocumento>"
 #    And   el usuario ingresa el nombre de usuario "<usuario>"
 #    Then  el usuario debería ver el mensaje de correo no registrado "<mensaje>"
 #
 #    Examples:
-#      | casoPrueba | tipoDocumento | usuario | mensaje                      |
-#      | CP13       | PAS           | D588394 | El correo no está registrado |
+#      | casoPrueba | tipoDocumento | usuario  | mensaje                      |
+#      | CP13       | DNI           | 07701658 | El correo no está registrado |
