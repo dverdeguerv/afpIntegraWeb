@@ -5,7 +5,7 @@ parameters:
   - name: tags
     displayName: 'Tags'
     type: string
-    default: '@esc02'
+    default: '@esc01resetPassword'
   - name: environment
     displayName: 'Environment'
     type: string
@@ -40,6 +40,7 @@ parameters:
 variables:
   SERENITY_REPORTS: '$(Build.ArtifactStagingDirectory)/serenity-reports.zip'
   CUCUMBER_REPORTS: '$(Build.ArtifactStagingDirectory)/cucumber-reports.zip'
+  EXECUTION_ENV: 'AWS'  # Establece la variable de entorno a AWS
 
 stages:
   - stage: 'Build'
@@ -121,31 +122,30 @@ stages:
                   $greeting = "Buenas noches"
                 }
                 
-                # Leer el archivo index.html con codificación UTF8
-                $htmlPath = "target/site/serenity/index.html"
-                $htmlContent = Get-Content $htmlPath -Raw -Encoding UTF8
-                
-                # Extraer la fecha y hora de inicio usando expresiones regulares
-                $startMatch = [regex]::Match($htmlContent, "(?<=Tests Started\s*<\/td>\s*<td>)[^<]+")
-                $startTimeString = if ($startMatch.Success) { $startMatch.Value } else { $null }
-          
-                # Extraer la fecha y hora de fin usando expresiones regulares
-                $endMatch = [regex]::Match($htmlContent, "(?<=Tests\s*Finished\s*<\/td>\s*<td>)[^<]+")
-                $endTimeString = if ($endMatch.Success) { $endMatch.Value } else { $null }
-          
-                # Extraer la duración usando expresiones regulares
-                $durationMatch = [regex]::Match($htmlContent, "(?<=Total\s*Duration\s*<\/td>\s*<td>)[^<]+")
-                $durationString = if ($durationMatch.Success) { $durationMatch.Value } else { $null }
-                
-                # Imprimir las fechas extraídas para diagnóstico
-                Write-Host "Start Time String: $startTimeString"
-                Write-Host "End Time String: $endTimeString"
-                Write-Host "Duration String: $durationString"
-                
                 # Leer el archivo cucumber.json
                 $cucumberReportPath = "target/cucumber-reports/cucumber.json"
                 $cucumberReport = Get-Content $cucumberReportPath -Raw -Encoding UTF8 | ConvertFrom-Json
-
+                
+                # Inicializar variables para la hora de inicio y duración total
+                $startTime = [DateTime]::Parse($cucumberReport[0].elements[0].start_timestamp)
+                $totalDuration = [TimeSpan]::Zero
+                
+                # Sumar las duraciones de todos los escenarios
+                foreach ($feature in $cucumberReport) {
+                  foreach ($scenario in $feature.elements) {
+                    $scenarioStartTime = [DateTime]::Parse($scenario.start_timestamp)
+                    $scenarioEndTime = $scenarioStartTime.AddMilliseconds($scenario.steps[-1].result.duration / 1000000)
+                    $totalDuration += $scenarioEndTime - $scenarioStartTime
+                  }
+                }
+                
+                $endTime = $startTime.Add($totalDuration)
+                
+                # Formatear las fechas y la duración
+                $startTimeFormatted = $startTime.ToString("MMM dd, yyyy HH:mm:ss")
+                $endTimeFormatted = $endTime.ToString("MMM dd, yyyy HH:mm:ss")
+                $durationFormatted = $totalDuration.TotalSeconds.ToString("0") + "s"
+                
                 $featuresTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th></tr>"
                 foreach ($feature in $cucumberReport) {
                   $rowspan = $feature.elements.Count
@@ -175,9 +175,9 @@ stages:
                       $featuresTable
                       <p><strong>Detalles de la Ejecución:</strong></p>
                       <ul>
-                      <li>Fecha y Hora de Inicio: <strong>$startTimeString</strong></li>
-                      <li>Fecha y Hora de Finalización: <strong>$endTimeString</strong></li>
-                      <li>Duración Total: <strong>$durationString</strong></li>
+                      <li>Fecha y Hora de Inicio: <strong>$startTimeFormatted</strong></li>
+                      <li>Fecha y Hora de Finalización: <strong>$endTimeFormatted</strong></li>
+                      <li>Duración Total: <strong>$durationFormatted</strong></li>
                       </ul>
                       <p>Puede descargar el reporte desde Azure DevOps haciendo clic en el siguiente enlace: <a href="$buildLink">Ver resultados</a></p>
                       <div>
