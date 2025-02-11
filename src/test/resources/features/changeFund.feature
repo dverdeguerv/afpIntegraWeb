@@ -17,12 +17,12 @@ Feature: Cambio de Fondos
     And   el usuario elige en tipo de fondo "Tu Aporte Voluntario con Fin Previsional" el nuevo fondo "<aporte voluntario con fin previsional>"
     And   el usuario elige en tipo de fondo "Tu Aporte Voluntario sin Fin Previsional" el nuevo fondo "<aporte voluntario sin fin previsional>"
     And   el usuario hace clic en el botón Continuar
-#    And   el usuario valida el resumen
+    Then  el usuario valida el resumen
     And   el usuario acepta los términos y condiciones
     And   el usuario hace clic en el botón Continuar para enviar el código de seguridad
  #   And   el usuario obtiene el código de seguridad en su bandeja
     And   el usuario ingresa el código de seguridad obtenido
 
     Examples:
-      | tipoDocumento | usuario | contraseña   | fondo de pensión | aporte voluntario con fin previsional | aporte voluntario sin fin previsional |
-      | PTP           | 85808405 | Cercania2024 | Fondo 3          |                                       |                                       |
+      | tipoDocumento | usuario  | contraseña   | fondo de pensión | aporte voluntario con fin previsional | aporte voluntario sin fin previsional |
+      | CE           | 001108718 | Cercania2025 | Fondo 3          |                                       |                                       |

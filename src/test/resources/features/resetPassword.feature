@@ -26,22 +26,22 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     Then  el usuario debería ver el mensaje de "<mensaje>"
 
     Examples:
-      | casoPrueba | tipoDocumento | usuario  | usuarioOutlook                | contraseñaOutlook | nuevaContraseña | mensaje                         | contraseña   |
-#      | PRUEBA     | DNI           | 07374061 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | Cercania2099    | Bienvenido a tu Agencia Digital | Cercania2099 |
-#      | PRUEBA 2   | DNI           | 07186832 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | Nueva999        | Bienvenido a tu Agencia Digital | Nueva999   |
-#      | PRUEBA 3   | CE            | 00277579 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | Nueva123        | Bienvenido a tu Agencia Digital | Nueva123   |
-      | CP01       | DNI           | 72159283 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | Cercania2099    | Bienvenido a tu Agencia Digital | Cercania2099 |
-#      | CP02       | CE            | 001108718 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave2110  | Bienvenido a tu Agencia Digital | NuevaClave2110 |
-#      | CP03       | PAS           | D588394 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave2140  | Bienvenido a tu Agencia Digital | NuevaClave2140 |
-#      | CP04       | PTP           | 85808405 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave2555  | Bienvenido a tu Agencia Digital | NuevaClave2555 |
-#      | CP05       | CRE           | 09783628 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave2555  | Bienvenida a tu Agencia Digital | NuevaClave2555 |
-#      | CP06       | CIE           | 0962710232 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave0025  | Bienvenida a tu Agencia Digital | NuevaClave0025 |
-#      | CP07       | CSR           | 742402050 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave0025  | Bienvenido a tu Agencia Digital | NuevaClave0025 |
-#       | CP08       | CPP           | 1234567890 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave0115  | Bienvenido a tu Agencia Digital | NuevaClave0115 |
-#      | CP09       | CIA           | 72777884 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave0095  | Bienvenido a tu Agencia Digital | NuevaClave0095 |
-#     | CP10       | CFA           | 31974330 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave0095  | Bienvenido a tu Agencia Digital | NuevaClave0095 |
+      | casoPrueba | tipoDocumento | usuario    | usuarioOutlook                | contraseñaOutlook | nuevaContraseña | mensaje                         | contraseña     |
+      | PRUEBA     | DNI           | 07374061   | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | Cercania2099    | Bienvenido a tu Agencia Digital | Cercania2099   |
+      | PRUEBA 2   | DNI           | 07186832   | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | Nueva999        | Bienvenido a tu Agencia Digital | Nueva999       |
+      | PRUEBA 3   | CE            | 00277579   | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | Nueva123        | Bienvenido a tu Agencia Digital | Nueva123       |
+      | CP01       | DNI           | 72159283   | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | Cercania2099    | Bienvenido a tu Agencia Digital | Cercania2099   |
+      | CP02       | CE            | 001108718  | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave2110  | Bienvenido a tu Agencia Digital | NuevaClave2110 |
+      | CP03       | PAS           | D588394    | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave2140  | Bienvenido a tu Agencia Digital | NuevaClave2140 |
+      | CP04       | PTP           | 85808405   | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave2555  | Bienvenido a tu Agencia Digital | NuevaClave2555 |
+      | CP05       | CRE           | 09783628   | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave2555  | Bienvenida a tu Agencia Digital | NuevaClave2555 |
+      | CP06       | CIE           | 0962710232 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave0025  | Bienvenida a tu Agencia Digital | NuevaClave0025 |
+      | CP07       | CSR           | 742402050  | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave0025  | Bienvenido a tu Agencia Digital | NuevaClave0025 |
+      | CP08       | CPP           | 1234567890 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave0115  | Bienvenido a tu Agencia Digital | NuevaClave0115 |
+      | CP09       | CIA           | 72777884   | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave0095  | Bienvenido a tu Agencia Digital | NuevaClave0095 |
+      | CP10       | CFA           | 31974330   | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave0095  | Bienvenido a tu Agencia Digital | NuevaClave0095 |
 
-  @esc02resetPassword @happy
+  @esc02resetPassword @unhappy
   Scenario Outline: El usuario no puede cambiar la contraseña por usuario incompleto
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona la opción de ¿Olvidaste tu contraseña?
@@ -53,7 +53,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
       | casoPrueba | tipoDocumento | usuario | mensaje               |
       | CP11       | DNI           | 71      | No es un campo valido |
 
-  @esc03resetPassword @happy
+  @esc03resetPassword @unhappy
   Scenario Outline: El usuario no puede cambiar la contraseña porque el usuario es inválido
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona la opción de ¿Olvidaste tu contraseña?
