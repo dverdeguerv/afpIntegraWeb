@@ -39,7 +39,7 @@ public class ChangeFundStepDefinitions {
         theActorInTheSpotlight().attemptsTo(new ButtonContinue());
     }
 
-    @And("el usuario valida el resumen")
+    @Then("el usuario valida el resumen")
     public void elUsuarioValidaElResumen() {
     }
 

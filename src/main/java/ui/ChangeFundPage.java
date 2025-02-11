@@ -14,7 +14,7 @@ public class ChangeFundPage {
             .locatedBy("//input[@id='checkAcceptTerms']");
 
     public static final Target CONTINUE_BUTTON = Target.the("Continuar")
-            .locatedBy("(//button//div[text()='Continuar'])[1]");
+            .locatedBy("(//button//div[text()='Continuar'])[1]/..");
 
     public static final Target SECURITY_CODE_FIELD = Target.the("Código de seguridad nro{0}")
             .locatedBy("//input[@id='inputtokencode{0}']");

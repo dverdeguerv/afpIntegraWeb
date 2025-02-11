@@ -15,7 +15,7 @@ Feature: Iniciar sesión en la aplicación web
       | casoPrueba | tipoDocumento | usuario    | contraseña   | mensaje                         |
       | CP01       | DNI           | 72159283   | Cercania2000 | Bienvenido a tu Agencia Digital |
     #   | CP01       | DNI           | 72159283   | Cercania2024 | Bienvenido a tu Agencia Digital |
-    #  | CP02       | CE            | 001108718  | Cercania2021 | Bienvenido a tu Agencia Digital |
+    #  | CP02       | CE            | 001108718  | Cercania2025 | Bienvenido a tu Agencia Digital |
     #  | CP03       | PAS           | D588394    | Cercania2024 | Bienvenido a tu Agencia Digital |
     #  | CP04       | PTP           | 85808405   | Cercania2024 | Bienvenido a tu Agencia Digital |
     #  | CP05       | CRE           | 09783628   | Cercania2024 | Bienvenida a tu Agencia Digital |
