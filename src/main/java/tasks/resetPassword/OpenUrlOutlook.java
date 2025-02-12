@@ -11,7 +11,6 @@ import net.thucydides.model.util.EnvironmentVariables;
 
 import static net.serenitybdd.screenplay.Tasks.instrumented;
 
-
 public class OpenUrlOutlook implements Task {
 
     private final String url;
@@ -20,14 +19,12 @@ public class OpenUrlOutlook implements Task {
     public OpenUrlOutlook(String url) {
         this.url = url;
         this.environmentVariables = ConfiguredEnvironment.getEnvironmentVariables();
-
     }
 
     public static Task loginOutlook() {
         String url = "outlook.url";
         return instrumented(OpenUrlOutlook.class, url);
     }
-
 
     @Override
     @Step("{0} Inicia la página #url")

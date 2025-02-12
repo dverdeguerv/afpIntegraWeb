@@ -1,8 +1,8 @@
 package ui;
 
-
 import net.serenitybdd.core.annotations.findby.By;
 import net.serenitybdd.screenplay.targets.Target;
+
 public class LoginPage {
     // Cambia el selector a By.cssSelector
     public static final Target DOCUMENT_TYPE_DROPDOWN = Target.the("dropdown de tipo de documento")

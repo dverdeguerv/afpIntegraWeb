@@ -13,6 +13,7 @@ import org.slf4j.LoggerFactory;
 import ui.CookiesPage;
 
 public class InputUser implements Task {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(InputUser.class);
     private final String enterUser;
 

@@ -15,7 +15,6 @@ import static org.hamcrest.Matchers.equalTo;
 
 public class LoginStepDefinitions {
 
-
     @Given("que el usuario está en la página de inicio de sesión")
     public void queElUsuarioEstáEnLaPáginaDeInicioDeSesión() {
         theActorCalled("user").wasAbleTo(OpenUrl.loginAFP());
@@ -44,9 +43,7 @@ public class LoginStepDefinitions {
     @Then("el usuario debería ver el mensaje de {string}")
     public void elUsuarioDeberíaVerElMensaje(String message) {
         theActorInTheSpotlight().should(seeThat(LoginQuestions.ValidateMessage(), containsString(message)));
-
     }
-
 
     @Then("el usuario debería ver el mensaje de error {string}")
     public void elUsuarioDeberíaVerElMensajeDeError(String message) {
@@ -62,7 +59,6 @@ public class LoginStepDefinitions {
     public void elUsuarioDeberíaVerElMensajeDeCampoUserInválido(String message) {
         theActorInTheSpotlight().should(seeThat(LoginQuestions.ValidateMessageModalUser(), equalTo(message)));
     }
-
 
     @Then("el usuario debería ver el mensaje de campo password incompleta {string}")
     public void elUsuarioDeberíaVerElMensajeDeCampoPasswordIncompleta(String message) {

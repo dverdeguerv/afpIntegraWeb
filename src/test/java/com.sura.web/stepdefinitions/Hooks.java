@@ -7,7 +7,6 @@ import net.serenitybdd.screenplay.actors.Cast;
 import net.serenitybdd.screenplay.actors.OnStage;
 import net.thucydides.model.util.EnvironmentVariables;
 import org.openqa.selenium.WebDriver;
-
 import static drivers.AWSDeviceFarmDriverFactory.createRemoteDriver;
 import static drivers.LocalDriverFactory.createLocalDriver;
 

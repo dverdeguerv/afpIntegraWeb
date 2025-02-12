@@ -13,6 +13,10 @@ public class ButtonOk implements Task {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ButtonOk.class);
 
+    public static ButtonOk click() {
+        return new ButtonOk();
+    }
+
     @Override
     public <T extends Actor> void performAs(T actor) {
         long endTime = System.currentTimeMillis() + 10000; // 10 segundos
@@ -43,9 +47,5 @@ public class ButtonOk implements Task {
         if (!clicked) {
             LOGGER.error("No se pudo hacer clic en el botón OK después de 10 segundos.");
         }
-    }
-
-    public static ButtonOk click() {
-        return new ButtonOk();
     }
 }

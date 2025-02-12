@@ -5,7 +5,6 @@ import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.actions.Click;
 import net.serenitybdd.screenplay.waits.WaitUntil;
 import ui.ChangeFundPage;
-import ui.DashboardPage;
 
 import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isVisible;
 
@@ -18,5 +17,4 @@ public class ButtonYesLetStart implements Task {
                 WaitUntil.the(ChangeFundPage.YES_LETS_START_BUTTON, isVisible()).forNoMoreThan(15).seconds(),
                 Click.on(ChangeFundPage.YES_LETS_START_BUTTON));
     }
-
 }

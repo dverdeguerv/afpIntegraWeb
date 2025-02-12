@@ -1,5 +1,6 @@
 package ui;
 
+import net.serenitybdd.core.pages.ResolvableElement;
 import net.serenitybdd.screenplay.targets.Target;
 
 public class ChangeFundPage {
@@ -11,15 +12,21 @@ public class ChangeFundPage {
             .locatedBy("//div[text()='{0}']/../..//div[@class='i-text-left']//h4[text()='{1}']");
 
     public static final Target ACCEPT_TERMS_CHECKBOX = Target.the("Aceptar términos y condiciones")
-            .locatedBy("//input[@id='checkAcceptTerms']");
+            .locatedBy("//input[@id='checkAcceptTerms']/..");
 
-    public static final Target CONTINUE_BUTTON = Target.the("Continuar")
+    public static final Target CONTINUE_BUTTON_1 = Target.the("Continuar")
             .locatedBy("(//button//div[text()='Continuar'])[1]/..");
+
+    public static final Target CONTINUE_BUTTON_2 = Target.the("Continuar")
+            .locatedBy("(//button//div[text()='Continuar'])[2]/..");
 
     public static final Target SECURITY_CODE_FIELD = Target.the("Código de seguridad nro{0}")
             .locatedBy("//input[@id='inputtokencode{0}']");
 
     public static final Target VALIDATE_CODE_BUTTON = Target.the("Válidar código")
-            .locatedBy("//button//div[text()='Validar código']");
+            .locatedBy("//button//div[text()='Validar código']/..");
+
+    public static final Target H5_LABEL = Target.the("Válidar el téxto {0}")
+            .locatedBy("//h5[text()='{0}']");
 
 }

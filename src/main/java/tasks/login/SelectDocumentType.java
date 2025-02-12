@@ -11,6 +11,7 @@ import org.slf4j.LoggerFactory;
 import ui.CookiesPage;
 
 public class SelectDocumentType implements Task {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(SelectDocumentType.class);
     private final String documentType;
 

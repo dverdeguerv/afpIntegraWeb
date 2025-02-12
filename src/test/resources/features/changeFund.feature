@@ -11,18 +11,25 @@ Feature: Cambio de Fondos
     Then  el usuario debería ver el mensaje de "Bienvenido a tu Agencia Digital"
     And   el usuario hace clic en el botón Mis trámites del menu
     And   el usuario hace clic en el botón Cambia tu tipo de fondo
-  #  Then  el usuario se encuentra en la página de consideraciones
     And   el usaurio hace clic en el botón Sí, empecemos
     And   el usuario elige en tipo de fondo "Tu Fondo de Pensión" el nuevo fondo "<fondo de pensión>"
     And   el usuario elige en tipo de fondo "Tu Aporte Voluntario con Fin Previsional" el nuevo fondo "<aporte voluntario con fin previsional>"
     And   el usuario elige en tipo de fondo "Tu Aporte Voluntario sin Fin Previsional" el nuevo fondo "<aporte voluntario sin fin previsional>"
     And   el usuario hace clic en el botón Continuar
-    Then  el usuario valida el resumen
+    Then  el usuario debería ver "Este es el resumen de tu solicitud" en la página
     And   el usuario acepta los términos y condiciones
-    And   el usuario hace clic en el botón Continuar para enviar el código de seguridad
- #   And   el usuario obtiene el código de seguridad en su bandeja
+    And   el usuario hace clic en el botón Continuar para enviar código de seguridad
+    And   el usuario obtiene el código de seguridad en su bandeja
     And   el usuario ingresa el código de seguridad obtenido
+    And   el usuario hacel clic en Validar código
+   # Then  el usuario debería ver el siguiente mensaje de confirmación: "Cambio de fondo exitoso"
 
     Examples:
-      | tipoDocumento | usuario  | contraseña   | fondo de pensión | aporte voluntario con fin previsional | aporte voluntario sin fin previsional |
-      | CE           | 001108718 | Cercania2025 | Fondo 3          |                                       |                                       |
+      | tipoDocumento | usuario   | contraseña   | fondo de pensión | aporte voluntario con fin previsional | aporte voluntario sin fin previsional |
+      | CSR           | 742402050 | Cercania2024 | Fondo 3          |                                       |                                       |
+      | CSR           | 742402050 | Cercania2024 | Fondo 0          | Fondo 3                               |                                       |
+      | CSR           | 742402050 | Cercania2024 | Fondo 3          |                                       | Fondo 0                                      |
+
+
+#escenario solicitud en proceso
+

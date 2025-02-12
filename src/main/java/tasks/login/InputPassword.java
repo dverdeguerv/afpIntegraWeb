@@ -1,6 +1,5 @@
 package tasks.login;
 
-
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.actions.Enter;
@@ -9,6 +8,7 @@ import net.serenitybdd.screenplay.waits.WaitUntil;
 import ui.CookiesPage;
 
 public class InputPassword implements Task {
+
     private final String enterPassword;
 
     public InputPassword(String enterPassword) {

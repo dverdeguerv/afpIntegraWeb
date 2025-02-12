@@ -10,6 +10,7 @@ import org.slf4j.LoggerFactory;
 import ui.ResetPasswordPage;
 
 public class InputPasswordEmail implements Task {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(InputPasswordEmail.class);
     private final String enterPasswordEmail;
 

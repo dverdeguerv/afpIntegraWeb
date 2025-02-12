@@ -1,17 +1,12 @@
 package tasks.changeFund;
 
-
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.actions.Click;
-import net.serenitybdd.screenplay.actions.Enter;
 import net.serenitybdd.screenplay.matchers.WebElementStateMatchers;
-import net.serenitybdd.screenplay.questions.ValueOf;
 import net.serenitybdd.screenplay.targets.Target;
 import net.serenitybdd.screenplay.waits.WaitUntil;
 import ui.ChangeFundPage;
-import ui.CookiesPage;
-import ui.ResetPasswordPage;
 
 public class SelectTypeFundAndFund implements Task {
 

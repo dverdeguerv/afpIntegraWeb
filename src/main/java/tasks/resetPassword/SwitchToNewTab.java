@@ -7,12 +7,7 @@ import net.serenitybdd.screenplay.Tasks;
 import net.serenitybdd.screenplay.abilities.BrowseTheWeb;
 import net.serenitybdd.screenplay.actions.Switch;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
-import java.time.Duration;
 import java.util.ArrayList;
-import java.util.Set;
 
 public class SwitchToNewTab implements Task {
 
@@ -30,5 +25,4 @@ public class SwitchToNewTab implements Task {
             actor.attemptsTo(Switch.toWindow(tabs.get(1)));
         }
     }
-
 }

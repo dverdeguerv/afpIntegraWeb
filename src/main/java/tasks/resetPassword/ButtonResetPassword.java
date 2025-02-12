@@ -13,6 +13,10 @@ public class ButtonResetPassword implements Task {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ButtonResetPassword.class);
 
+    public static ButtonResetPassword click() {
+        return new ButtonResetPassword();
+    }
+
     @Override
     public <T extends Actor> void performAs(T actor) {
         long endTime = System.currentTimeMillis() + 10000; // 10 segundos
@@ -43,9 +47,5 @@ public class ButtonResetPassword implements Task {
         if (!clicked) {
             LOGGER.error("No se pudo hacer clic en el botón Recover Password después de 10 segundos.");
         }
-    }
-
-    public static ButtonResetPassword click() {
-        return new ButtonResetPassword();
     }
 }

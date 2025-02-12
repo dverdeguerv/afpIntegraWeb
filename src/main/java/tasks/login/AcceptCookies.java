@@ -1,6 +1,5 @@
 package tasks.login;
 
-
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.actions.Click;
@@ -18,6 +17,4 @@ public class AcceptCookies implements Task {
                 WaitUntil.the(CookiesPage.COOKIES_ACCEPT, isVisible()).forNoMoreThan(15).seconds(),
                 Click.on(CookiesPage.COOKIES_ACCEPT));
     }
-
-
 }

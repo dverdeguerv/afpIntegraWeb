@@ -4,29 +4,24 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import questions.ResetPasswordQuestions;
-import tasks.login.ButtonEnter;
 import tasks.resetPassword.*;
 
 import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
 import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
-import static org.hamcrest.Matchers.*;
+import static org.hamcrest.Matchers.containsString;
 
 public class ResetPasswordStepDefinitions {
-
-
-
 
     @When("el usuario selecciona la opción de ¿Olvidaste tu contraseña?")
     public void elUsuarioSeleccionaLaOpciónDe() {
         theActorInTheSpotlight().attemptsTo(new ButtonResetPassword());
     }
 
-
     @And("el usuario envía el mensaje de verificación al correo electrónico")
     public void elUsuarioHaceClicEnElBotónDeContinuar() {
         theActorInTheSpotlight().attemptsTo(new ButtonNext());
-
     }
+
     @And("el usuario hace click en el boton {string}")
     public void elUsuarioHaceClickEnElBoton(String text) {
         theActorInTheSpotlight().attemptsTo(ButtonSendEmail.withData(text));
@@ -34,7 +29,6 @@ public class ResetPasswordStepDefinitions {
 
     @Then("el usuario debería ver el mensaje de confirmación {string}")
     public void elUsuarioDeberíaVerElMensajeDeConfirmación(String message) {
-         //Bien
         theActorInTheSpotlight().should(seeThat(ResetPasswordQuestions.ValidateMessageConfirmation(), containsString(message.trim())));
     }
 
@@ -57,7 +51,6 @@ public class ResetPasswordStepDefinitions {
     public void elUsuarioIngresaLaContraseñaDelCorreo(String passwordEmail) {
         theActorInTheSpotlight().attemptsTo(InputPasswordEmail.withData(passwordEmail));
     }
-
 
     @And("el usuario {string} desea recordar la sesión")
     public void elUsuarioDeseaRecordarLaSesión(String opcion) {
@@ -92,9 +85,7 @@ public class ResetPasswordStepDefinitions {
         String confirmationMessage = message;
         theActorInTheSpotlight().should(seeThat(ResetPasswordQuestions.ValidateMessageConfirmationEmail(), containsString(messageVerificationEmail)));
         theActorInTheSpotlight().attemptsTo(new ButtonUnderStood());
-
     }
-
 
     @And("el usuario hace clic en el siguiente")
     public void elUsuarioHaceClicEnElSiguiente() {

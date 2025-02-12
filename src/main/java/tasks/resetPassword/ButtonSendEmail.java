@@ -11,6 +11,7 @@ import org.slf4j.LoggerFactory;
 import ui.ResetPasswordPage;
 
 public class ButtonSendEmail implements Task {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(ButtonSendEmail.class);
     private final String clickSendEMail;
 

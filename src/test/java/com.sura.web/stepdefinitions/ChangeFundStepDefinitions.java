@@ -2,11 +2,15 @@ package com.sura.web.stepdefinitions;
 
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
+import questions.ChangeFundQuestions;
+import questions.LoginQuestions;
 import tasks.changeFund.*;
 import tasks.login.ButtonEnter;
 import tasks.login.InputUser;
 
+import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
 import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
+import static org.hamcrest.Matchers.containsString;
 
 public class ChangeFundStepDefinitions {
 
@@ -39,8 +43,9 @@ public class ChangeFundStepDefinitions {
         theActorInTheSpotlight().attemptsTo(new ButtonContinue());
     }
 
-    @Then("el usuario valida el resumen")
-    public void elUsuarioValidaElResumen() {
+    @Then("el usuario debería ver {string} en la página")
+    public void elUsuarioDeberíaVerEnLaPágina(String text) {
+        theActorInTheSpotlight().should(seeThat(ChangeFundQuestions.ValidateMessage(text), containsString(text)));
     }
 
     @And("el usuario acepta los términos y condiciones")
@@ -48,12 +53,24 @@ public class ChangeFundStepDefinitions {
         theActorInTheSpotlight().attemptsTo(new CheckTermsAndConditions());
     }
 
-    @And("el usuario hace clic en el botón Continuar para enviar el código de seguridad")
-    public void elUsuarioHaceClicEnElBotónContinuarParaEnviarElCódigoDeSeguridad() {
-    }
-
     @And("el usuario ingresa el código de seguridad obtenido")
     public void elUsuarioIngresaElCódigoDeSeguridadObtenido() {
+        String securityCode = theActorInTheSpotlight().recall("securityCode");
+        theActorInTheSpotlight().attemptsTo(EnterSecurityCodeInFields.with(securityCode));
+    }
 
+    @And("el usuario obtiene el código de seguridad en su bandeja")
+    public void elUsuarioObtieneElCódigoDeSeguridadEnSuBandeja() {
+        theActorInTheSpotlight().attemptsTo(OpenOutlookAndRetrieveCode.from("https://outlook.live.com/"));
+    }
+
+    @And("el usuario hace clic en el botón Continuar para enviar código de seguridad")
+    public void elUsuarioHaceClicEnElBotónContinuarParaEnviarCódigoDeSeguridad() {
+        theActorInTheSpotlight().attemptsTo(new ButtonContinueToCode());
+    }
+
+    @And("el usuario hacel clic en Validar código")
+    public void elUsuarioHacelClicEnValidarCódigo() {
+        theActorInTheSpotlight().attemptsTo(new ButtonValidateCode());
     }
 }

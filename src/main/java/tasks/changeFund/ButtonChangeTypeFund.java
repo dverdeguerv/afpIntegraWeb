@@ -20,5 +20,4 @@ public class ButtonChangeTypeFund implements Task {
                 Click.on(DashboardPage.CHANGE_YOUR_TYPE_FUND_BUTTON)
         );
     }
-
 }

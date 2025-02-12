@@ -4,7 +4,6 @@ import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.actions.Click;
 import net.serenitybdd.screenplay.actions.Scroll;
-import net.serenitybdd.screenplay.matchers.WebElementStateMatchers;
 import net.serenitybdd.screenplay.waits.WaitUntil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -19,9 +18,9 @@ public class ButtonContinue implements Task {
     @Override
     public <T extends Actor> void performAs(T actor) {
         actor.attemptsTo(
-                Scroll.to(ChangeFundPage.CONTINUE_BUTTON),
-                WaitUntil.the(ChangeFundPage.CONTINUE_BUTTON, isVisible()).forNoMoreThan(15).seconds(),
-                Click.on(ChangeFundPage.CONTINUE_BUTTON)
+                Scroll.to(ChangeFundPage.CONTINUE_BUTTON_1),
+                WaitUntil.the(ChangeFundPage.CONTINUE_BUTTON_1, isVisible()).forNoMoreThan(15).seconds(),
+                Click.on(ChangeFundPage.CONTINUE_BUTTON_1)
         );
     }
 }

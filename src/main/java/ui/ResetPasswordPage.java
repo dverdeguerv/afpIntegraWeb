@@ -1,10 +1,10 @@
 package ui;
 
-
 import net.serenitybdd.core.annotations.findby.By;
 import net.serenitybdd.screenplay.targets.Target;
 
 public class ResetPasswordPage {
+
     public static final Target BTN_RECOVER_PASSWORD = Target.the("Hacer el click en el Botón ¿Olvidé mi Contraseña?")
             .located(By.xpath("(//*[@class='i-text-aqua i-cursor-pointer i-small-medium'])[1]"));
     public static final Target MESSAGE_EMAIL_VERIFICATION = Target.the("Mensaje de Verificación del Correo de Electrónico")
