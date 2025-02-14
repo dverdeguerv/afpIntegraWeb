@@ -8,6 +8,7 @@ import net.serenitybdd.screenplay.matchers.WebElementStateMatchers;
 import net.serenitybdd.screenplay.waits.WaitUntil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import ui.LoginOutlookPage;
 import ui.ResetPasswordPage;
 
 public class ButtonSendEmail implements Task {
@@ -31,11 +32,11 @@ public class ButtonSendEmail implements Task {
         while (System.currentTimeMillis() < endTime && !clicked) {
             try {
                 Thread.sleep(1000); // Espera medio segundo antes de reintentar
-                if (ResetPasswordPage.BTN_SEND_EMAIL.of(clickSendEMail).resolveFor(actor).isVisible()) {
+                if (LoginOutlookPage.BTN_SEND_EMAIL.of(clickSendEMail).resolveFor(actor).isVisible()) {
                     actor.attemptsTo(
-                            WaitUntil.the(ResetPasswordPage.BTN_SEND_EMAIL.of(clickSendEMail), WebElementStateMatchers.isClickable()).forNoMoreThan(15).seconds(),
-                            Scroll.to(ResetPasswordPage.BTN_SEND_EMAIL.of(clickSendEMail)),
-                            Click.on(ResetPasswordPage.BTN_SEND_EMAIL.of(clickSendEMail))
+                            WaitUntil.the(LoginOutlookPage.BTN_SEND_EMAIL.of(clickSendEMail), WebElementStateMatchers.isClickable()).forNoMoreThan(15).seconds(),
+                            Scroll.to(LoginOutlookPage.BTN_SEND_EMAIL.of(clickSendEMail)),
+                            Click.on(LoginOutlookPage.BTN_SEND_EMAIL.of(clickSendEMail))
                     );
                     clicked = true;
                 } else {

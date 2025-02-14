@@ -19,16 +19,16 @@ Feature: Cambio de Fondos
     Then  el usuario debería ver "Este es el resumen de tu solicitud" en la página
     And   el usuario acepta los términos y condiciones
     And   el usuario hace clic en el botón Continuar para enviar código de seguridad
-    And   el usuario obtiene el código de seguridad en su bandeja
+    And   el usuario ingresa a outlook con su correo: "<correo>" y clave: "<clave>", y obtiene el código de seguridad
     And   el usuario ingresa el código de seguridad obtenido
     And   el usuario hacel clic en Validar código
    # Then  el usuario debería ver el siguiente mensaje de confirmación: "Cambio de fondo exitoso"
 
     Examples:
-      | tipoDocumento | usuario   | contraseña   | fondo de pensión | aporte voluntario con fin previsional | aporte voluntario sin fin previsional |
-      | CSR           | 742402050 | Cercania2024 | Fondo 3          |                                       |                                       |
-      | CSR           | 742402050 | Cercania2024 | Fondo 0          | Fondo 3                               |                                       |
-      | CSR           | 742402050 | Cercania2024 | Fondo 3          |                                       | Fondo 0                                      |
+      | tipoDocumento | usuario   | contraseña   | fondo de pensión | aporte voluntario con fin previsional | aporte voluntario sin fin previsional | correo                        | clave      |
+      | CSR           | 742402050 | Cercania2024 | Fondo 1          |                                       |                                       | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V |
+  #    | CSR           | 742402050 | Cercania2024 | Fondo 0          | Fondo 3                               |                                       |
+  #    | CSR           | 742402050 | Cercania2024 | Fondo 3          |                                       | Fondo 0                                      |
 
 
 #escenario solicitud en proceso

@@ -10,7 +10,7 @@ import net.serenitybdd.screenplay.matchers.WebElementStateMatchers;
 import net.serenitybdd.screenplay.waits.WaitUntil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import ui.ResetPasswordPage;
+import ui.LoginOutlookPage;
 
 public class ButtonYesNotSession implements Task {
 
@@ -33,10 +33,10 @@ public class ButtonYesNotSession implements Task {
 
         while (System.currentTimeMillis() < endTime && !clicked) {
             try {
-                if (ResetPasswordPage.BTN_YES_NOT_OPTION.of(option).resolveFor(actor).isVisible()) {
+                if (LoginOutlookPage.BTN_YES_NOT_OPTION.of(option).resolveFor(actor).isVisible()) {
                     actor.attemptsTo(
-                            WaitUntil.the(ResetPasswordPage.BTN_YES_NOT_OPTION.of(option), WebElementStateMatchers.isClickable()).forNoMoreThan(15).seconds(),
-                            Click.on(ResetPasswordPage.BTN_YES_NOT_OPTION.of(option))
+                            WaitUntil.the(LoginOutlookPage.BTN_YES_NOT_OPTION.of(option), WebElementStateMatchers.isClickable()).forNoMoreThan(15).seconds(),
+                            Click.on(LoginOutlookPage.BTN_YES_NOT_OPTION.of(option))
                     );
                     clicked = true;
                 } else {

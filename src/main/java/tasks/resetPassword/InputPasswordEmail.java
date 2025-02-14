@@ -7,7 +7,7 @@ import net.serenitybdd.screenplay.matchers.WebElementStateMatchers;
 import net.serenitybdd.screenplay.waits.WaitUntil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import ui.ResetPasswordPage;
+import ui.LoginOutlookPage;
 
 public class InputPasswordEmail implements Task {
 
@@ -29,10 +29,10 @@ public class InputPasswordEmail implements Task {
 
         while (System.currentTimeMillis() < endTime && !entered) {
             try {
-                if (ResetPasswordPage.INP_PASSWORD_USER.resolveFor(actor).isVisible()) {
+                if (LoginOutlookPage.INP_PASSWORD_USER.resolveFor(actor).isVisible()) {
                     actor.attemptsTo(
-                            WaitUntil.the(ResetPasswordPage.INP_PASSWORD_USER, WebElementStateMatchers.isClickable()).forNoMoreThan(15).seconds(),
-                            Enter.theValue(enterPasswordEmail).into(ResetPasswordPage.INP_PASSWORD_USER)
+                            WaitUntil.the(LoginOutlookPage.INP_PASSWORD_USER, WebElementStateMatchers.isClickable()).forNoMoreThan(15).seconds(),
+                            Enter.theValue(enterPasswordEmail).into(LoginOutlookPage.INP_PASSWORD_USER)
                     );
                     entered = true;
                 } else {

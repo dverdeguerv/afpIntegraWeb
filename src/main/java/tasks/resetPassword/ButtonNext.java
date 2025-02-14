@@ -7,6 +7,7 @@ import net.serenitybdd.screenplay.matchers.WebElementStateMatchers;
 import net.serenitybdd.screenplay.waits.WaitUntil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import ui.LoginOutlookPage;
 import ui.ResetPasswordPage;
 
 public class ButtonNext implements Task {
@@ -21,10 +22,10 @@ public class ButtonNext implements Task {
         while (System.currentTimeMillis() < endTime && !clicked) {
             try {
                 Thread.sleep(1000); // Espera medio segundo antes de reintentar
-                if (ResetPasswordPage.NEXT_BUTTON.resolveFor(actor).isVisible()) {
+                if (LoginOutlookPage.NEXT_BUTTON.resolveFor(actor).isVisible()) {
                     actor.attemptsTo(
-                            WaitUntil.the(ResetPasswordPage.NEXT_BUTTON, WebElementStateMatchers.isClickable()).forNoMoreThan(15).seconds(),
-                            Click.on(ResetPasswordPage.NEXT_BUTTON)
+                            WaitUntil.the(LoginOutlookPage.NEXT_BUTTON, WebElementStateMatchers.isClickable()).forNoMoreThan(15).seconds(),
+                            Click.on(LoginOutlookPage.NEXT_BUTTON)
                     );
                     clicked = true;
                 } else {

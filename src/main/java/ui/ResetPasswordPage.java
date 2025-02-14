@@ -9,16 +9,6 @@ public class ResetPasswordPage {
             .located(By.xpath("(//*[@class='i-text-aqua i-cursor-pointer i-small-medium'])[1]"));
     public static final Target MESSAGE_EMAIL_VERIFICATION = Target.the("Mensaje de Verificación del Correo de Electrónico")
             .located(By.xpath("//div[@class='ContainerWithPersonsComponents_c_container_with_persons__gGqAd i-text-center i-text-white']//div[@class='i-spacing-4x i-body i-text-white']"));
-    public static final Target INP_EMAIL_USER = Target.the("Ingresar el usuario del correo")
-            .located(By.id("i0116"));
-    public static final Target NEXT_BUTTON = Target.the("next button")
-            .located(By.xpath("//*[@type='submit']"));
-    public static final Target BTN_SEND_EMAIL = Target.the("send email button")
-            .locatedBy("//*[contains(text(), '{0}')]/..");
-    public static final Target INP_PASSWORD_USER = Target.the("Enter Password Email Outlook")
-            .located(By.id("i0118"));
-    public static final Target BTN_YES_NOT_OPTION = Target.the("Click en el botón '{0}' recordar sesión")
-            .locatedBy("//input[@value='{0}']");
     public static final Target INP_SEARCH_TITLE = Target.the("Buscar el correo para cambiar la contraseña")
             .located(By.id("topSearchInput"));
     public static final Target BTN_SEARCH = Target.the("Hacer click en el boton buscar")

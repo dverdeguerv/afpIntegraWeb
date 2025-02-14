@@ -2,6 +2,7 @@ package com.sura.web.stepdefinitions;
 
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
+import net.serenitybdd.model.environment.EnvironmentSpecificConfiguration;
 import questions.ChangeFundQuestions;
 import questions.LoginQuestions;
 import tasks.changeFund.*;
@@ -59,11 +60,6 @@ public class ChangeFundStepDefinitions {
         theActorInTheSpotlight().attemptsTo(EnterSecurityCodeInFields.with(securityCode));
     }
 
-    @And("el usuario obtiene el código de seguridad en su bandeja")
-    public void elUsuarioObtieneElCódigoDeSeguridadEnSuBandeja() {
-        theActorInTheSpotlight().attemptsTo(OpenOutlookAndRetrieveCode.from("https://outlook.live.com/"));
-    }
-
     @And("el usuario hace clic en el botón Continuar para enviar código de seguridad")
     public void elUsuarioHaceClicEnElBotónContinuarParaEnviarCódigoDeSeguridad() {
         theActorInTheSpotlight().attemptsTo(new ButtonContinueToCode());
@@ -72,5 +68,10 @@ public class ChangeFundStepDefinitions {
     @And("el usuario hacel clic en Validar código")
     public void elUsuarioHacelClicEnValidarCódigo() {
         theActorInTheSpotlight().attemptsTo(new ButtonValidateCode());
+    }
+
+    @And("el usuario ingresa a outlook con su correo: {string} y clave: {string}, y obtiene el código de seguridad")
+    public void elUsuarioIngresaAOutlookConSuCorreoYClaveYObtieneElCódigoDeSeguridad(String correo, String clave) {
+        theActorInTheSpotlight().attemptsTo(OpenOutlookAndRetrieveCode.withCredentials(correo, clave));
     }
 }
