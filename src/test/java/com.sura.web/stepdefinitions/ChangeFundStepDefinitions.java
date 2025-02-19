@@ -70,8 +70,13 @@ public class ChangeFundStepDefinitions {
         theActorInTheSpotlight().attemptsTo(new ButtonValidateCode());
     }
 
-    @And("el usuario ingresa a outlook con su correo: {string} y clave: {string}, y obtiene el código de seguridad")
-    public void elUsuarioIngresaAOutlookConSuCorreoYClaveYObtieneElCódigoDeSeguridad(String correo, String clave) {
-        theActorInTheSpotlight().attemptsTo(OpenOutlookAndRetrieveCode.withCredentials(correo, clave));
+    @And("el usuario ingresa a outlook con su correo: {string} y clave: {string}, búsca el úmtimo correo con el asunto {string} y obtiene el código de seguridad")
+    public void elUsuarioIngresaAOutlookConSuCorreoYClaveBúscaElÚmtimoCorreoConElAsuntoYObtieneElCódigoDeSeguridad(String correo, String clave, String asunto) {
+        theActorInTheSpotlight().attemptsTo(OpenOutlookAndRetrieveCode.withCredentials(correo, clave, asunto));
+    }
+
+    @Then("el usuario valida el mensaje {string}")
+    public void elUsuarioValidaElMensaje(String expectedMessage) {
+        theActorInTheSpotlight().should(seeThat(ChangeFundQuestions.ValidateMessageChangeFund(expectedMessage), containsString(expectedMessage)));
     }
 }

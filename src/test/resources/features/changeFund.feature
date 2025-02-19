@@ -2,7 +2,7 @@
 Feature: Cambio de Fondos
 
   @changeFund_esc01
-  Scenario Outline: El usuario inicia sesión con credenciales válidas
+  Scenario Outline: El usuario realzia un cambio de fondo exitoso
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona el tipo de documento "<tipoDocumento>"
     And   el usuario ingresa el nombre de usuario "<usuario>"
@@ -19,7 +19,7 @@ Feature: Cambio de Fondos
     Then  el usuario debería ver "Este es el resumen de tu solicitud" en la página
     And   el usuario acepta los términos y condiciones
     And   el usuario hace clic en el botón Continuar para enviar código de seguridad
-    And   el usuario ingresa a outlook con su correo: "<correo>" y clave: "<clave>", y obtiene el código de seguridad
+    And   el usuario ingresa a outlook con su correo: "<correo>" y clave: "<clave>", búsca el úmtimo correo con el asunto "AFP Integra - Código de Seguridad para Cambio de Fondo" y obtiene el código de seguridad
     And   el usuario ingresa el código de seguridad obtenido
     And   el usuario hacel clic en Validar código
    # Then  el usuario debería ver el siguiente mensaje de confirmación: "Cambio de fondo exitoso"
@@ -27,9 +27,20 @@ Feature: Cambio de Fondos
     Examples:
       | tipoDocumento | usuario   | contraseña   | fondo de pensión | aporte voluntario con fin previsional | aporte voluntario sin fin previsional | correo                        | clave      |
       | CSR           | 742402050 | Cercania2024 | Fondo 1          |                                       |                                       | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V |
-  #    | CSR           | 742402050 | Cercania2024 | Fondo 0          | Fondo 3                               |                                       |
-  #    | CSR           | 742402050 | Cercania2024 | Fondo 3          |                                       | Fondo 0                                      |
 
+  @changeFund_esc02
+  Scenario Outline: El usuario valida que tiene una solicitud de cambio de fondo
+    Given que el usuario está en la página de inicio de sesión
+    When  el usuario selecciona el tipo de documento "<tipoDocumento>"
+    And   el usuario ingresa el nombre de usuario "<usuario>"
+    And   el usuario ingresa la contraseña "<contraseña>"
+    And   el usuario hace clic en el botón de inicio de sesión
+    Then  el usuario debería ver el mensaje de "Bienvenido a tu Agencia Digital"
+    And   el usuario hace clic en el botón Mis trámites del menu
+    And   el usuario hace clic en el botón Cambia tu tipo de fondo
+    And   el usaurio hace clic en el botón Sí, empecemos
+    Then  el usuario valida el mensaje "Actualmente no puedes cambiarte de fondo, ya que está en proceso"
 
-#escenario solicitud en proceso
-
+    Examples:
+      | tipoDocumento | usuario   | contraseña   |
+      | DNI           | 72159283  | Cercania2024 |

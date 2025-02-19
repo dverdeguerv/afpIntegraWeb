@@ -29,4 +29,7 @@ public class ChangeFundPage {
     public static final Target H5_LABEL = Target.the("Válidar el téxto {0}")
             .locatedBy("//h5[text()='{0}']");
 
+    public static final Target LBL_MESSAGE_CHANGE_FUND = Target.the("Válidar el mensaje {0}")
+            .locatedBy("(//p[contains(text(),'{0}')])[1]");
+
 }

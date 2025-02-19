@@ -4,6 +4,8 @@ import net.serenitybdd.annotations.Step;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.actions.Enter;
+import net.serenitybdd.screenplay.matchers.WebElementStateMatchers;
+import net.serenitybdd.screenplay.waits.WaitUntil;
 import ui.ChangeFundPage;
 
 public class EnterSecurityCodeInFields implements Task {
@@ -21,8 +23,13 @@ public class EnterSecurityCodeInFields implements Task {
             throw new IllegalArgumentException("El código de seguridad debe tener 6 caracteres");
         }
 
+        // Validar que el primer campo de seguridad exista
+        actor.attemptsTo(
+                WaitUntil.the(ChangeFundPage.SECURITY_CODE_FIELD.of("1"), WebElementStateMatchers.isVisible()).forNoMoreThan(10).seconds()
+        );
+
         // Iterar sobre cada carácter del código y colocarlo en el cuadro de texto correspondiente
-        for (int i = 0; i < securityCode.length(); i++) {
+        for (int i = 0; i < 6; i++) {
             String character = String.valueOf(securityCode.charAt(i));
             actor.attemptsTo(
                     Enter.theValue(character).into(ChangeFundPage.SECURITY_CODE_FIELD.of(String.valueOf(i + 1)))
