@@ -1,5 +1,8 @@
 @changeFund @web
 Feature: Cambio de Fondos
+  Como usuario de la Agencia Digital
+  Quiero cambiar mis fondos de pensión y aportes voluntarios
+  Para gestionar mejor mis inversiones y ahorros
 
   @changeFund_esc01
   Scenario Outline: El usuario realzia un cambio de fondo exitoso
@@ -8,6 +11,7 @@ Feature: Cambio de Fondos
     And   el usuario ingresa el nombre de usuario "<usuario>"
     And   el usuario ingresa la contraseña "<contraseña>"
     And   el usuario hace clic en el botón de inicio de sesión
+    And   el usuario cierra va ventana modal informativa
     Then  el usuario debería ver el mensaje de "Bienvenido a tu Agencia Digital"
     And   el usuario hace clic en el botón Mis trámites del menu
     And   el usuario hace clic en el botón Cambia tu tipo de fondo
@@ -35,6 +39,7 @@ Feature: Cambio de Fondos
     And   el usuario ingresa el nombre de usuario "<usuario>"
     And   el usuario ingresa la contraseña "<contraseña>"
     And   el usuario hace clic en el botón de inicio de sesión
+    And   el usuario cierra va ventana modal informativa
     Then  el usuario debería ver el mensaje de "Bienvenido a tu Agencia Digital"
     And   el usuario hace clic en el botón Mis trámites del menu
     And   el usuario hace clic en el botón Cambia tu tipo de fondo
@@ -44,3 +49,15 @@ Feature: Cambio de Fondos
     Examples:
       | tipoDocumento | usuario   | contraseña   |
       | DNI           | 72159283  | Cercania2024 |
+
+    # usuario mayor de 60años
+    # validar en sus datos personales que tenga mayor a 60 (consultar si es mayor o mayor igual)
+    # validar que el historial de cambio de fondo esté en estado [Automatico]
+
+  # AFILIADO RECIENTE MENOS A 3 MESES
+  # EL FONDO SE VISUALIZA EN EL DASHBOARD
+  # usuario
+
+
+
+

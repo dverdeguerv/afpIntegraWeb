@@ -1,4 +1,8 @@
+@resetPassword
 Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
+  Como usuario de la aplicación web
+  Quiero cambiar mi contraseña y validar el inicio de sesión
+  Para asegurarme de que puedo acceder a mi cuenta de manera segura
 
   @esc01resetPassword @happy
   Scenario Outline: "<casoPrueba>" El usuario cambia la contraseña y valida el inicio de sesión

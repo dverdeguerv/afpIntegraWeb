@@ -1,5 +1,8 @@
 @inicioSesion @web
 Feature: Iniciar sesión en la aplicación web
+  Como usuario de la aplicación web
+  Quiero iniciar sesión con mis credenciales válidas
+  Para acceder a mi Agencia Digital
 
   @esc01 @happy
   Scenario Outline: "<casoPrueba>" El usuario inicia sesión con credenciales válidas
@@ -8,6 +11,7 @@ Feature: Iniciar sesión en la aplicación web
     And   el usuario ingresa el nombre de usuario "<usuario>"
     And   el usuario ingresa la contraseña "<contraseña>"
     And   el usuario hace clic en el botón de inicio de sesión
+    And   el usuario cierra va ventana modal informativa
     Then  el usuario debería ver el mensaje de "Bienvenido a tu Agencia Digital"
 
     Examples:
