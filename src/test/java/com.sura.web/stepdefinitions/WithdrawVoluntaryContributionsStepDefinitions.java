@@ -4,6 +4,8 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import model.Bank;
+import questions.ElementVisible;
+import tasks.changeFund.EnterSecurityCodeInFields;
 import tasks.common.ClickElement;
 import tasks.common.EnterText;
 import tasks.dashboard.MyProceduresOptions;
@@ -13,7 +15,9 @@ import tasks.withdrawVoluntaryContributions.InputAmountWithdraw;
 import tasks.withdrawVoluntaryContributions.SelectWithdrawType;
 import ui.WithdrawVoluntaryContributionsPage;
 
+import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
 import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
+import static org.hamcrest.Matchers.is;
 
 public class WithdrawVoluntaryContributionsStepDefinitions {
 
@@ -95,5 +99,22 @@ public class WithdrawVoluntaryContributionsStepDefinitions {
 
     @Then("el usuario valida mensaje de retiro de aportes voluntario exitoso")
     public void elUsuarioValidaMensajeDeRetiroDeAportesVoluntarioExitoso() {
+    }
+
+    @Then("el usuario visualizará el mensaje {string}")
+    public void elUsuarioVisualizaráElMensaje(String mensaje) {
+        theActorInTheSpotlight().should(seeThat(ElementVisible.isVisible(
+                WithdrawVoluntaryContributionsPage.LABEL_ERROR_MESSAGE, mensaje), is(true)));
+    }
+
+    @And("el usuario ingresa un código de seguridad {string}")
+    public void elUsuarioIngresaUnCódigoDeSeguridad(String codigo) {
+        theActorInTheSpotlight().attemptsTo(EnterSecurityCodeInFields.with(codigo));
+    }
+
+    @Then("el usuario visualiza el mensaje de error: {string}")
+    public void elUsuarioVisualizaElMensajeDeError(String mensaje) {
+        theActorInTheSpotlight().should(seeThat(ElementVisible.isVisible(
+                WithdrawVoluntaryContributionsPage.LABEL_SECURITYCODE_ERROR_MESSAGE, mensaje), is(true)));
     }
 }

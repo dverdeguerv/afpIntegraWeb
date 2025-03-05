@@ -37,4 +37,12 @@ public class WithdrawVoluntaryContributionsPage {
 
     public static final Target CONFIRM_WITHDRAW_BUTTON = Target.the("Confirmar retiro")
             .locatedBy("//button//div[text()='Confirmar retiro']/..");
+
+    public static final Target LABEL_ERROR_MESSAGE = Target.the("Mensaje de error {0}")
+            .locatedBy("(//span[contains(@class,'error') and text()='{0}'])[1]");
+
+    public static final Target LABEL_SECURITYCODE_ERROR_MESSAGE = Target.the("Mensaje de error de código de seguridad {0}")
+            .locatedBy("//p[contains(text(),'{0}')]");
+
+
 }
