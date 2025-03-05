@@ -11,6 +11,9 @@ public class OutlookPage {
             .locatedBy("//div[@title='Todos los resultados']/ancestor::div[@data-animatable='true']//following-sibling::div[@id]");
     public static final Target SELECT_FIRST_EMAIL_2 = Target.the("Seleciona el correo mas reciente")
             .locatedBy("//div[@title='Resultados principales']/ancestor::div[@data-animatable='true']//following-sibling::div[@id]");
-
+    public static final Target BUTTON_SPAM = Target.the("SPAM")
+            .locatedBy("//span[text()='Correo no deseado']/parent::div");
+    public static final Target WIDE_CONTENT = Target.the("Cntenido")
+            .locatedBy("//div[@class='wide-content-host']");
 
 }

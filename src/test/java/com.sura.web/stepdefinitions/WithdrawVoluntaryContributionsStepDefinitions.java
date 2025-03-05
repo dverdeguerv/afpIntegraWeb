@@ -8,6 +8,7 @@ import tasks.common.ClickElement;
 import tasks.common.EnterText;
 import tasks.dashboard.MyProceduresOptions;
 import tasks.outlook.LoginOutlook;
+import tasks.outlook.SearchSecurityCode;
 import tasks.withdrawVoluntaryContributions.InputAmountWithdraw;
 import tasks.withdrawVoluntaryContributions.SelectWithdrawType;
 import ui.WithdrawVoluntaryContributionsPage;
@@ -80,5 +81,19 @@ public class WithdrawVoluntaryContributionsStepDefinitions {
     @And("el usuario ingresa a outlook con su correo: {string} y clave: {string}")
     public void elUsuarioIngresaAOutlookConSuCorreoYClave(String usuario, String clave) {
         theActorInTheSpotlight().attemptsTo(LoginOutlook.login(usuario,clave));
+    }
+
+    @And("el usuario búsca el último correo con el asunto {string} y obtiene el código de seguridad")
+    public void elUsuarioBúscaElÚltimoCorreoConElAsuntoYObtieneElCódigoDeSeguridad(String asunto) {
+        theActorInTheSpotlight().attemptsTo(SearchSecurityCode.With(asunto));
+    }
+
+    @When("el usuario hace clic en Confirmar Retiro")
+    public void elUsuarioHaceClicEnConfirmarRetiro() {
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(WithdrawVoluntaryContributionsPage.CONFIRM_WITHDRAW_BUTTON));
+    }
+
+    @Then("el usuario valida mensaje de retiro de aportes voluntario exitoso")
+    public void elUsuarioValidaMensajeDeRetiroDeAportesVoluntarioExitoso() {
     }
 }

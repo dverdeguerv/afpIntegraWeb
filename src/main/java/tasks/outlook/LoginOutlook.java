@@ -51,6 +51,13 @@ public class LoginOutlook implements Task {
         // Navegar a Outlook
         actor.attemptsTo(Open.url(outlookUrl));
 
+
+        // Esperar a que la página cargue completamente
+        actor.attemptsTo(
+                WaitUntil.the(LoginOutlookPage.INP_EMAIL_USER, WebElementStateMatchers.isVisible()).forNoMoreThan(30).seconds()
+        );
+
+
         // Iniciar sesión en Outlook
         actor.attemptsTo(
                 Task.where("{0} inicia sesión en Outlook",

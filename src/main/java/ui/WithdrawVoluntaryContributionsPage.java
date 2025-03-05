@@ -35,4 +35,6 @@ public class WithdrawVoluntaryContributionsPage {
     public static final Target BUTTON_CONTINUAR_2 = Target.the("Continuar")
             .locatedBy("(//div[text()='Continuar']/parent::button)[2]");
 
+    public static final Target CONFIRM_WITHDRAW_BUTTON = Target.the("Confirmar retiro")
+            .locatedBy("//button//div[text()='Confirmar retiro']/..");
 }
