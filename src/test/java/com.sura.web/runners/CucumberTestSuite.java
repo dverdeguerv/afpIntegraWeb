@@ -9,7 +9,7 @@ import org.junit.runner.RunWith;
         features = {"src/test/resources/features"},
         glue = {"com.sura.web.stepdefinitions"},
         plugin = {"pretty", "json:target/cucumber-reports/cucumber.json"},
-        tags = "@wyvc_esc05",
+        tags = "@AV_SFP",
         snippets = CucumberOptions.SnippetType.CAMELCASE)
 
 public class CucumberTestSuite {

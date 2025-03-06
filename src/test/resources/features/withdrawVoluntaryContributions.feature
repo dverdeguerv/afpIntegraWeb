@@ -32,7 +32,7 @@ Feature: Retiro de Aportes Voluntarios
 
     Examples:
       | tipo documento | usuario  | contraseña   | monto | banco | tipo de cuenta | cuenta                   | cci                     | correo                        | clave      |
-      | DNI            | 72159283 | Cercania2024 | 100   | BBVA  | Ahorro Soles   | 0011 - 1234 - 0212345678 | 123-123-123123123213-21 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V |
+      | DNI            | 04413667 | Cercania2024 | 11   | BBVA  | Ahorro Soles   | 0011 - 1234 - 0212345678 | 123-123-123123123213-21 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V |
    #   | DNI           | 08456733  | Cercania2024 | 100   | BBVA  | Ahorro Soles   | 0011 - 1234 - 0212345678 | 123-123-123123123213-21    | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V |
 
   @wyvc_esc02 @happy
@@ -65,7 +65,7 @@ Feature: Retiro de Aportes Voluntarios
       | DNI            | 72159283 | Cercania2024 | BBVA  | Ahorro Soles   | 0011 - 1234 - 0212345678 | 123-123-123123123213-21 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V |
 
   @wyvc_esc03 @unhappy
-  Scenario Outline: El usuario intenta retirar un monto menor al permitido
+  Scenario Outline: El usuario intenta retirar un monto mayor al permitido
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona el tipo de documento "<tipo documento>"
     And   el usuario ingresa el nombre de usuario "<usuario>"
@@ -84,6 +84,25 @@ Feature: Retiro de Aportes Voluntarios
       | DNI            | 72159283 | Cercania2024 | 99999999 |
 
   @wyvc_esc04 @unhappy
+  Scenario Outline: El usuario intenta retirar un monto menor al lo permitido
+    Given que el usuario está en la página de inicio de sesión
+    When  el usuario selecciona el tipo de documento "<tipo documento>"
+    And   el usuario ingresa el nombre de usuario "<usuario>"
+    And   el usuario ingresa la contraseña "<contraseña>"
+    And   el usuario hace clic en el botón de inicio de sesión
+    And   el usuario cierra va ventana modal informativa
+    And   el usuario hace clic en el botón Mis trámites del menu
+    And   el usuario selecciona la opción Retira tus Aportes Voluntarios
+    And   el usaurio hace clic en el botón Sí, empecemos
+    And   el usuario selecciona el tipo de retiro "Retiro parcial"
+    And   el usuario ingresa el monto de "<monto>" soles
+    Then  el usuario visualizará el mensaje "El monto mínimo de retiro es de 10.00"
+
+    Examples:
+      | tipo documento | usuario  | contraseña   | monto    |
+      | DNI            | 72159283 | Cercania2024 | 9.99     |
+
+  @wyvc_esc05 @unhappy
   Scenario Outline: El usuario ingresa un número de cuenta no válido
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona el tipo de documento "<tipo documento>"
@@ -112,7 +131,7 @@ Feature: Retiro de Aportes Voluntarios
       | DNI            | 72159283 | Cercania2024 | SCOTIABANK | Ahorro Soles           | 000000000          |                     |
       | DNI            | 72159283 | Cercania2024 | SCOTIABANK | Cuenta Corriente Soles | 000000000          |                     |
 
-  @wyvc_esc05 @unhappy
+  @wyvc_esc06 @unhappy
   Scenario Outline: El usuario ingresa un código de seguridad incorrecto
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona el tipo de documento "<tipo documento>"

@@ -15,5 +15,4 @@ public class DashboardPage {
 
     public static final Target MY_PROCEDURES_OPTIONS_BUTTON = Target.the("Mis trámites opción: {0}")
             .locatedBy("//div[text()='{0}']/../..//button[not(@disabled)]");
-
 }

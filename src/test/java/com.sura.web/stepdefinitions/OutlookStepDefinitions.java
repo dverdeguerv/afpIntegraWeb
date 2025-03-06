@@ -5,7 +5,7 @@ import tasks.dashboard.CloseModalPresent;
 
 import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
 
-public class OutlookStepDefinition {
+public class OutlookStepDefinitions {
 
     @And("el usuario cierra va ventana modal informativa")
     public void el_usuario_cierra_va_ventana_modal_informativa() {
