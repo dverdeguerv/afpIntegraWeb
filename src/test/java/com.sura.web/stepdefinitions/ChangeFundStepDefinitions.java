@@ -54,7 +54,7 @@ public class ChangeFundStepDefinitions {
     @And("el usuario acepta los términos y condiciones")
     public void elUsuarioAceptaLosTérminosYCondiciones() {
        // theActorInTheSpotlight().attemptsTo(new CheckTermsAndConditions());
-        theActorInTheSpotlight().attemptsTo(ClickElement.on(ChangeFundPage.ACCEPT_TERMS_CHECKBOX));
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(ChangeFundPage.ACCEPT_TERMS_CHECKBOX, true));
     }
 
     @And("el usuario ingresa el código de seguridad obtenido")

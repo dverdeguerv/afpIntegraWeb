@@ -39,13 +39,16 @@ public class WithdrawVoluntaryContributionsStepDefinitions {
     @And("el usuario selecciona el banco {string} donde recibirá su dinero")
     public void elUsuarioSeleccionaElBancoDondeRecibiráSuDinero(String bank) {
         bank = Bank.fromString(bank).getCode();
-        theActorInTheSpotlight().attemptsTo(ClickElement.on(WithdrawVoluntaryContributionsPage.CHECKBOX_BANK, bank));
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                WithdrawVoluntaryContributionsPage.CHECKBOX_BANK,
+                true,
+                bank));
     }
 
     @And("el usuario selecciona el tipo de cuenta {string}")
     public void elUsuarioSeleccionaElTipoDeCuenta(String tipo_cuenta) {
-        theActorInTheSpotlight().attemptsTo(ClickElement.on(WithdrawVoluntaryContributionsPage.LABEL_TYPEACCOUNT));
-        theActorInTheSpotlight().attemptsTo(ClickElement.on(WithdrawVoluntaryContributionsPage.SELECT_TYPEACCOUNT,
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(WithdrawVoluntaryContributionsPage.LABEL_TYPEACCOUNT,true));
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(WithdrawVoluntaryContributionsPage.SELECT_TYPEACCOUNT, true,
                 tipo_cuenta));
     }
 
@@ -69,17 +72,17 @@ public class WithdrawVoluntaryContributionsStepDefinitions {
 
     @And("el usuario acepta los términos y condiciones del retiro")
     public void elUsuarioAceptaLosTérminosYCondicionesDelRetiro() {
-        theActorInTheSpotlight().attemptsTo(ClickElement.on(WithdrawVoluntaryContributionsPage.CHECK_TERMS_AND_CONDITIONS));
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(WithdrawVoluntaryContributionsPage.CHECK_TERMS_AND_CONDITIONS, true));
     }
 
     @And("el usuario hace clic en el botón Continar retiro")
     public void elUsuarioHaceClicEnElBotónContinarRetiro() {
-        theActorInTheSpotlight().attemptsTo(ClickElement.on(WithdrawVoluntaryContributionsPage.BUTTON_CONTINUAR));
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(WithdrawVoluntaryContributionsPage.BUTTON_CONTINUAR, true));
     }
 
     @And("el usuario hace clic en el botón Continuar para enviar código de seguridad del retiro")
     public void elUsuarioHaceClicEnElBotónContinuarParaEnviarCódigoDeSeguridadDelRetiro() {
-        theActorInTheSpotlight().attemptsTo(ClickElement.on(WithdrawVoluntaryContributionsPage.BUTTON_CONTINUAR_2));
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(WithdrawVoluntaryContributionsPage.BUTTON_CONTINUAR_2, true));
     }
 
     @And("el usuario ingresa a outlook con su correo: {string} y clave: {string}")
@@ -94,7 +97,7 @@ public class WithdrawVoluntaryContributionsStepDefinitions {
 
     @When("el usuario hace clic en Confirmar Retiro")
     public void elUsuarioHaceClicEnConfirmarRetiro() {
-        theActorInTheSpotlight().attemptsTo(ClickElement.on(WithdrawVoluntaryContributionsPage.CONFIRM_WITHDRAW_BUTTON));
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(WithdrawVoluntaryContributionsPage.CONFIRM_WITHDRAW_BUTTON, true));
     }
 
     @Then("el usuario valida mensaje de retiro de aportes voluntario exitoso")
