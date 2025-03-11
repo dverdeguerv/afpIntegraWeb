@@ -18,5 +18,9 @@ public class VoluntaryContributionsPage {
     public static final Target BUTTON_OPENACCOUNT = Target.the("Abrir Cuenta")
             .locatedBy("//div[text()='Abrir Cuenta']/parent::button");
 
+    public static final Target ACCOUNTCREATED_LABEL = Target.the("Cuenta creada")
+            .locatedBy("(//p[text()='Cuenta creada'])[1]");
+
+
 
 }

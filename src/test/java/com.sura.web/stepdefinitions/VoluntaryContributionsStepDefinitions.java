@@ -1,11 +1,16 @@
 package com.sura.web.stepdefinitions;
 
 import io.cucumber.java.en.And;
+import io.cucumber.java.en.Then;
+import questions.ElementVisible;
 import tasks.common.ClickElement;
 import ui.DashboardPage;
 import ui.VoluntaryContributionsPage;
+import ui.WithdrawVoluntaryContributionsPage;
 
+import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
 import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
+import static org.hamcrest.Matchers.is;
 
 public class VoluntaryContributionsStepDefinitions {
 
@@ -54,5 +59,19 @@ public class VoluntaryContributionsStepDefinitions {
                 VoluntaryContributionsPage.BUTTON_OPENACCOUNT,
                 true
                 ));
+    }
+
+    @And("el usuario hace clic en Realizar depósito")
+    public void elUsuarioHaceClicEnRealizarDepósito() {
+    }
+
+    @Then("el usuario valida que la cuenta se haya creado correctamente")
+    public void elUsuarioValidaQueLaCuentaSeHayaCreadoCorrectamente() {
+        theActorInTheSpotlight().should(seeThat(ElementVisible.isVisible(
+                VoluntaryContributionsPage.ACCOUNTCREATED_LABEL), is(true)));
+    }
+
+    @And("el usuario elige el deposito {string}")
+    public void elUsuarioEligeElDeposito(String tipo_deposito) {
     }
 }

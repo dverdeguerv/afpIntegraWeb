@@ -33,7 +33,7 @@ Feature: Retiro de Aportes Voluntarios
     Examples:
       | tipo documento | usuario  | contraseña   | monto | banco | tipo de cuenta | cuenta                   | cci                     | correo                        | clave      |
       | DNI            | 04413667 | Cercania2024 | 11   | BBVA  | Ahorro Soles   | 0011 - 1234 - 0212345678 | 123-123-123123123213-21 | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V |
-   #   | DNI           | 08456733  | Cercania2024 | 100   | BBVA  | Ahorro Soles   | 0011 - 1234 - 0212345678 | 123-123-123123123213-21    | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V |
+ # FALTA AGREGAR MAS CASOS
 
   @wyvc_esc02 @happy
   Scenario Outline: El usuario realiza un retiro de aportes voluntarios total
@@ -158,3 +158,4 @@ Feature: Retiro de Aportes Voluntarios
     Examples:
       | tipo documento | usuario  | contraseña   | monto | banco | tipo de cuenta | cuenta         | cci |
       | DNI            | 72159283 | Cercania2024 | 100   | BCP   | Ahorro Soles   | 57997499829034 |     |
+     # FALTA AGREGAR MAS CASOS

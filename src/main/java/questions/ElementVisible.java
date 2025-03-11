@@ -28,10 +28,10 @@ public class ElementVisible implements Question<Boolean> {
             Target finalTarget = (values == null || values.length == 0) ? target : target.of(values);
 
             actor.attemptsTo(
-                    // Desplazarse al elemento
-                    Scroll.to(finalTarget),
                     // Esperar hasta que el elemento sea visible
-                    WaitUntil.the(finalTarget, WebElementStateMatchers.isVisible()).forNoMoreThan(TIMEOUT_IN_SECONDS).seconds()
+                    WaitUntil.the(finalTarget, WebElementStateMatchers.isVisible()).forNoMoreThan(TIMEOUT_IN_SECONDS).seconds(),
+                    // Desplazarse al elemento
+                    Scroll.to(finalTarget)
             );
             return finalTarget.resolveFor(actor).isVisible();
         } catch (Exception e) {

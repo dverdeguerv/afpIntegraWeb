@@ -1,5 +1,8 @@
 @AV
 Feature: Aportes Voluntarios
+  Como un usuario registrado
+  Quiero abrir una cuenta de aportes voluntarios y realizar depósitos
+  Para gestión de ahorros
 
   @AV_SFP
   Scenario Outline: El usuario abre una cuenta de aportes voluntarios sin fin previsional
@@ -15,13 +18,15 @@ Feature: Aportes Voluntarios
     And  el usuario selecciona Abrir Una Cuenta "Con Aportes Voluntarios Sin Fin Previsional"
     And  el usuario hace clic en Continuar
     And  el usuario elige el tipo de fondo "<tipo fondo>"
-    And  el usuario hace clic en Abrir Cuenta
-    And  el usuario hace clic en Realizar depósito
-    And  el usuario elige el deposito "recurrente"
+    When el usuario hace clic en Abrir Cuenta
+    Then el usuario valida que la cuenta se haya creado correctamente
+   # And  el usuario hace clic en Realizar depósito
+   # And  el usuario elige el deposito "recurrente"
 
     Examples:
       | tipo documento | usuario    | contraseña   | tipo fondo |
-      | CIE            | 0962710232  | Cercania2024 | Fondo 3    |
+      | CIE            | 0962710232  | Cercania2024| Fondo 3    |
+    #agregar mas casos
 
   @AV_CFP
   Scenario Outline: El usuario abre una cuenta de aportes voluntarios con fin previsional
@@ -34,11 +39,13 @@ Feature: Aportes Voluntarios
     And  el usuario hace clic en el botón Mis trámites del menu
     And  el usuario selecciona la opción Abre o deposita a tu cuenta de Aportes Voluntarios
     And  el usuario hace clic a Empecemos
-    And  el usuario selecciona Abrir Una Cuenta "Con Aportes Voluntarios Sin Fin Previsional"
+    And  el usuario selecciona Abrir Una Cuenta "Con Aportes Voluntarios Con Fin Previsional"
     And  el usuario hace clic en Continuar
     And  el usuario elige el tipo de fondo "<tipo fondo>"
-    And  el usuario hace clic en Abrir Cuenta
-
+    When el usuario hace clic en Abrir Cuenta
+    Then el usuario valida que la cuenta se haya creado correctamente
     Examples:
       | tipo documento | usuario    | contraseña   | tipo fondo |
       | CIA            | 72777884   | Cercania2024 | Fondo 3    |
+
+      #agregar mas casos
