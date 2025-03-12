@@ -4,6 +4,7 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import questions.ElementVisible;
 import tasks.common.ClickElement;
+import tasks.common.EnterText;
 import ui.DashboardPage;
 import ui.VoluntaryContributionsPage;
 import ui.WithdrawVoluntaryContributionsPage;
@@ -63,6 +64,10 @@ public class VoluntaryContributionsStepDefinitions {
 
     @And("el usuario hace clic en Realizar depósito")
     public void elUsuarioHaceClicEnRealizarDepósito() {
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                VoluntaryContributionsPage.MAKE_A_DEPOSIT_BUTTON,
+                false
+        ));
     }
 
     @Then("el usuario valida que la cuenta se haya creado correctamente")
@@ -71,7 +76,37 @@ public class VoluntaryContributionsStepDefinitions {
                 VoluntaryContributionsPage.ACCOUNTCREATED_LABEL), is(true)));
     }
 
-    @And("el usuario elige el deposito {string}")
-    public void elUsuarioEligeElDeposito(String tipo_deposito) {
+    @And("el usuario elige el tipo de deposito {string}")
+    public void elUsuarioEligeElTipoDeDeposito(String tipo_deposito) {
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                VoluntaryContributionsPage.DEPOSIT_TYPE_RADIOBUTTON,
+                false,
+                tipo_deposito
+        ));
+    }
+
+    @And("el usuario elige el banco {string}")
+    public void elUsuarioEligeElBanco(String banco) {
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                VoluntaryContributionsPage.BANK_RADIOBUTTON,
+                false,
+                banco
+        ));
+    }
+
+    @And("el usuario ingresa el monto que desea aportar de {string} soles")
+    public void elUsuarioIngresaElMontoQueDeseaAportarDeSoles(String monto) {
+        theActorInTheSpotlight().attemptsTo(EnterText.into(
+                VoluntaryContributionsPage.AMOUNT_INPUT,
+                monto.trim()
+        ));
+    }
+
+    @And("el usuario hace clic en Continuar para depositar")
+    public void elUsuarioHaceClicEnContinuarParaDepositar() {
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                VoluntaryContributionsPage.CONTINUE_BUTTON_2,
+                false
+        ));
     }
 }

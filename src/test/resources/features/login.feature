@@ -16,7 +16,7 @@ Feature: Iniciar sesión en la aplicación web
 
     Examples:
       | casoPrueba | tipoDocumento | usuario    | contraseña   |
-      | CP01      | DNI           | 72159283   | Cercania2024 |
+      | CP01       | DNI           | 72159283   | Cercania2024 |
       | CP02       | CE            | 001108718  | Cercania2025 |
       | CP03       | PAS           | D588394    | Cercania2024 |
       | CP04       | PTP           | 85808405   | Cercania2024 |

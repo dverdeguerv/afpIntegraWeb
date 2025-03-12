@@ -25,7 +25,7 @@ Feature: Aportes Voluntarios
 
     Examples:
       | tipo documento | usuario    | contraseña   | tipo fondo |
-      | CIE            | 0962710232  | Cercania2024| Fondo 3    |
+      | CIE            | 0962710232 | Cercania2024 | Fondo 3    |
     #agregar mas casos
 
   @AV_CFP
@@ -45,7 +45,45 @@ Feature: Aportes Voluntarios
     When el usuario hace clic en Abrir Cuenta
     Then el usuario valida que la cuenta se haya creado correctamente
     Examples:
-      | tipo documento | usuario    | contraseña   | tipo fondo |
-      | CIA            | 72777884   | Cercania2024 | Fondo 3    |
+      | tipo documento | usuario  | contraseña   | tipo fondo |
+      | CIA            | 72777884 | Cercania2024 | Fondo 3    |
 
       #agregar mas casos
+
+
+  @AV_SFP_DEPOSITO
+  Scenario Outline: El usuario abre una cuenta de aportes voluntarios sin fin previsional y realiza un deposito único
+    Given que el usuario está en la página de inicio de sesión
+    When el usuario selecciona el tipo de documento "<tipo documento>"
+    And  el usuario ingresa el nombre de usuario "<usuario>"
+    And  el usuario ingresa la contraseña "<contraseña>"
+    And  el usuario hace clic en el botón de inicio de sesión
+    And  el usuario cierra va ventana modal informativa
+    And  el usuario hace clic en el botón Mis trámites del menu
+    And  el usuario selecciona la opción Abre o deposita a tu cuenta de Aportes Voluntarios
+    And  el usuario hace clic a Empecemos
+    And  el usuario selecciona Abrir Una Cuenta "Con Aportes Voluntarios Sin Fin Previsional"
+    And  el usuario hace clic en Continuar
+    And  el usuario elige el tipo de fondo "<tipo fondo>"
+    When el usuario hace clic en Abrir Cuenta
+    Then el usuario valida que la cuenta se haya creado correctamente
+    And  el usuario hace clic en Realizar depósito
+    And  el usuario elige el tipo de deposito "Depósito único"
+ #   And  el usuario elige el tipo de deposito "Depósito recurrente"
+    And  el usuario elige el banco "<banco>"
+    And  el usuario ingresa el monto que desea aportar de "<monto>" soles
+    And  el usuario hace clic en Continuar para depositar
+    And  el usuario selecciona "<pais>" como país donde vive actualmente
+    And  el usuario selecciona "<pais operaciones>" como país de origen del dinero que usará para sus operaciones
+    And  el usuario selecciona "<origen del dinero>" como origen del dinero
+
+    Examples:
+      | tipo documento | usuario  | contraseña   | tipo fondo | banco     | monto | pais | pais operaciones | origen del dinero                                                                         |
+    # | CIA            | 72777884 | Cercania2024 | Fondo 3    | Yape       | 100   | PERÚ | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |
+    # | CIA            | 72777884 | Cercania2024 | Fondo 3    | BCP        | 100   | PERÚ | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |
+      | CIA            | 72777884 | Cercania2024 | Fondo 3    | Interbank | 100   | PERÚ | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |
+    # | CIA            | 72777884 | Cercania2024 | Fondo 3    | Scotiabank | 100   | PERÚ | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |
+    # | CIA            | 72777884 | Cercania2024 | Fondo 3    | BBVA       | 100   | PERÚ | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |
+
+
+  
