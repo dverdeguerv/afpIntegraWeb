@@ -5,6 +5,7 @@ import io.cucumber.java.en.Then;
 import questions.ElementVisible;
 import tasks.common.ClickElement;
 import tasks.common.EnterText;
+import tasks.voluntaryContributions.SelectOriginOfMoney;
 import ui.DashboardPage;
 import ui.VoluntaryContributionsPage;
 import ui.WithdrawVoluntaryContributionsPage;
@@ -108,5 +109,54 @@ public class VoluntaryContributionsStepDefinitions {
                 VoluntaryContributionsPage.CONTINUE_BUTTON_2,
                 false
         ));
+    }
+
+
+    @And("el usuario selecciona {string} como país donde vive actualmente y el número de nit {string} si se requiera")
+    public void elUsuarioSeleccionaComoPaísDondeViveActualmenteYElNúmeroDeNitSiSeRequiera(String pais, String nit) {
+
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(VoluntaryContributionsPage.COUNTRY_SELECT,false));
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(VoluntaryContributionsPage.COUNTRY_ITEM,false, pais));
+
+        if (!nit.trim().isEmpty()){
+            theActorInTheSpotlight().attemptsTo(EnterText.into(VoluntaryContributionsPage.IDENTITYTRIBUTTE_INPUT, nit.trim()));
+        }
+
+    }
+
+    @And("el usuario selecciona {string} como país de origen del dinero que usará para sus operaciones")
+    public void elUsuarioSeleccionaComoPaísDeOrigenDelDineroQueUsaráParaSusOperaciones(String pais) {
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(VoluntaryContributionsPage.COUNTRYOPERATIONS_SELECT,false));
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(VoluntaryContributionsPage.COUNTRYOPERATIONS_ITEM,false, pais));
+    }
+
+    @And("el usuario selecciona {string} como origen del dinero")
+    public void elUsuarioSeleccionaComoOrigenDelDinero(String valor_origen) {
+        theActorInTheSpotlight().attemptsTo(SelectOriginOfMoney.withValues(valor_origen));
+    }
+
+    @And("el usuario marca el check de nacionalidad americana si tiene documento fiscal de EEUU {string}")
+    public void elUsuarioMarcaElCheckDeNacionalidadAmericanaSiTieneDocumentoFiscalDeEEUU(String documento_eeuu) {
+        if (documento_eeuu.trim().isEmpty()){
+            theActorInTheSpotlight().attemptsTo(ClickElement.on(VoluntaryContributionsPage.AMERICAN_NATIONALITY_CHECK,false));
+            theActorInTheSpotlight().attemptsTo(EnterText.into(VoluntaryContributionsPage.ID_NATIONALITY_EEUU_INPUT, documento_eeuu));
+        }
+    }
+
+    @And("el usuario marca el check de Ha sido investigado si tiene algún delito y lo detalla {string}")
+    public void elUsuarioMarcaElCheckDeHaSidoInvestigadoSiTieneAlgúnDelitoYLoDetalla(String delitos) {
+        if (delitos.trim().isEmpty()){
+            theActorInTheSpotlight().attemptsTo(ClickElement.on(VoluntaryContributionsPage.IS_INVESTIGATED_CHECK,false));
+            theActorInTheSpotlight().attemptsTo(EnterText.into(VoluntaryContributionsPage.INVESTIGATED_DETAILS_INPUT, delitos));
+        }
+    }
+
+    @And("el usuario marca el check de Acepto que la información es Confidencial {string}")
+    public void elUsuarioMarcaElCheckDeAceptoQueLaInformaciónEsConfidencial(String arg0) {
+    }
+
+    @And("el usuario marca {string} en el check de Me gustaría recibir más información sobre oportunidades de ahorro")
+    public void elUsuarioMarcaEnElCheckDeMeGustaríaRecibirMásInformaciónSobreOportunidadesDeAhorro(String arg0) {
+
     }
 }

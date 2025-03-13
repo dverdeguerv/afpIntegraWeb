@@ -73,17 +73,21 @@ Feature: Aportes Voluntarios
     And  el usuario elige el banco "<banco>"
     And  el usuario ingresa el monto que desea aportar de "<monto>" soles
     And  el usuario hace clic en Continuar para depositar
-    And  el usuario selecciona "<pais>" como país donde vive actualmente
+    And  el usuario selecciona "<pais>" como país donde vive actualmente y el número de nit "<nit>" si se requiera
     And  el usuario selecciona "<pais operaciones>" como país de origen del dinero que usará para sus operaciones
     And  el usuario selecciona "<origen del dinero>" como origen del dinero
+    And  el usuario marca el check de nacionalidad americana si tiene documento fiscal de EEUU "<documento fiscal EEUU>"
+    And  el usuario marca el check de Ha sido investigado si tiene algún delito y lo detalla "<detalle delito>"
+    And  el usuario marca el check de Acepto que la información es Confidencial "<acepta info confidencial>"
+    And  el usuario marca "<acepta mas info>" en el check de Me gustaría recibir más información sobre oportunidades de ahorro
 
     Examples:
-      | tipo documento | usuario  | contraseña   | tipo fondo | banco     | monto | pais | pais operaciones | origen del dinero                                                                         |
-    # | CIA            | 72777884 | Cercania2024 | Fondo 3    | Yape       | 100   | PERÚ | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |
-    # | CIA            | 72777884 | Cercania2024 | Fondo 3    | BCP        | 100   | PERÚ | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |
-      | CIA            | 72777884 | Cercania2024 | Fondo 3    | Interbank | 100   | PERÚ | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |
-    # | CIA            | 72777884 | Cercania2024 | Fondo 3    | Scotiabank | 100   | PERÚ | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |
-    # | CIA            | 72777884 | Cercania2024 | Fondo 3    | BBVA       | 100   | PERÚ | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |
+      | tipo documento | usuario  | contraseña   | tipo fondo | banco     | monto | pais     | nit | pais operaciones | origen del dinero                                                                         | documento fiscal EEUU | detalle delito | acepta info confidencial | acepta mas info |
+    # | CIA            | 72777884 | Cercania2024 | Fondo 3    | Yape       | 100   | PERÚ    |      | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |                      |                |                          |                 |
+    # | CIA            | 72777884 | Cercania2024 | Fondo 3    | BCP        | 100   | PERÚ    |      | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |                      |                |                          |                 |
+      | CIA            | 72777884 | Cercania2024 | Fondo 3    | Interbank | 100   | ZAMBIA   | 9999 | CHILE            | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank | 999999               | delito         | Si                       |  Si             |
+    # | CIA            | 72777884 | Cercania2024 | Fondo 3    | Scotiabank | 100   | PERÚ    |      | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |                      |                |                          |                 |
+    # | CIA            | 72777884 | Cercania2024 | Fondo 3    | BBVA       | 100   | PERÚ    |      | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |                      |                |                          |                 |
 
 
   

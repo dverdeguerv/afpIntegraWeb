@@ -46,15 +46,6 @@ public class VoluntaryContributionsPage {
     public static final Target COUNTRYOPERATIONS_SELECT = Target.the("País de operaciones")
             .located(By.id("sltCountryOperations"));
 
-    public static final Target ORIGIN_SELECT = Target.the("Origen del dinero {0}")
-            .locatedBy("(//input[@id='sltOrigin'])[{0}]");
-
-    public static final Target ADD_OTHER_BUTTON = Target.the("Agregar otro origen del dinero")
-            .locatedBy("//div[text()='Agregar otro']/parent::button");
-
-    public static final Target FINANCIAL_ENTITY_INPUT = Target.the("Entidad financiera {0}")
-            .locatedBy("(//input[@id='inpEntity'])[{0}]");
-
     public static final Target AMERICAN_NATIONALITY_CHECK = Target.the("Check nacionalidad estadounidense")
             .locatedBy("//span[contains(text(),'Tienes nacionalidad estadounidense o eres ciudadano(a)')]");
 
@@ -85,5 +76,22 @@ public class VoluntaryContributionsPage {
     public static final Target UNDERSTOOD_BUTTON = Target.the("Entendido")
             .locatedBy("//div[text()='Entiendo']/parent::button");
 
+    public static final Target COUNTRY_ITEM = Target.the("País {0}")
+            .locatedBy("//div[@id='dropdown_options_sltCountry']//li[text()='{0}']");
+
+    public static final Target COUNTRYOPERATIONS_ITEM = Target.the("País de operaciones {0}")
+            .locatedBy("//div[@id='dropdown_options_sltCountryOperations']//li[text()='{0}']");
+
+    public static final Target ORIGIN_SELECT = Target.the("Origen del dinero desplegable número {0}")
+            .locatedBy("(//input[@id='sltOrigin'])[{0}]");
+
+    public static final Target ORIGINOPTIONS_ITEM = Target.the("Tipo de origen {0} para para el desplegable número {1}")
+            .locatedBy("(//div[@id='dropdown_options_sltOrigin']//li[text()='{0}'])[{1}]");
+
+    public static final Target ADD_OTHER_BUTTON = Target.the("Agregar otro origen del dinero")
+            .locatedBy("//div[text()='Agregar otro']/parent::button");
+
+    public static final Target BANK_INPUT = Target.the("Entidad financiera {0}")
+            .locatedBy("(//input[@id='inpEntity'])[{0}]");
 
 }

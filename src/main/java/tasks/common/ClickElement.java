@@ -13,14 +13,14 @@ import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isVisi
 public class ClickElement implements Task {
 
     private final Target target;
-    private final String[] values;
     private final boolean shouldScroll;
+    private final String[] values;
 
     // Constructor que acepta un Target, un indicador de desplazamiento y un número variable de valores
     public ClickElement(Target target, boolean shouldScroll, String... values) {
         this.target = target;
-        this.values = values;
         this.shouldScroll = shouldScroll;
+        this.values = values;
     }
 
     @Override
@@ -47,9 +47,6 @@ public class ClickElement implements Task {
         return new ClickElement(target, shouldScroll, values);
     }
 }
-
-
-
 
 //package tasks.common;
 //
