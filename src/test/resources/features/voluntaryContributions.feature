@@ -20,8 +20,6 @@ Feature: Aportes Voluntarios
     And  el usuario elige el tipo de fondo "<tipo fondo>"
     When el usuario hace clic en Abrir Cuenta
     Then el usuario valida que la cuenta se haya creado correctamente
-   # And  el usuario hace clic en Realizar depósito
-   # And  el usuario elige el deposito "recurrente"
 
     Examples:
       | tipo documento | usuario    | contraseña   | tipo fondo |

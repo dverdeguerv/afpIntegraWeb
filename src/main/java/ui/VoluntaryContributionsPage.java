@@ -58,10 +58,10 @@ public class VoluntaryContributionsPage {
     public static final Target INVESTIGATED_DETAILS_INPUT = Target.the("Detallar delito y estado de la investigación")
             .located(By.id("inpIsInvestigated"));
 
-    public static final Target AGREE_CHECK = Target.the("Check acepta información es CONFIDENCIAL")
+    public static final Target CONFIDENTIAL_INFO_CHECK = Target.the("Check acepta información es CONFIDENCIAL")
             .locatedBy("//span[contains(text(),'Acepto que la información brindada tiene carácter de Declaración Jurada CONFIDENCIAL')]");
 
-    public static final Target WANT_INFO_CHECK = Target.the("Check acepta información es CONFIDENCIAL")
+    public static final Target MORE_INFO_CHECK = Target.the("Check recibir más información")
             .locatedBy("//span[contains(text(),'Me gustaría recibir información sobre otras oportunidades')]");
 
     public static final Target CONTINUE_BUTTON_3 = Target.the("Continuar")

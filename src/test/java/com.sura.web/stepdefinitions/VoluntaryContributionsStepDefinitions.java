@@ -137,7 +137,7 @@ public class VoluntaryContributionsStepDefinitions {
 
     @And("el usuario marca el check de nacionalidad americana si tiene documento fiscal de EEUU {string}")
     public void elUsuarioMarcaElCheckDeNacionalidadAmericanaSiTieneDocumentoFiscalDeEEUU(String documento_eeuu) {
-        if (documento_eeuu.trim().isEmpty()){
+        if (!documento_eeuu.trim().isEmpty()){
             theActorInTheSpotlight().attemptsTo(ClickElement.on(VoluntaryContributionsPage.AMERICAN_NATIONALITY_CHECK,false));
             theActorInTheSpotlight().attemptsTo(EnterText.into(VoluntaryContributionsPage.ID_NATIONALITY_EEUU_INPUT, documento_eeuu));
         }
@@ -145,18 +145,23 @@ public class VoluntaryContributionsStepDefinitions {
 
     @And("el usuario marca el check de Ha sido investigado si tiene algún delito y lo detalla {string}")
     public void elUsuarioMarcaElCheckDeHaSidoInvestigadoSiTieneAlgúnDelitoYLoDetalla(String delitos) {
-        if (delitos.trim().isEmpty()){
+        if (!delitos.trim().isEmpty()){
             theActorInTheSpotlight().attemptsTo(ClickElement.on(VoluntaryContributionsPage.IS_INVESTIGATED_CHECK,false));
             theActorInTheSpotlight().attemptsTo(EnterText.into(VoluntaryContributionsPage.INVESTIGATED_DETAILS_INPUT, delitos));
         }
     }
 
     @And("el usuario marca el check de Acepto que la información es Confidencial {string}")
-    public void elUsuarioMarcaElCheckDeAceptoQueLaInformaciónEsConfidencial(String arg0) {
+    public void elUsuarioMarcaElCheckDeAceptoQueLaInformaciónEsConfidencial(String acepta_info_conf) {
+        if (acepta_info_conf.trim().equalsIgnoreCase("SI")){
+            theActorInTheSpotlight().attemptsTo(ClickElement.on(VoluntaryContributionsPage.CONFIDENTIAL_INFO_CHECK,false));
+        }
     }
 
     @And("el usuario marca {string} en el check de Me gustaría recibir más información sobre oportunidades de ahorro")
-    public void elUsuarioMarcaEnElCheckDeMeGustaríaRecibirMásInformaciónSobreOportunidadesDeAhorro(String arg0) {
-
+    public void elUsuarioMarcaEnElCheckDeMeGustaríaRecibirMásInformaciónSobreOportunidadesDeAhorro(String mas_informacion) {
+        if (mas_informacion.trim().equalsIgnoreCase("SI")){
+            theActorInTheSpotlight().attemptsTo(ClickElement.on(VoluntaryContributionsPage.MORE_INFO_CHECK,false));
+        }
     }
 }
