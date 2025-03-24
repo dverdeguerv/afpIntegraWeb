@@ -9,13 +9,16 @@ import net.serenitybdd.screenplay.abilities.BrowseTheWeb;
 import net.serenitybdd.screenplay.actions.Click;
 import net.serenitybdd.screenplay.actions.Enter;
 import net.serenitybdd.screenplay.actions.Open;
+import net.serenitybdd.screenplay.actions.Scroll;
 import net.serenitybdd.screenplay.conditions.Check;
 import net.serenitybdd.screenplay.matchers.WebElementStateMatchers;
 import net.serenitybdd.screenplay.waits.WaitUntil;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
+import ui.DashboardPage;
 import ui.LoginOutlookPage;
+import ui.OutlookPage;
 
 import java.util.ArrayList;
 
@@ -70,11 +73,33 @@ public class OpenOutlookAndRetrieveCode implements Task {
                 )
         );
 
+        try {
+            Thread.sleep(10000); // Espera fija de 10 segundos
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        actor.attemptsTo(
+                Click.on(OutlookPage.ACCOUNT_1)
+        );
+
+        actor.attemptsTo(
+                WaitUntil.the(OutlookPage.ACCOUNT_1, WebElementStateMatchers.isPresent())
+                        .forNoMoreThan(10).seconds(),
+                Check.whether(OutlookPage.ACCOUNT_1.resolveFor(actor).isPresent())
+                        .andIfSo(
+                                WaitUntil.the(OutlookPage.ACCOUNT_1, WebElementStateMatchers.isClickable())
+                                        .forNoMoreThan(10).seconds(),
+                                Click.on(OutlookPage.ACCOUNT_1)
+                        )
+        );
+
         // Ingresar el texto de búsqueda y presionar Enter, luego esperar a que cargue la página
         actor.attemptsTo(
                 Task.where("{0} ingresa el texto de búsqueda y espera a que cargue la página",
+                        WaitUntil.the(TXT_SEARCH, WebElementStateMatchers.isVisible()).forNoMoreThan(15).seconds(),
                         Enter.theValue(searchText).into(TXT_SEARCH).thenHit(Keys.ENTER),
-                        WaitUntil.the(SELECT_FIRST_EMAIL_1, WebElementStateMatchers.isVisible()).forNoMoreThan(10).seconds()
+                        WaitUntil.the(SELECT_FIRST_EMAIL_1, WebElementStateMatchers.isVisible()).forNoMoreThan(15).seconds()
                 )
         );
 

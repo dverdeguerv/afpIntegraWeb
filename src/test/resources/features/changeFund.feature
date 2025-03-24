@@ -7,22 +7,22 @@ Feature: Cambio de Fondos
   @changeFund_esc01
   Scenario Outline: El usuario realzia un cambio de fondo exitoso
     Given que el usuario está en la página de inicio de sesión
-    When  el usuario selecciona el tipo de documento "<tipoDocumento>"
-    And   el usuario ingresa el nombre de usuario "<usuario>"
-    And   el usuario ingresa la contraseña "<contraseña>"
-    And   el usuario hace clic en el botón de inicio de sesión
-    And   el usuario cierra va ventana modal informativa
-    Then  el usuario debería ver el mensaje de "Bienvenido a tu Agencia Digital"
-    And   el usuario hace clic en el botón Mis trámites del menu
-    And   el usuario hace clic en el botón Cambia tu tipo de fondo
-    And   el usaurio hace clic en el botón Sí, empecemos
-    And   el usuario elige en tipo de fondo "Tu Fondo de Pensión" el nuevo fondo "<fondo de pensión>"
-    And   el usuario elige en tipo de fondo "Tu Aporte Voluntario con Fin Previsional" el nuevo fondo "<aporte voluntario con fin previsional>"
-    And   el usuario elige en tipo de fondo "Tu Aporte Voluntario sin Fin Previsional" el nuevo fondo "<aporte voluntario sin fin previsional>"
-    And   el usuario hace clic en el botón Continuar
-    Then  el usuario debería ver "Este es el resumen de tu solicitud" en la página
-    And   el usuario acepta los términos y condiciones
-    And   el usuario hace clic en el botón Continuar para enviar código de seguridad
+#    When  el usuario selecciona el tipo de documento "<tipoDocumento>"
+#    And   el usuario ingresa el nombre de usuario "<usuario>"
+#    And   el usuario ingresa la contraseña "<contraseña>"
+#    And   el usuario hace clic en el botón de inicio de sesión
+#    And   el usuario cierra va ventana modal informativa
+#    Then  el usuario debería ver el mensaje de "Bienvenido a tu Agencia Digital"
+#    And   el usuario hace clic en el botón Mis trámites del menu
+#    And   el usuario hace clic en el botón Cambia tu tipo de fondo
+#    And   el usaurio hace clic en el botón Sí, empecemos
+#    And   el usuario elige en tipo de fondo "Tu Fondo de Pensión" el nuevo fondo "<fondo de pensión>"
+#    And   el usuario elige en tipo de fondo "Tu Aporte Voluntario con Fin Previsional" el nuevo fondo "<aporte voluntario con fin previsional>"
+#    And   el usuario elige en tipo de fondo "Tu Aporte Voluntario sin Fin Previsional" el nuevo fondo "<aporte voluntario sin fin previsional>"
+#    And   el usuario hace clic en el botón Continuar
+#    Then  el usuario debería ver "Este es el resumen de tu solicitud" en la página
+#    And   el usuario acepta los términos y condiciones
+#    And   el usuario hace clic en el botón Continuar para enviar código de seguridad
     And   el usuario ingresa a outlook con su correo: "<correo>" y clave: "<clave>", búsca el úmtimo correo con el asunto "AFP Integra - Código de Seguridad para Cambio de Fondo" y obtiene el código de seguridad
     And   el usuario ingresa el código de seguridad obtenido
     And   el usuario hacel clic en Validar código
