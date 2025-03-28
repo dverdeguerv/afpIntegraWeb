@@ -11,6 +11,8 @@ import org.slf4j.LoggerFactory;
 import ui.OutlookPage;
 import ui.ResetPasswordPage;
 
+import static ui.OutlookPage.TXT_SEARCH;
+
 public class InputSearchEmail implements Task {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(InputSearchEmail.class);
@@ -39,6 +41,8 @@ public class InputSearchEmail implements Task {
         actor.attemptsTo(
                 Click.on(OutlookPage.ACCOUNT_1)
         );
+
+        WaitUntil.the(TXT_SEARCH, WebElementStateMatchers.isVisible()).forNoMoreThan(15).seconds();
 
         while (System.currentTimeMillis() < endTime && !entered) {
             try {
