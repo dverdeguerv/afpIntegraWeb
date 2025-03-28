@@ -31,7 +31,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
 
     Examples:
       | casoPrueba | tipoDocumento | usuario    | usuarioOutlook                | contraseñaOutlook | nuevaContraseña | mensaje                         |
-      | CP01       | DNI           | 72159283   | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | Cercania2099    | Bienvenido a tu Agencia Digital |
+      | CP01       | DNI           | 00797231   | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | Cercania2099    | Bienvenido a tu Agencia Digital |
    #   | CP02       | CE            | 001108718  | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave2110  | Bienvenido a tu Agencia Digital |
    #   | CP03       | PAS           | D588394    | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave2140  | Bienvenido a tu Agencia Digital |
    #  | CP04       | PTP           | 85808405   | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V        | NuevaClave2555  | Bienvenido a tu Agencia Digital |
