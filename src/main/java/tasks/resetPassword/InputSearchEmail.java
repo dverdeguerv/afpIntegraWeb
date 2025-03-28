@@ -2,11 +2,13 @@ package tasks.resetPassword;
 
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
+import net.serenitybdd.screenplay.actions.Click;
 import net.serenitybdd.screenplay.actions.Enter;
 import net.serenitybdd.screenplay.matchers.WebElementStateMatchers;
 import net.serenitybdd.screenplay.waits.WaitUntil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import ui.OutlookPage;
 import ui.ResetPasswordPage;
 
 public class InputSearchEmail implements Task {
@@ -26,6 +28,17 @@ public class InputSearchEmail implements Task {
     public <T extends Actor> void performAs(T actor) {
         long endTime = System.currentTimeMillis() + 10000; // 10 segundos
         boolean entered = false;
+
+
+        try {
+            Thread.sleep(10000); // Espera fija de 10 segundos
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        actor.attemptsTo(
+                Click.on(OutlookPage.ACCOUNT_1)
+        );
 
         while (System.currentTimeMillis() < endTime && !entered) {
             try {
