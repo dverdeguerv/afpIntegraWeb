@@ -2,13 +2,10 @@ package com.sura.web.stepdefinitions;
 
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
-import net.serenitybdd.model.environment.EnvironmentSpecificConfiguration;
 import questions.ChangeFundQuestions;
-import questions.LoginQuestions;
 import tasks.changeFund.*;
 import tasks.common.ClickElement;
-import tasks.login.ButtonEnter;
-import tasks.login.InputUser;
+import tasks.outlook.OpenOutlookAndRetrieveCode;
 import ui.ChangeFundPage;
 
 import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;

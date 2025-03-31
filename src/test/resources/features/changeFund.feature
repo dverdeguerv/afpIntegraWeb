@@ -30,7 +30,7 @@ Feature: Cambio de Fondos
 
     Examples:
       | tipoDocumento | usuario   | contraseña   | fondo de pensión | aporte voluntario con fin previsional | aporte voluntario sin fin previsional | correo                        | clave      |
-      | CSR           | 742402050 | Cercania2024 | Fondo 1          |                                       |                                       | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V |
+      | CSR           | 742402050 | Cercania2024 | Fondo 1          |                                       |                                       | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
 # pendiente agregar mas casos
 
   @changeFund_esc02

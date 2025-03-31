@@ -1,4 +1,4 @@
-package tasks.changeFund;
+package tasks.outlook;
 
 import net.serenitybdd.annotations.Step;
 import net.serenitybdd.model.environment.ConfiguredEnvironment;
@@ -9,14 +9,12 @@ import net.serenitybdd.screenplay.abilities.BrowseTheWeb;
 import net.serenitybdd.screenplay.actions.Click;
 import net.serenitybdd.screenplay.actions.Enter;
 import net.serenitybdd.screenplay.actions.Open;
-import net.serenitybdd.screenplay.actions.Scroll;
 import net.serenitybdd.screenplay.conditions.Check;
 import net.serenitybdd.screenplay.matchers.WebElementStateMatchers;
 import net.serenitybdd.screenplay.waits.WaitUntil;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
-import ui.DashboardPage;
 import ui.LoginOutlookPage;
 import ui.OutlookPage;
 
