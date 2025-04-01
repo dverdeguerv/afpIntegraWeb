@@ -7,11 +7,13 @@ import io.cucumber.java.en.When;
 import questions.LoginQuestions;
 import tasks.login.*;
 
+import static net.bytebuddy.matcher.ElementMatchers.anyOf;
 import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
 import static net.serenitybdd.screenplay.actors.OnStage.theActorCalled;
 import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.anyOf;
 
 public class LoginStepDefinitions {
 
@@ -40,11 +42,6 @@ public class LoginStepDefinitions {
         theActorInTheSpotlight().attemptsTo(new ButtonEnter());
     }
 
-    @Then("el usuario debería ver el mensaje de {string}")
-    public void elUsuarioDeberíaVerElMensaje(String message) {
-        theActorInTheSpotlight().should(seeThat(LoginQuestions.ValidateMessage(), containsString(message)));
-    }
-
     @Then("el usuario debería ver el mensaje de error {string}")
     public void elUsuarioDeberíaVerElMensajeDeError(String message) {
         theActorInTheSpotlight().should(seeThat(LoginQuestions.ValidateMessage(), equalTo(message)));
@@ -69,4 +66,19 @@ public class LoginStepDefinitions {
     public void elUsuarioDeberíaVerElMensajeDeCampoPasswordInválida(String message) {
         theActorInTheSpotlight().should(seeThat(LoginQuestions.ValidateMessageAlertPassword(), containsString(message)));
     }
+
+    @Then("el usuario valida el mensaje de bienvenida")
+    public void elUsuarioValidaElMensajeDeBienvenida() {
+        theActorInTheSpotlight().should(
+                seeThat(
+                        "El mensaje de bienvenida es correcto",
+                        LoginQuestions.ValidateMessage(),
+                        anyOf(
+                                containsString("Bienvenido a tu Agencia Digital"),
+                                containsString("Bienvenida a tu Agencia Digital")
+                        )
+                )
+        );
+    }
+
 }

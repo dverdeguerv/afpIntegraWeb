@@ -11,6 +11,7 @@ Feature: Retiro de Aportes Voluntarios
     And   el usuario ingresa el nombre de usuario "<usuario>"
     And   el usuario ingresa la contraseña "<contraseña>"
     And   el usuario hace clic en el botón de inicio de sesión
+    Then  el usuario valida el mensaje de bienvenida
     And   el usuario cierra va ventana modal informativa
     And   el usuario hace clic en el botón Mis trámites del menu
     And   el usuario selecciona la opción Retira tus Aportes Voluntarios
@@ -31,9 +32,23 @@ Feature: Retiro de Aportes Voluntarios
     Then  el usuario valida mensaje de retiro de aportes voluntario exitoso
 
     Examples:
-      | tipo documento | usuario  | contraseña   | monto | banco | tipo de cuenta | cuenta                   | cci                     | correo                        | clave      |
-      | DNI            | 04413667 | Cercania2024 | 11   | BBVA  | Ahorro Soles   | 0011 - 1234 - 0212345678 | 123-123-123123123213-21 | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
- # FALTA AGREGAR MAS CASOS
+      | tipo documento | usuario  | contraseña   | monto   | banco      | tipo de cuenta         | cuenta                   | cci                     | correo                        | clave      |
+      | DNI            | 04413667 | Cercania2024 | 11      | BBVA       | Ahorro Soles           | 0011 - 1234 - 0212345678 | 123-123-123123123213-21 | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
+      | DNI            | 04413667 | Cercania2024 | 2487.87 | BBVA       | Ahorro Soles           | 0011 - 1234 - 0212345678 | 123-123-123123123213-21 | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
+      | DNI            | 04413667 | Cercania2024 | 10.1    | BBVA       | Cuenta Corriente Soles | 0011-0661-0100004571     | 123-123-123123123213-21 | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
+      | DNI            | 04413667 | Cercania2024 | 2487.87 | BBVA       | Cuenta Corriente Soles | 0011-0661-0100004571     | 123-123-123123123213-21 | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
+      | DNI            | 04413667 | Cercania2024 | 10.1    | BCP        | Ahorro Soles           | 191-00709940-0-95        |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
+      | DNI            | 04413667 | Cercania2024 | 2487.87 | BCP        | Ahorro Soles           | 191-00709940-0-95        |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
+      | DNI            | 04413667 | Cercania2024 | 10.1    | BCP        | Cuenta Corriente Soles | 191-0070994-0-09         |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
+      | DNI            | 04413667 | Cercania2024 | 2487.87 | BCP        | Cuenta Corriente Soles | 191-0070994-0-09         |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
+      | DNI            | 04413667 | Cercania2024 | 10.1    | INTERBANK  | Ahorro Soles           | 100-0000137229           |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
+      | DNI            | 04413667 | Cercania2024 | 2487.87 | INTERBANK  | Ahorro Soles           | 100-0000137229           |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
+      | DNI            | 04413667 | Cercania2024 | 10.1    | INTERBANK  | Cuenta Corriente Soles | 100-0000137229           |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
+      | DNI            | 04413667 | Cercania2024 | 2487.87 | INTERBANK  | Cuenta Corriente Soles | 100-0000137229           |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
+      | DNI            | 04413667 | Cercania2024 | 10.1    | SCOTIABANK | Ahorro Soles           | 010-0160000              |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
+      | DNI            | 04413667 | Cercania2024 | 2487.87 | SCOTIABANK | Ahorro Soles           | 010-0160000              |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
+      | DNI            | 04413667 | Cercania2024 | 10.1    | SCOTIABANK | Cuenta Corriente Soles | 010-0160000              |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
+      | DNI            | 04413667 | Cercania2024 | 2487.87 | SCOTIABANK | Cuenta Corriente Soles | 010-0160000              |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
 
   @wyvc_esc02 @happy
   Scenario Outline: El usuario realiza un retiro de aportes voluntarios total
@@ -42,6 +57,7 @@ Feature: Retiro de Aportes Voluntarios
     And   el usuario ingresa el nombre de usuario "<usuario>"
     And   el usuario ingresa la contraseña "<contraseña>"
     And   el usuario hace clic en el botón de inicio de sesión
+    Then  el usuario valida el mensaje de bienvenida
     And   el usuario cierra va ventana modal informativa
     And   el usuario hace clic en el botón Mis trámites del menu
     And   el usuario selecciona la opción Retira tus Aportes Voluntarios
@@ -61,8 +77,15 @@ Feature: Retiro de Aportes Voluntarios
     Then  el usuario valida mensaje de retiro de aportes voluntario exitoso
 
     Examples:
-      | tipo documento | usuario  | contraseña   | banco | tipo de cuenta | cuenta                   | cci                     | correo                        | clave      |
-      | DNI            | 72159283 | Cercania2024 | BBVA  | Ahorro Soles   | 0011 - 1234 - 0212345678 | 123-123-123123123213-21 | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
+      | tipo documento | usuario  | contraseña   | banco      | tipo de cuenta         | cuenta                   | cci                     | correo                        | clave      |
+      | DNI            | 72159283 | Cercania2024 | BBVA       | Ahorro Soles           | 0011 - 1234 - 0212345678 | 123-123-123123123213-21 | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
+      | DNI            | 72159283 | Cercania2024 | BBVA       | Cuenta Corriente Soles | 0011-0661-0100004571     | 123-123-123123123213-21 | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
+      | DNI            | 72159283 | Cercania2024 | BCP        | Ahorro Soles           | 191-00709940-0-95        |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
+      | DNI            | 72159283 | Cercania2024 | BCP        | Cuenta Corriente Soles | 191-0070994-0-09         |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
+      | DNI            | 72159283 | Cercania2024 | INTERBANK  | Ahorro Soles           | 100-0000137229           |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
+      | DNI            | 72159283 | Cercania2024 | INTERBANK  | Cuenta Corriente Soles | 100-0000137229           |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
+      | DNI            | 72159283 | Cercania2024 | SCOTIABANK | Ahorro Soles           | 010-0160000              |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
+      | DNI            | 72159283 | Cercania2024 | SCOTIABANK | Cuenta Corriente Soles | 010-0160000              |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
 
   @wyvc_esc03 @unhappy
   Scenario Outline: El usuario intenta retirar un monto mayor al permitido
@@ -71,6 +94,7 @@ Feature: Retiro de Aportes Voluntarios
     And   el usuario ingresa el nombre de usuario "<usuario>"
     And   el usuario ingresa la contraseña "<contraseña>"
     And   el usuario hace clic en el botón de inicio de sesión
+    Then  el usuario valida el mensaje de bienvenida
     And   el usuario cierra va ventana modal informativa
     And   el usuario hace clic en el botón Mis trámites del menu
     And   el usuario selecciona la opción Retira tus Aportes Voluntarios
@@ -90,6 +114,7 @@ Feature: Retiro de Aportes Voluntarios
     And   el usuario ingresa el nombre de usuario "<usuario>"
     And   el usuario ingresa la contraseña "<contraseña>"
     And   el usuario hace clic en el botón de inicio de sesión
+    Then  el usuario valida el mensaje de bienvenida
     And   el usuario cierra va ventana modal informativa
     And   el usuario hace clic en el botón Mis trámites del menu
     And   el usuario selecciona la opción Retira tus Aportes Voluntarios
@@ -109,6 +134,7 @@ Feature: Retiro de Aportes Voluntarios
     And   el usuario ingresa el nombre de usuario "<usuario>"
     And   el usuario ingresa la contraseña "<contraseña>"
     And   el usuario hace clic en el botón de inicio de sesión
+    Then  el usuario valida el mensaje de bienvenida
     And   el usuario cierra va ventana modal informativa
     And   el usuario hace clic en el botón Mis trámites del menu
     And   el usuario selecciona la opción Retira tus Aportes Voluntarios
@@ -138,6 +164,7 @@ Feature: Retiro de Aportes Voluntarios
     And   el usuario ingresa el nombre de usuario "<usuario>"
     And   el usuario ingresa la contraseña "<contraseña>"
     And   el usuario hace clic en el botón de inicio de sesión
+    Then  el usuario valida el mensaje de bienvenida
     And   el usuario cierra va ventana modal informativa
     And   el usuario hace clic en el botón Mis trámites del menu
     And   el usuario selecciona la opción Retira tus Aportes Voluntarios

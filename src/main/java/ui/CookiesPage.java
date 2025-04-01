@@ -16,8 +16,10 @@ public class CookiesPage {
             .located(org.openqa.selenium.By.id  ("inpDocumentNumber"));
     public static final Target LOGIN_BUTTON = Target.the("Click on the login button")
             .located(By.xpath("//button[@type='submit']"));
+
     public static final Target MESSAGE_WELCOME_LOGIN = Target.the("Message Welcome")
-            .located(By.cssSelector(".i-subtitle"));
+            .locatedBy("//div[@class='i-subtitle']");
+
     public static final Target FIELD_INVALID_MESSAGE_USER = Target.the("Message Invalid Field User")
             .located(By.xpath("//*[@class='Input_c_input__message__TdP1e']/span"));
     public static final Target FIELD_INVALID_MESSAGE_MODAL_USER = Target.the("Message Invalid Modal User")

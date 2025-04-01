@@ -12,7 +12,7 @@ Feature: Iniciar sesión en la aplicación web
     And   el usuario ingresa la contraseña "<contraseña>"
     And   el usuario hace clic en el botón de inicio de sesión
     And   el usuario cierra va ventana modal informativa
-    Then  el usuario debería ver el mensaje de "Bienvenido a tu Agencia Digital"
+    Then  el usuario valida el mensaje de bienvenida
 
     Examples:
       | casoPrueba | tipoDocumento | usuario    | contraseña   |
