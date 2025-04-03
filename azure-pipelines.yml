@@ -171,6 +171,7 @@ stages:
                 }
                 $featuresTable += "</table>"
                 ##############################################################################
+                
                 # Configurar las credenciales de AWS como variables de entorno
                 $env:AWS_ACCESS_KEY_ID = "$(AWS_ACCESS_KEY_ID)"
                 $env:AWS_SECRET_ACCESS_KEY = "$(AWS_SECRET_ACCESS_KEY)"
@@ -186,7 +187,7 @@ stages:
                 # Leer el archivo serenity.conf
                 $serenityConfig = Get-Content $serenityConfigPath -Raw
                 
-                # Extraer el ARN de TestGrid Project
+                # Extraer el ARN de Device Farm
                 $deviceFarmArn = ($serenityConfig -match 'deviceFarm\s*=\s*"([^"]+)"') | Out-Null
                 $deviceFarmArn = $matches[1]
                 
@@ -195,40 +196,41 @@ stages:
                   Write-Error "No se pudo encontrar el ARN de TestGrid en serenity.conf"
                   exit 1
                 }
-              
-                Write-Host "ARN de TestGrid encontrado: $deviceFarmArn"
-              
-                #Obtener las sesiones del proyecto de TestGrid
-                $sessions = aws devicefarm list-test-grid-sessions --project-arn $deviceFarmArn --query "testGridSessions[*].[arn,status]" --output json
                 
+                Write-Host "ARN de TestGrid encontrado: $deviceFarmArn"
+                
+                # Obtener las sesiones del proyecto de TestGrid
+                $sessions = aws devicefarm list-test-grid-sessions --project-arn $deviceFarmArn --query "testGridSessions[*].[arn,status]" --output json
+                  
                 # Validar que se hayan encontrado sesiones
                 if (-not $sessions) {
-                Write-Error "No se encontraron sesiones en el proyecto de TestGrid."
-                exit 1
+                  Write-Error "No se encontraron sesiones en el proyecto de TestGrid."
+                  exit 1
                 }
-              
+                
                 Write-Host "Sesiones encontradas: $sessions"
-              
+
                 # Obtener los artefactos de la última sesión
                 $lastSessionArn = ($sessions | ConvertFrom-Json | Select-Object -First 1).arn
                 $artifacts = aws devicefarm list-test-grid-session-artifacts --session-arn $lastSessionArn --type VIDEO --query "artifacts[*].url" --output json
-                
+  
                 # Validar que se hayan encontrado artefactos
                 if (-not $artifacts) {
-                Write-Error "No se encontraron artefactos en la sesión de TestGrid."
-                exit 1
+                    Write-Error "No se encontraron artefactos en la sesión de TestGrid."
+                    exit 1
                 }
-              
-                Write-Host "Artefactos encontrados: $artifacts"
 
-               # Crear una lista de enlaces en formato HTML
+                Write-Host "Artefactos encontrados: $artifacts"
+                
+                # Crear una lista de enlaces en formato HTML
                 $videoLinksHtml = ""
                 foreach ($link in ($artifacts | ConvertFrom-Json)) {
-                $videoLinksHtml += "<li><a href='$link'>Video de prueba</a></li>"
+                  $videoLinksHtml += "<li><a href='$link'>Video de prueba</a></li>"
                 }
                 
                 Write-Host "Enlaces de los videos generados:"
                 Write-Host $videoLinksHtml
+                
                 #########################################################################
                 $body = @"
                       <p>$greeting estimados,</p>
