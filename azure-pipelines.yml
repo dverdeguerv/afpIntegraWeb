@@ -221,23 +221,21 @@ stages:
               
                 Write-Host "Sesiones encontradas: $sessions"
 
-                # Obtener los artefactos de las últimas sesiones
+                # Extraer el ID del proyecto del ARN
+                $projectId = ($deviceFarmArn -split ':')[-1] -replace 'testgrid-project:', ''
                 
+                # Generar enlaces de la consola de AWS
                 $videoLinksHtml = ""
                 foreach ($session in $sessions) {
                   $sessionArn = $session.arn
-                  $artifacts = aws devicefarm list-test-grid-session-artifacts --session-arn $sessionArn --type VIDEO --query "artifacts[*].url" --output json | ConvertFrom-Json
+                  $sessionId = ($sessionArn -split '/')[-1] # Extraer el ID de la sesión del ARN
+                  $region = "us-west-2" # Cambia esto si estás usando otra región
                   
-                  # Validar que se hayan encontrado artefactos
-                  if (-not $artifacts) {
-                    Write-Host "No se encontraron artefactos para la sesión: $sessionArn"
-                    continue
-                  }
-  
-                  # Crear enlaces HTML para los videos
-                  foreach ($link in $artifacts) {
-                    $videoLinksHtml += "<li><a href='$link'>Video de prueba ($sessionArn)</a></li>"
-                  }
+                  # Construir el enlace de la consola de AWS
+                  $consoleLink = "https://$region.console.aws.amazon.com/devicefarm/home#/browser/projects/$projectId/runsselenium/logs/$sessionId"
+                  
+                  # Agregar el enlace al HTML
+                  $videoLinksHtml += "<li><a href='$consoleLink'>Video de prueba ($sessionId)</a></li>"
                 }
 
                 Write-Host "Enlaces de los videos generados:"
