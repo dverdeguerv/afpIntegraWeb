@@ -125,9 +125,11 @@ stages:
                   $greeting = "Buenas noches"
                 }
                 
+                ##########################################################################################
                 # Leer el archivo cucumber.json
                 $cucumberReportPath = "target/cucumber-reports/cucumber.json"
                 $cucumberReport = Get-Content $cucumberReportPath -Raw -Encoding UTF8 | ConvertFrom-Json
+                ##########################################################################################
                 
                 # Inicializar variables para la hora de inicio y duración total
                 $startTime = [DateTime]::Parse($cucumberReport[0].elements[0].start_timestamp)
@@ -149,23 +151,7 @@ stages:
                 $endTimeFormatted = $endTime.ToString("MMM dd, yyyy HH:mm:ss")
                 $durationFormatted = $totalDuration.TotalSeconds.ToString("0") + "s"
                 
-                $featuresTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th></tr>"
-                foreach ($feature in $cucumberReport) {
-                  foreach ($element in $feature.elements) {
-                    # Inicializar el estado del escenario como "passed"
-                    $scenarioStatus = "passed"
-                    foreach ($step in $element.steps) {
-                      if ($step.result.status -eq "failed") {
-                        $scenarioStatus = "failed"
-                        break
-                      }
-                    }
-                    #Agregar el escenario a la tabla
-                    $featuresTable += "<tr><td>$($feature.name)</td><td>$($element.name)</td><td>$scenarioStatus</td></tr>"
-                  }
-                }
-                $featuresTable += "</table>"
-                ##############################################################################
+                #########################################################################
                 
                 $totalTestCases = 0
                   foreach ($feature in $cucumberReport) {
@@ -173,8 +159,7 @@ stages:
                 }
                 
                 Write-Output "Número total de casos ejecutados: $totalTestCases"
-  
-  
+                
                 # Configurar las credenciales de AWS como variables de entorno
                 $env:AWS_ACCESS_KEY_ID = "$(AWS_ACCESS_KEY_ID)"
                 $env:AWS_SECRET_ACCESS_KEY = "$(AWS_SECRET_ACCESS_KEY)"
@@ -213,13 +198,14 @@ stages:
                   Write-Error "No se encontraron sesiones en el proyecto de TestGrid."
                   exit 1
                 }
-              
-                Write-Host "Sesiones encontradas: $sessions"
                 
                 # Invertir el orden de las sesiones para que el más reciente esté al final
                 $sessions = [System.Collections.ArrayList]@($sessions)
                 $sessions.Reverse()
-  
+                
+                Write-Host "Sesiones encontradas:"
+                Write-Host $sessions
+                
                 # Extraer el ID del proyecto del ARN
                 $projectId = ($deviceFarmArn -split ':')[-1] -replace 'testgrid-project:', ''
                 
@@ -229,10 +215,10 @@ stages:
                   $sessionArn = $session.arn
                   $sessionId = ($sessionArn -split '/')[-1] # Extraer el ID de la sesión del ARN
                   $region = "us-west-2" # Cambia esto si estás usando otra región
-                  
+                
                   # Construir el enlace de la consola de AWS
                   $consoleLink = "https://$region.console.aws.amazon.com/devicefarm/home#/browser/projects/$projectId/runsselenium/logs/$sessionId"
-                  
+                
                   # Agregar el enlace al HTML
                   $videoLinksHtml += "<li><a href='$consoleLink'>Video de prueba ($sessionId)</a></li>"
                 }
@@ -241,6 +227,36 @@ stages:
                 Write-Host $videoLinksHtml
                 
                 #########################################################################
+                
+                $featuresTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th></tr>"
+                foreach ($feature in $cucumberReport) {
+                  foreach ($element in $feature.elements) {
+                    # Inicializar el estado del escenario como "passed"
+                    $scenarioStatus = "passed"
+                    foreach ($step in $element.steps) {
+                      if ($step.result.status -eq "failed") {
+                        $scenarioStatus = "failed"
+                        break
+                      }
+                    }
+                
+                    # Obtener el enlace de video correspondiente
+                    $videoLink = ""
+                    if ($sessionIndex -lt $sessions.Count) {
+                      $sessionArn = $sessions[$sessionIndex].arn
+                      $sessionId = ($sessionArn -split '/')[-1] # Extraer el ID de la sesión del ARN
+                      $region = "us-west-2" # Cambia esto si estás usando otra región
+                      $videoLink = "https://$region.console.aws.amazon.com/devicefarm/home#/browser/projects/$projectId/runsselenium/logs/$sessionId"
+                      $sessionIndex++
+                    }
+                
+                    #Agregar el escenario a la tabla con el enlace de video
+                    $featuresTable += "<tr><td>$($feature.name)</td><td>$($element.name)</td><td>$scenarioStatus</td><td><a href='$videoLink'>Ver Video</a></td></tr>"
+                  }
+                }
+                $featuresTable += "</table>"
+                ##############################################################################
+                
                 $body = @"
                       <p>$greeting estimados,</p>
                       <p>Le informamos que se han completado las pruebas automatizadas para el siguiente flujo:</p>
@@ -251,10 +267,6 @@ stages:
                       <li>Fecha y Hora de Inicio: <strong>$startTimeFormatted</strong></li>
                       <li>Fecha y Hora de Finalización: <strong>$endTimeFormatted</strong></li>
                       <li>Duración Total: <strong>$durationFormatted</strong></li>
-                      </ul>
-                      <p><strong>Enlaces a los videos de las pruebas:</strong></p>
-                      <ul>
-                      $videoLinksHtml
                       </ul>
                       <p>Puede descargar el reporte desde Azure DevOps haciendo clic en el siguiente enlace: <a href="$buildLink">Ver resultados</a></p>
                       <div>
