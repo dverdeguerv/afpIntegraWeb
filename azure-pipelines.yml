@@ -221,7 +221,7 @@ stages:
               
                 Write-Host "Artefactos encontrados: $artifacts"
 
-              # Crear una lista de enlaces en formato HTML
+               # Crear una lista de enlaces en formato HTML
                 $videoLinksHtml = ""
                 foreach ($link in ($artifacts | ConvertFrom-Json)) {
                 $videoLinksHtml += "<li><a href='$link'>Video de prueba</a></li>"
