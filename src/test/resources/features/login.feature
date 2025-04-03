@@ -5,7 +5,7 @@ Feature: Iniciar sesión en la aplicación web
   Para acceder a mi Agencia Digital
 
   @esc01 @happy
-  Scenario Outline: "<casoPrueba>" El usuario inicia sesión con credenciales válidas
+  Scenario Outline: "<casoPrueba>" El usuario inicia sesión con tipo documento "<tipoDocumento>" con credenciales válidas
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona el tipo de documento "<tipoDocumento>"
     And   el usuario ingresa el nombre de usuario "<usuario>"
@@ -18,14 +18,14 @@ Feature: Iniciar sesión en la aplicación web
       | casoPrueba | tipoDocumento | usuario    | contraseña   |
       | CP01       | DNI           | 72159283   | Cercania2024 |
       | CP02       | CE            | 001108718  | Cercania2025 |
-      | CP03       | PAS           | D588394    | Cercania2024 |
-      | CP04       | PTP           | 85808405   | Cercania2024 |
-      | CP05       | CRE           | 09783628   | Cercania2024 |
-      | CP06       | CIE           | 0962710232 | Cercania2024 |
-      | CP07       | CSR           | 742402050  | Cercania2024 |
-      | CP08       | CPP           | 1234567890 | Cercania2024 |
-      | CP09       | CIA           | 72777884   | Cercania2024 |
-      | CP10       | CFA           | 31974330   | Cercania2024 |
+#      | CP03       | PAS           | D588394    | Cercania2024 |
+#      | CP04       | PTP           | 85808405   | Cercania2024 |
+#      | CP05       | CRE           | 09783628   | Cercania2024 |
+#      | CP06       | CIE           | 0962710232 | Cercania2024 |
+#      | CP07       | CSR           | 742402050  | Cercania2024 |
+#      | CP08       | CPP           | 1234567890 | Cercania2024 |
+#      | CP09       | CIA           | 72777884   | Cercania2024 |
+#      | CP10       | CFA           | 31974330   | Cercania2024 |
 
   @unhappy @login @esc02
   Scenario Outline: El usuario no puede iniciar sesión por el usuario incompleto

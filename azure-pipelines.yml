@@ -170,7 +170,49 @@ stages:
                   }
                 }
                 $featuresTable += "</table>"
+                ##############################################################################
+                # Ruta al archivo serenity.conf
+                $serenityConfigPath = "src/test/resources/serenity.conf"
                 
+                # Leer el archivo serenity.conf
+                $serenityConfig = Get-Content $serenityConfigPath -Raw
+                
+                # Extraer el ARN de Device Farm
+                $deviceFarmArn = ($serenityConfig -match 'deviceFarm\s*=\s*"([^"]+)"') | Out-Null
+                $deviceFarmArn = $matches[1]
+                
+                # Validar que se haya encontrado el ARN
+                if (-not $deviceFarmArn) {
+                  Write-Error "No se pudo encontrar el ARN de Device Farm en serenity.conf"
+                  exit 1
+                }
+
+                Write-Host "ARN de Device Farm encontrado: $deviceFarmArn"
+              
+                #Obtener el ARN del último run
+                $lastRunArn = (aws devicefarm list-runs --arn $deviceFarmArn --query "runs[0].arn" --output text)
+                
+                # Obtener los jobs del último run
+                $jobs = aws devicefarm list-jobs --arn $lastRunArn --query "jobs[*].arn" --output text
+                
+                # Inicializar una lista para almacenar los enlaces de los videos
+                $videoLinks = @()
+                
+                # Obtener los enlaces de los videos para cada job
+                foreach ($jobArn in $jobs -split "`n") {
+                $artifacts = aws devicefarm list-artifacts --arn $jobArn --type VIDEO --query "artifacts[*].url" --output text
+                $videoLinks += $artifacts -split "`n"
+                }
+              
+                # Crear una lista de enlaces en formato HTML
+                $videoLinksHtml = ""
+                  foreach ($link in $videoLinks) {
+                  $videoLinksHtml += "<li><a href='$link'>Video de prueba</a></li>"
+                }
+                  
+                Write-Host "Enlaces de los videos generados:"
+                Write-Host $videoLinksHtml
+                #########################################################################
                 $body = @"
                       <p>$greeting estimados,</p>
                       <p>Le informamos que se han completado las pruebas automatizadas para el siguiente flujo:</p>
@@ -181,6 +223,10 @@ stages:
                       <li>Fecha y Hora de Inicio: <strong>$startTimeFormatted</strong></li>
                       <li>Fecha y Hora de Finalización: <strong>$endTimeFormatted</strong></li>
                       <li>Duración Total: <strong>$durationFormatted</strong></li>
+                      </ul>
+                      <p><strong>Enlaces a los videos de las pruebas:</strong></p>
+                      <ul>
+                      $videoLinksHtml
                       </ul>
                       <p>Puede descargar el reporte desde Azure DevOps haciendo clic en el siguiente enlace: <a href="$buildLink">Ver resultados</a></p>
                       <div>

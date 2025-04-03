@@ -61,8 +61,7 @@ public class OpenOutlookAndRetrieveCode implements Task {
         // Iniciar sesión en Outlook
         actor.attemptsTo(
                 Task.where("{0} inicia sesión en Outlook",
-                        WaitUntil.the(LoginOutlookPage.INP_EMAIL_USER, WebElementStateMatchers.isClickable())
-                                .forNoMoreThan(20).seconds(),
+                        WaitUntil.the(LoginOutlookPage.INP_EMAIL_USER, WebElementStateMatchers.isVisible()).forNoMoreThan(20).seconds(),
                         Enter.theValue(email).into(LoginOutlookPage.INP_EMAIL_USER),
                         Click.on(LoginOutlookPage.NEXT_BUTTON),
                         WaitUntil.the(LoginOutlookPage.INP_PASSWORD_USER, WebElementStateMatchers.isVisible()).forNoMoreThan(10).seconds(),
@@ -78,10 +77,6 @@ public class OpenOutlookAndRetrieveCode implements Task {
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
-
-        actor.attemptsTo(
-                Click.on(OutlookPage.ACCOUNT_1)
-        );
 
         actor.attemptsTo(
                 WaitUntil.the(OutlookPage.ACCOUNT_1, WebElementStateMatchers.isPresent())
