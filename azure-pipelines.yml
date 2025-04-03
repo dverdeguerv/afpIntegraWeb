@@ -171,6 +171,16 @@ stages:
                 }
                 $featuresTable += "</table>"
                 ##############################################################################
+                
+                # Configurar las credenciales de AWS como variables de entorno
+                $env:AWS_ACCESS_KEY_ID = "$(AWS_ACCESS_KEY_ID)"
+                $env:AWS_SECRET_ACCESS_KEY = "$(AWS_SECRET_ACCESS_KEY)"
+                $env:AWS_DEFAULT_REGION = "us-west-2" # Cambia la región si es necesario
+                
+                # Validar las credenciales de AWS
+                Write-Host "Validando credenciales de AWS..."
+                aws sts get-caller-identity
+                
                 # Ruta al archivo serenity.conf
                 $serenityConfigPath = "src/test/resources/serenity.conf"
                 
