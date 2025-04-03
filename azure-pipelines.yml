@@ -227,31 +227,40 @@ stages:
                 Write-Host $videoLinksHtml
                 
                 #########################################################################
-                
-                $featuresTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th></tr>"
+                $sessionIndex = 0
+
+                # Validar que el número de sesiones coincida con el número de escenarios
+                if ($sessions.Count -ne $totalTestCases) {
+                  Write-Host "Advertencia: El número de sesiones ($($sessions.Count)) no coincide con el número de escenarios ($($totalTestCases))."
+                }
+                  
+                $featuresTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th><th>Video</th></tr>"
                 foreach ($feature in $cucumberReport) {
                   foreach ($element in $feature.elements) {
                     # Inicializar el estado del escenario como "passed"
                     $scenarioStatus = "passed"
                     foreach ($step in $element.steps) {
                       if ($step.result.status -eq "failed") {
-                        $scenarioStatus = "failed"
-                        break
-                      }
+                      $scenarioStatus = "failed"
+                      break
                     }
+                  }
+                  
+                  # Obtener el enlace de video correspondiente
+                  $videoLink = ""
+                  if ($sessionIndex -lt $sessions.Count) {
+                    $sessionArn = $sessions[$sessionIndex].arn
+                    $sessionId = ($sessionArn -split '/')[-1] # Extraer el ID de la sesión del ARN
+                    $region = "us-west-2" # Cambia esto si estás usando otra región
+                    $videoLink = "https://$region.console.aws.amazon.com/devicefarm/home#/browser/projects/$projectId/runsselenium/logs/$sessionId"
+                    $sessionIndex++
+                  } else {
+                    Write-Host "Advertencia: No hay más sesiones disponibles para asociar con los escenarios."
+                    $videoLink = "No disponible"
+                  }
                 
-                    # Obtener el enlace de video correspondiente
-                    $videoLink = ""
-                    if ($sessionIndex -lt $sessions.Count) {
-                      $sessionArn = $sessions[$sessionIndex].arn
-                      $sessionId = ($sessionArn -split '/')[-1] # Extraer el ID de la sesión del ARN
-                      $region = "us-west-2" # Cambia esto si estás usando otra región
-                      $videoLink = "https://$region.console.aws.amazon.com/devicefarm/home#/browser/projects/$projectId/runsselenium/logs/$sessionId"
-                      $sessionIndex++
-                    }
-                
-                    #Agregar el escenario a la tabla con el enlace de video
-                    $featuresTable += "<tr><td>$($feature.name)</td><td>$($element.name)</td><td>$scenarioStatus</td><td><a href='$videoLink'>Ver Video</a></td></tr>"
+                  #Agregar el escenario a la tabla con el enlace de video
+                  $featuresTable += "<tr><td>$($feature.name)</td><td>$($element.name)</td><td>$scenarioStatus</td><td><a href='$videoLink'>Ver Video</a></td></tr>"
                   }
                 }
                 $featuresTable += "</table>"
