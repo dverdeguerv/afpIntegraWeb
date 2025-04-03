@@ -220,7 +220,11 @@ stages:
                 }
               
                 Write-Host "Sesiones encontradas: $sessions"
-
+                
+                # Invertir el orden de las sesiones para que el más reciente esté al final
+                $sessions = $sessions | ForEach-Object { $_ } | Reverse
+  
+  
                 # Extraer el ID del proyecto del ARN
                 $projectId = ($deviceFarmArn -split ':')[-1] -replace 'testgrid-project:', ''
                 
