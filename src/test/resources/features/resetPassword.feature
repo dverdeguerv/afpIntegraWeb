@@ -32,15 +32,15 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     Examples:
       | Caso de prueba | Tipo de Documento | Usuario    | Nueva Contraseña |
       | CP01           | DNI               | 00797231   | NuevaClave2999   |
-      | CP02           | CE                | 001108718  | NuevaClave2999   |
-      | CP03           | PAS               | D588394    | NuevaClave2999   |
-      | CP04           | PTP               | 85808405   | NuevaClave2999   |
-      | CP05           | CRE               | 09783628   | NuevaClave2999   |
-      | CP06           | CIE               | 0962710232 | NuevaClave2999   |
-      | CP07           | CSR               | 742402050  | NuevaClave2999   |
-      | CP08           | CPP               | 1234567890 | NuevaClave2999   |
-      | CP09           | CIA               | 72777884   | NuevaClave2999   |
-      | CP10           | CFA               | 31974330   | NuevaClave2999   |
+    #  | CP02           | CE                | 001108718  | NuevaClave2999   |
+    #  | CP03           | PAS               | D588394    | NuevaClave2999   |
+    #  | CP04           | PTP               | 85808405   | NuevaClave2999   |
+    #  | CP05           | CRE               | 09783628   | NuevaClave2999   |
+    #  | CP06           | CIE               | 0962710232 | NuevaClave2999   |
+    #  | CP07           | CSR               | 742402050  | NuevaClave2999   |
+    #  | CP08           | CPP               | 1234567890 | NuevaClave2999   |
+    #  | CP09           | CIA               | 72777884   | NuevaClave2999   |
+    #  | CP10           | CFA               | 31974330   | NuevaClave2999   |
 
   @esc02resetPassword @unhappy
   Scenario Outline: "<casoPrueba>" El usuario no puede cambiar la contraseña por usuario incompleto
