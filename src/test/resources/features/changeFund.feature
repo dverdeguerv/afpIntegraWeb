@@ -5,7 +5,7 @@ Feature: Cambio de Fondos
   Para gestionar mejor mis inversiones y ahorros
 
   @changeFund_esc01
-  Scenario Outline: El usuario realzia un cambio de fondo exitoso
+  Scenario Outline: "<Caso de Prueba>" El usuario realiza un cambio de su fondo de pensiones a "<fondo de pensión>" exitoso
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona el tipo de documento "<tipoDocumento>"
     And   el usuario ingresa el nombre de usuario "<usuario>"
@@ -29,12 +29,12 @@ Feature: Cambio de Fondos
   #  Then  el usuario debería ver el siguiente mensaje de confirmación: "Cambio de fondo exitoso"
 
     Examples:
-      | tipoDocumento | usuario   | contraseña   | fondo de pensión | aporte voluntario con fin previsional | aporte voluntario sin fin previsional | correo                        | clave      |
-      | CSR           | 742402050 | Cercania2024 | Fondo 1          |                                       |                                       | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
+      | Caso de Prueba | tipoDocumento | usuario   | contraseña   | fondo de pensión | aporte voluntario con fin previsional | aporte voluntario sin fin previsional | correo                        | clave      |
+      | CP01           | CSR           | 742402050 | Cercania2024 | Fondo 1          |                                       |                                       | pruebascalidad.arqti1@sura.pe | 7mbKzo0b7V |
 # pendiente agregar mas casos
 
   @changeFund_esc02
-  Scenario Outline: El usuario valida que tiene una solicitud de cambio de fondo
+  Scenario Outline: "<Caso de Prueba>" El usuario con tipo de documento "<tipo documento>" valida mensaje que tiene una solicitud de cambio de fondo en proceso
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona el tipo de documento "<tipoDocumento>"
     And   el usuario ingresa el nombre de usuario "<usuario>"
@@ -48,8 +48,8 @@ Feature: Cambio de Fondos
     Then  el usuario valida el mensaje "Actualmente no puedes cambiarte de fondo, ya que está en proceso"
 
     Examples:
-      | tipoDocumento | usuario  | contraseña   |
-      | DNI           | 72159283 | Cercania2024 |
+      | Caso de Prueba | tipoDocumento | usuario  | contraseña   |
+      | CP02           | DNI           | 72159283 | Cercania2024 |
 
     # usuario mayor de 60años
     # validar en sus datos personales que tenga mayor a 60 (consultar si es mayor o mayor igual)

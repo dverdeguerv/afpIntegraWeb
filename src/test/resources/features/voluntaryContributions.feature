@@ -5,7 +5,7 @@ Feature: Aportes Voluntarios
   Para gestión de ahorros
 
   @AV_SFP
-  Scenario Outline: El usuario abre una cuenta de aportes voluntarios sin fin previsional
+  Scenario Outline: "<Caso de Prueba>" El usuario abre una cuenta de aportes voluntarios sin fin previsional de tipo "<tipo fondo>"
     Given que el usuario está en la página de inicio de sesión
     When el usuario selecciona el tipo de documento "<tipo documento>"
     And  el usuario ingresa el nombre de usuario "<usuario>"
@@ -23,12 +23,14 @@ Feature: Aportes Voluntarios
     Then el usuario valida que la cuenta se haya creado correctamente
 
     Examples:
-      | tipo documento | usuario    | contraseña   | tipo fondo |
-      | CIE            | 0962710232 | Cercania2024 | Fondo 3    |
-    #agregar mas casos
+      | Caso de Prueba | tipo documento | usuario    | contraseña   | tipo fondo |
+      | CP01           | CIE            | 0962710232 | Cercania2024 | Fondo 1    |
+      | CP02           | DNI            | 40038791   | Cercania2024 | Fondo 2    |
+
+    #agregar mas casos fondo 3 - 1 caso mas
 
   @AV_CFP
-  Scenario Outline: El usuario abre una cuenta de aportes voluntarios con fin previsional
+  Scenario Outline: "<Caso de Prueba>" El usuario abre una cuenta de aportes voluntarios con fin previsional de tipo "<tipo fondo>"
     Given que el usuario está en la página de inicio de sesión
     When el usuario selecciona el tipo de documento "<tipo documento>"
     And  el usuario ingresa el nombre de usuario "<usuario>"
@@ -44,15 +46,17 @@ Feature: Aportes Voluntarios
     And  el usuario elige el tipo de fondo "<tipo fondo>"
     When el usuario hace clic en Abrir Cuenta
     Then el usuario valida que la cuenta se haya creado correctamente
-    Examples:
-      | tipo documento | usuario  | contraseña   | tipo fondo |
-      | CIA            | 72777884 | Cercania2024 | Fondo 3    |
 
-      #agregar mas casos
+    Examples:
+      | Caso de Prueba | tipo documento | usuario  | contraseña   | tipo fondo |
+      | CP03           | CIA            | 72777884 | Cercania2024 | Fondo 3    |
+
+
+      #agregar mas casos 2 casos mas
 
 
   @AV_SFP_DEPOSITO
-  Scenario Outline: "<Caso de Prueba>" Apertura de cuenta de aportes voluntarios SFP y depósito único con "<banco>"
+  Scenario Outline: "<Caso de Prueba>" El usuario abre una cuenta de aportes voluntarios SFP de tipo "<tipo fondo>" y realiza un deposito único con la entidad bancaria "<banco>"
     Given que el usuario está en la página de inicio de sesión
     When el usuario selecciona el tipo de documento "<tipo documento>"
     And  el usuario ingresa el nombre de usuario "<usuario>"
@@ -81,13 +85,14 @@ Feature: Aportes Voluntarios
     And  el usuario marca el check de Acepto que la información es Confidencial "<acepta info confidencial>"
     And  el usuario marca "<acepta mas info>" en el check de Me gustaría recibir más información sobre oportunidades de ahorro
 
+
     Examples:
-      |Caso de Prueba | tipo documento | usuario  | contraseña   | tipo fondo | banco     | monto | pais     | nit | pais operaciones | origen del dinero                                                                         | documento fiscal EEUU | detalle delito | acepta info confidencial | acepta mas info |
-    # |CPXX           | CIA            | 72777884 | Cercania2024 | Fondo 3    | Yape       | 100   | PERÚ    |      | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |                      |                |                          |                 |
-    # |CPXX           | CIA            | 72777884 | Cercania2024 | Fondo 3    | BCP        | 100   | PERÚ    |      | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |                      |                |                          |                 |
-      |CPXX           | CIA            | 72777884 | Cercania2024 | Fondo 3    | Interbank | 100   | ZAMBIA   | 9999 | CHILE            | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank | 999999               | delito         | Si                       |  Si             |
-    # |CPXX           | CIA            | 72777884 | Cercania2024 | Fondo 3    | Scotiabank | 100   | PERÚ    |      | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |                      |                |                          |                 |
-    # |CPXX           | CIA            | 72777884 | Cercania2024 | Fondo 3    | BBVA       | 100   | PERÚ    |      | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |                      |                |                          |                 |
+      | Caso de Prueba | tipo documento | usuario  | contraseña   | tipo fondo | banco     | monto | pais   | nit  | pais operaciones | origen del dinero                                                                         | documento fiscal EEUU | detalle delito | acepta info confidencial | acepta mas info |
+      # |CP04| CIA            | 72777884 | Cercania2024 | Fondo 3    | Yape       | 100   | PERÚ    |      | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |                      |                |                          |                 |
+      # |CP05| CIA            | 72777884 | Cercania2024 | Fondo 3    | BCP        | 100   | PERÚ    |      | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |                      |                |                          |                 |
+      | CP06           | CIA            | 72777884 | Cercania2024 | Fondo 3    | Interbank | 100   | ZAMBIA | 9999 | CHILE            | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank | 999999                | delito         | Si                       | Si              |
+# |CP07| CIA            | 72777884 | Cercania2024 | Fondo 3    | Scotiabank | 100   | PERÚ    |      | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |                      |                |                          |                 |
+# |CP08| CIA            | 72777884 | Cercania2024 | Fondo 3    | BBVA       | 100   | PERÚ    |      | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |                      |                |                          |                 |
 
 
   

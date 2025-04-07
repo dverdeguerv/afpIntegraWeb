@@ -5,7 +5,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
   Para asegurarme de que puedo acceder a mi cuenta de manera segura
 
   @esc01resetPassword @happy
-  Scenario Outline: "<Caso de prueba>" El usuario cambia la contraseña y valida el inicio de sesión
+  Scenario Outline: "<Caso de prueba>" El usuario con tipo de documento "<tipoDocumento>" cambia la contraseña y valida el inicio de sesión
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona la opción de ¿Olvidaste tu contraseña?
     And   el usuario selecciona el tipo de documento "<tipoDocumento>"
@@ -43,7 +43,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     #  | CP10           | CFA               | 31974330   | NuevaClave2999   |
 
   @esc02resetPassword @unhappy
-  Scenario Outline: "<casoPrueba>" El usuario no puede cambiar la contraseña por usuario incompleto
+  Scenario Outline: "<Caso de prueba>" El usuario no puede cambiar la contraseña por usuario incompleto
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona la opción de ¿Olvidaste tu contraseña?
     And   el usuario selecciona el tipo de documento "<tipoDocumento>"
@@ -51,11 +51,11 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     Then  el usuario debería ver el mensaje de campo user incompleto "No es un campo valido"
 
     Examples:
-      | casoPrueba | tipoDocumento | usuario |
+      | Caso de prueba | tipoDocumento | usuario |
       | CP11       | DNI           | 71      |
 
   @esc03resetPassword @unhappy
-  Scenario Outline: "<casoPrueba>" El usuario no puede cambiar la contraseña porque el usuario es inválido
+  Scenario Outline: "<Caso de prueba>" El usuario no puede cambiar la contraseña porque el usuario es inválido
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona la opción de ¿Olvidaste tu contraseña?
     And   el usuario selecciona el tipo de documento "<tipoDocumento>"
@@ -64,11 +64,11 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     Then  el usuario debería ver el mensaje de campo user inválido "Puede que no hayas ingresado correctamente tus datos o que no seas cliente de AFP Integra."
 
     Examples:
-      | casoPrueba | tipoDocumento | usuario   |
+      | Caso de prueba | tipoDocumento | usuario   |
       | CP12       | CE            | 001108710 |
 
-#  @esc04resetPassword @happy  ES MANUAL
-#  Scenario Outline: El usuario no puede cambiar la contraseña porque el correo no está registrado
+#  @esc04resetPassword @happy  ES MANUAL (revisar)
+#  Scenario Outline: "<Caso de prueba>" El usuario no puede cambiar la contraseña porque el correo no está registrado
 #    Given que el usuario está en la página de inicio de sesión
 #    When  el usuario selecciona la opción de ¿Olvidaste tu contraseña?
 #    And   el usuario selecciona el tipo de documento "<tipoDocumento>"
@@ -76,5 +76,5 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
 #    Then  el usuario debería ver el mensaje de correo no registrado "<mensaje>"
 #
 #    Examples:
-#      | casoPrueba | tipoDocumento | usuario  | mensaje                      |
+#      | Caso de prueba | tipoDocumento | usuario  | mensaje                      |
 #      | CP13       | DNI           | 07701658 | El correo no está registrado |
