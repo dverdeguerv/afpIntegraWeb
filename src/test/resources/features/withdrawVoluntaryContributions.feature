@@ -192,3 +192,21 @@ Feature: Retiro de Aportes Voluntarios
       | CP40           | DNI            | 25731851 | Cercania2024 | 100   | INTERBANK  | Cuenta Corriente Soles | 100-0000137229           |                         |
       | CP41           | DNI            | 40770739 | Cercania2024 | 100   | SCOTIABANK | Ahorro Soles           | 010-0160000              |                         |
       | CP42           | DNI            | 40770739 | Cercania2024 | 100   | SCOTIABANK | Cuenta Corriente Soles | 010-0160000              |                         |
+
+  @wyvc_esc07 @unhappy
+  Scenario Outline: "<Caso de Prueba>" El usuario intenta retirar sin saldo mínimo
+    Given que el usuario está en la página de inicio de sesión
+    When  el usuario selecciona el tipo de documento "<tipo documento>"
+    And   el usuario ingresa el nombre de usuario "<usuario>"
+    And   el usuario ingresa la contraseña "<contraseña>"
+    And   el usuario hace clic en el botón de inicio de sesión
+    Then  el usuario valida el mensaje de bienvenida
+    And   el usuario cierra va ventana modal informativa
+    And   el usuario hace clic en el botón Mis trámites del menu
+    And   el usuario selecciona la opción Retira tus Aportes Voluntarios
+    Then  el usuario visualizará el mensaje informativo "Para realizar un retiro, debes tener un saldo mínimo de S/10.00 en tu cuenta"
+    And   el usuario hace clic en el boton Entendido
+
+    Examples:
+      | Caso de Prueba | tipo documento | usuario  | contraseña   |
+      | CP43           | DNI            | 23253853 | Cercania2024 |

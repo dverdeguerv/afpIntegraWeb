@@ -11,6 +11,7 @@ import tasks.common.EnterText;
 import tasks.dashboard.MyProceduresOptions;
 import tasks.outlook.LoginOutlook;
 import tasks.outlook.SearchSecurityCode;
+import tasks.withdrawVoluntaryContributions.ButtonEntendido;
 import tasks.withdrawVoluntaryContributions.InputAmountWithdraw;
 import tasks.withdrawVoluntaryContributions.SelectWithdrawType;
 import ui.WithdrawVoluntaryContributionsPage;
@@ -120,4 +121,17 @@ public class WithdrawVoluntaryContributionsStepDefinitions {
         theActorInTheSpotlight().should(seeThat(ElementVisible.isVisible(
                 WithdrawVoluntaryContributionsPage.LABEL_SECURITYCODE_ERROR_MESSAGE, mensaje), is(true)));
     }
+
+    @And("el usuario hace clic en el boton Entendido")
+    public void elUsuarioHaceClicEnElBotonEntendido() {
+        theActorInTheSpotlight().attemptsTo(new ButtonEntendido());
+    }
+
+    @Then("el usuario visualizará el mensaje informativo {string}")
+    public void elUsuarioVisualizaráElMensajeInformativo(String mensajeRetiro) {
+        theActorInTheSpotlight().should(seeThat(ElementVisible.isVisible(
+                WithdrawVoluntaryContributionsPage.LABEL_MESSAGE_SALDOMINIMO, mensajeRetiro), is(true)));
+    }
+
+
 }

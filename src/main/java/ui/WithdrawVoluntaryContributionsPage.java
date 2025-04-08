@@ -44,5 +44,10 @@ public class WithdrawVoluntaryContributionsPage {
     public static final Target LABEL_SECURITYCODE_ERROR_MESSAGE = Target.the("Mensaje de error de código de seguridad {0}")
             .locatedBy("//p[contains(text(),'{0}')]");
 
+    public static final Target BUTTON_ENTENDIDO = Target.the("Click en boton entendido")
+            .locatedBy("//div[@class='Modal_c_modal__VTsr3 Modal_c_modal__IsOpen__irDTM    ']/descendant::button[@class='Button_c_button__I_x2_  Button_c_button__container_theme__uEpvR  ']");
+
+    public static final Target LABEL_MESSAGE_SALDOMINIMO = Target.the("Mensaje informativo {0}")
+            .locatedBy("//div[contains(@class,'i-text-center') and text()='{0}']");
 
 }
