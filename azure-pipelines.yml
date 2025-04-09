@@ -239,22 +239,28 @@ stages:
                 foreach ($feature in $cucumberReport) {
                   
                   foreach ($element in $feature.elements) {
-                    # Inicializar el estado del escenario como "passed"
+                        
+                    #Inicializar el estado del escenario como "passed"
                     $scenarioStatus = "passed"
-                    foreach ($step in $element.steps) {
-                      if ($step.result.status -eq "failed") {
-                      $scenarioStatus = "failed"
-                      break
-                    }
-                  }
+                    
+                    $totalScenarioDuration = 0
                 
-                    # Calcular la duración del escenario
-                    $scenarioStartTime = [DateTime]::Parse($element.start_timestamp)
-                    $scenarioEndTime = $scenarioStartTime.AddMilliseconds($element.steps[-1].result.duration / 1000000)
-                    $scenarioDuration = $scenarioEndTime - $scenarioStartTime
-                    $scenarioDurationFormatted = "{0:mm\:ss}" -f $scenarioDuration
-                  
-                  # Obtener el enlace de video correspondiente
+                    foreach ($step in $element.steps) {
+                        #Sumar la duración de cada paso
+                        $totalScenarioDuration += $step.result.duration
+            
+                        if ($step.result.status -eq "failed") {
+                          $scenarioStatus = "failed"
+                        }
+                    }
+                
+                    #Convertir la duración total de nanosegundos a un formato legible (segundos)
+                    $scenarioDurationSeconds = [math]::Round($totalScenarioDuration / 1000000000, 2)
+                    $scenarioDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($scenarioDurationSeconds))
+        
+        
+                    #Obtener el enlace de video correspondiente
+                    
                     $videoLink = ""
                     if ($sessionIndex -lt $sessions.Count) {
                       $sessionArn = $sessions[$sessionIndex].arn
