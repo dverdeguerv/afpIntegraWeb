@@ -2,6 +2,7 @@ package questions;
 
 import net.serenitybdd.screenplay.Question;
 import ui.CookiesPage;
+import ui.LoginPage;
 
 public class LoginQuestions {
 
@@ -21,7 +22,8 @@ public class LoginQuestions {
         return actor -> CookiesPage.FIELD_INVALID_MESSAGE_PASSWORD.resolveFor(actor).waitUntilVisible().getText().trim();
     }
 
-    public static Question<String> ValidateMessageAlertPassword() {
-        return actor -> CookiesPage.ALERT_INVALID_MESSAGE_PASSWORD.resolveFor(actor).waitUntilVisible().getText().trim();
+    public static Question<String> ValidateMessagedos() {
+        return actor -> LoginPage.MENSAJE_PASSWORD_ERROR.resolveFor(actor).waitUntilVisible().getText().trim();
     }
+
 }

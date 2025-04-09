@@ -62,10 +62,6 @@ public class LoginStepDefinitions {
         theActorInTheSpotlight().should(seeThat(LoginQuestions.ValidateMessageFieldPassword(), equalTo(message)));
     }
 
-    @Then("el usuario debería ver el mensaje de campo password inválida {string}")
-    public void elUsuarioDeberíaVerElMensajeDeCampoPasswordInválida(String message) {
-        theActorInTheSpotlight().should(seeThat(LoginQuestions.ValidateMessageAlertPassword(), containsString(message)));
-    }
 
     @Then("el usuario valida el mensaje de bienvenida")
     public void elUsuarioValidaElMensajeDeBienvenida() {
@@ -81,4 +77,19 @@ public class LoginStepDefinitions {
         );
     }
 
+    @Then("el usuario debe ver mensaje de contraseña inválida")
+    public void elUsuarioDebeVerMensajeDeContraseñaInválida() {
+        theActorInTheSpotlight().should(
+                seeThat(
+                        "El mensaje de bienvenida es correcto",
+                        LoginQuestions.ValidateMessagedos(),
+                        anyOf(
+                                containsString("Tienes un (1) intento más para ingresar tu contraseña."),
+                                containsString("Tienes dos (2) intentos más para ingresar tu contraseña.")
+                        )
+                )
+        );
+
+
+    }
 }

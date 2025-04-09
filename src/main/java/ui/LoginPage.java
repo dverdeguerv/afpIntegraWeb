@@ -20,4 +20,7 @@ public class LoginPage {
     public static final Target LOGIN_BUTTON = Target.the("click dropdown de tipo de documento")
             .located(By.className("Button_c_button__text__1E4uC"));
 
+    public static final Target MENSAJE_PASSWORD_ERROR = Target.the("Message Invalid Password")
+            .located(By.xpath("//p[contains(@class,'Alert_c_alert')]"));
+
 }

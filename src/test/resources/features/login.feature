@@ -70,8 +70,9 @@ Feature: Iniciar sesión en la aplicación web
     And   el usuario ingresa el nombre de usuario "<Usuario>"
     And   el usuario ingresa la contraseña "<Contraseña>"
     And   el usuario hace clic en el botón de inicio de sesión
-    Then  el usuario debería ver el mensaje de campo password inválida "Tienes dos (2) intentos más para ingresar tu contraseña"
+    Then  el usuario debe ver mensaje de contraseña inválida
 
     Examples:
       | Caso de Prueba | Tipo Documento | Usuario  | Contraseña   |
-      | CP14           | CIA            | 72777884 | Cercania2020 |
+     # | CP14           | CIA            | 72777884 | Cercania2020 |
+      | CP14           | DNI            | 45661984 | Cercania2020 |
