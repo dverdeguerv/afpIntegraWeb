@@ -60,11 +60,11 @@ public class ResetPasswordStepDefinitions {
     @And("el usuario busca el correo {string}")
     public void elUsuarioBuscaElCorreo(String titleEmail) {
         theActorInTheSpotlight().attemptsTo(InputSearchEmail.withData(titleEmail));
-        theActorInTheSpotlight().attemptsTo(new ButtonSearch());
+       // theActorInTheSpotlight().attemptsTo(new ButtonSearch());
         theActorInTheSpotlight().attemptsTo(new SelectFirstEmail());
         theActorInTheSpotlight().attemptsTo(ButtonShowContent.now());
         theActorInTheSpotlight().attemptsTo(ClickLinkChoose.now());
-        theActorInTheSpotlight().attemptsTo(SwitchToNewTab.now());
+        theActorInTheSpotlight().attemptsTo(SwitchToTab.to(2));
         theActorInTheSpotlight().attemptsTo(new ButtonOk());
     }
 

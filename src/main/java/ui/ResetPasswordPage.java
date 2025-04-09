@@ -9,14 +9,10 @@ public class ResetPasswordPage {
             .located(By.xpath("(//*[@class='i-text-aqua i-cursor-pointer i-small-medium'])[1]"));
     public static final Target MESSAGE_EMAIL_VERIFICATION = Target.the("Mensaje de Verificación del Correo de Electrónico")
             .located(By.xpath("//div[@class='ContainerWithPersonsComponents_c_container_with_persons__gGqAd i-text-center i-text-white']//div[@class='i-spacing-4x i-body i-text-white']"));
-    public static final Target INP_SEARCH_TITLE = Target.the("Buscar el correo para cambiar la contraseña")
-            .located(By.id("topSearchInput"));
     public static final Target BTN_SEARCH = Target.the("Hacer click en el boton buscar")
             .located(By.xpath("//*[@title = 'Buscar']"));
     public static final Target SELECT_FIRST_EMAIL = Target.the("Seleciona el correo mas reciente")
             .locatedBy("(//div[@title='Todos los resultados' or @title='Resultados principales']/ancestor::div[@data-animatable='true']//following-sibling::div[@id])[{0}]");
-    public static final Target CLICK_URL_CHOOSE = Target.the("Hace click en la URL")
-            .located(By.xpath("//*[@class = 'ms-outlook-linkify']/.."));
     public static final Target INP_NEW_PASSWORD = Target.the("Ingresa la nueva Contraseña")
             .located(By.id("inpNewPassword"));
     public static final Target MESSAGE_HAPPY_VERIFICATION_EMAIL = Target.the("Mensaje de verificación del cambio de contraseña exitoso")
@@ -31,5 +27,10 @@ public class ResetPasswordPage {
             .locatedBy("((//div[text()='Entendido'])/..)[3]");
     public static final Target CONTINUE_BUTTON = Target.the("Click al botón Entendido")
             .locatedBy("(//div[text()='Continuar']/..)");
+
+    public static final Target DOCUMENT_TYPE_DROPDOWN = Target.the("Desplegable tipo de documento")
+            .located(By.id("sltDocumentType"));
+    public static final Target CLICK_OPTION_TYPE_DROPDOWN = Target.the("Clic en la opción {0}")
+            .located(By.xpath("//div[@id='dropdown_options_sltDocumentType']//li[@data-keyprop='{0}']"));
 }
 

@@ -44,8 +44,6 @@ public class InputSearchEmail implements Task {
                 Click.on(OutlookPage.ACCOUNT_1)
         );
 
-    //    WaitUntil.the(TXT_SEARCH, WebElementStateMatchers.isVisible()).forNoMoreThan(15).seconds();
-
         // Ingresar el texto de búsqueda y presionar Enter, luego esperar a que cargue la página
         actor.attemptsTo(
                 Task.where("{0} ingresa el texto de búsqueda y espera a que cargue la página",
