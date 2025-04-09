@@ -35,8 +35,8 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
 #      | CP02           | CE                | 001108718  | Cercania2024   |
 #      | CP03           | PAS               | D588394    | Cercania2024   |
 #      | CP04           | PTP               | 85808405   | Cercania2024   |
-#      | CP05           | CRE               | 09783628   | Cercania2024   |
-#      | CP06           | CIE               | 0962710232 | Cercania2024   |
+      | CP05           | CRE               | 09783628   | Cercania2024   |
+      | CP06           | CIE               | 0962710232 | Cercania2024   |
       | CP07           | CSR               | 742402050  | Cercania2024   |
 #      | CP08           | CPP               | 1234567890 | Cercania2024   |
 #      | CP09           | CIA               | 72777884   | Cercania2024   |
