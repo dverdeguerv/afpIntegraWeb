@@ -233,8 +233,8 @@ stages:
                 if ($sessions.Count -ne $totalTestCases) {
                   Write-Host "Advertencia: El número de sesiones ($($sessions.Count)) no coincide con el número de escenarios ($($totalTestCases))."
                 }
-                  
-                $featuresTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th><th>Video</th></tr>"
+                
+                $featuresTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th><th>Duración</th><th>Video</th></tr>"
                 
                 foreach ($feature in $cucumberReport) {
                   
