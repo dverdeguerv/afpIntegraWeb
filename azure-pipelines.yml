@@ -134,7 +134,10 @@ stages:
                 #Inicializar variables para la hora de inicio y duración total
                 $startTime = [DateTime]::Parse($cucumberReport[0].elements[0].start_timestamp)
                 $totalDurationNanoseconds = 0
-                
+                $totalTestCases = 0
+                $totalPassed = 0
+                $totalFailed = 0
+  
                 # Sumar las duraciones de todos los pasos en todos los escenarios
                 foreach ($feature in $cucumberReport) {
                   foreach ($scenario in $feature.elements) {
@@ -143,6 +146,15 @@ stages:
                     foreach ($step in $scenario.steps) {
                       $scenarioDurationNanoseconds += $step.result.duration
                     }
+                
+                    # Contar el escenario según su estado
+                    $totalTestCases++
+                    if ($scenarioStatus -eq "passed") {
+                      $totalPassed++
+                    } elseif ($scenarioStatus -eq "failed") {
+                      $totalFailed++
+                    }
+                
                     #Agregar la duración del escenario a la duración total
                     $totalDurationNanoseconds += $scenarioDurationNanoseconds
                   }
@@ -298,6 +310,9 @@ stages:
                       <li>Fecha y Hora de Inicio: <strong>$startTimeFormatted</strong></li>
                       <li>Fecha y Hora de Finalización: <strong>$endTimeFormatted</strong></li>
                       <li>Duración Total: <strong>$totalDurationFormatted</strong></li>
+                      <li>Total de Casos: <strong>$totalTestCases</strong></li>
+                      <li>Casos Passed: <strong>$totalPassed</strong></li>
+                      <li>Casos Failed: <strong>$totalFailed</strong></li>
                       </ul>
                       <p>Puede descargar el reporte desde Azure DevOps haciendo clic en el siguiente enlace: <a href="$buildLink">Ver resultados</a></p>
                       <div>
