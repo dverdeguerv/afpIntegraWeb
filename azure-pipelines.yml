@@ -142,9 +142,13 @@ stages:
                 foreach ($feature in $cucumberReport) {
                   foreach ($scenario in $feature.elements) {
                     $scenarioDurationNanoseconds = 0
+                    $scenarioStatus = "passed"
                     #Sumar las duraciones de todos los pasos del escenario
                     foreach ($step in $scenario.steps) {
                       $scenarioDurationNanoseconds += $step.result.duration
+                      if ($step.result.status -eq "failed") {
+                        $scenarioStatus = "failed"
+                      }                                 
                     }
                 
                     # Contar el escenario según su estado
