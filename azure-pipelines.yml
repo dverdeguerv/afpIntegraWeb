@@ -131,25 +131,49 @@ stages:
                 $cucumberReport = Get-Content $cucumberReportPath -Raw -Encoding UTF8 | ConvertFrom-Json
                 ##########################################################################################
                 
-                # Inicializar variables para la hora de inicio y duración total
+                #Inicializar variables para la hora de inicio y duración total
                 $startTime = [DateTime]::Parse($cucumberReport[0].elements[0].start_timestamp)
-                $totalDuration = [TimeSpan]::Zero
-                
-                # Sumar las duraciones de todos los escenarios
+                $totalDurationNanoseconds = 0
+                $totalTestCases = 0
+                $totalPassed = 0
+                $totalFailed = 0
+  
+                # Sumar las duraciones de todos los pasos en todos los escenarios
                 foreach ($feature in $cucumberReport) {
                   foreach ($scenario in $feature.elements) {
-                    $scenarioStartTime = [DateTime]::Parse($scenario.start_timestamp)
-                    $scenarioEndTime = $scenarioStartTime.AddMilliseconds($scenario.steps[-1].result.duration / 1000000)
-                    $totalDuration += $scenarioEndTime - $scenarioStartTime
+                    $scenarioDurationNanoseconds = 0
+                    $scenarioStatus = "passed"
+                    #Sumar las duraciones de todos los pasos del escenario
+                    foreach ($step in $scenario.steps) {
+                      $scenarioDurationNanoseconds += $step.result.duration
+                      if ($step.result.status -eq "failed") {
+                        $scenarioStatus = "failed"
+                      }                                 
+                    }
+                
+                    # Contar el escenario según su estado
+                    $totalTestCases++
+                    if ($scenarioStatus -eq "passed") {
+                      $totalPassed++
+                    } elseif ($scenarioStatus -eq "failed") {
+                      $totalFailed++
+                    }
+                
+                    #Agregar la duración del escenario a la duración total
+                    $totalDurationNanoseconds += $scenarioDurationNanoseconds
                   }
                 }
+
+                # Convertir la duración total de nanosegundos a un formato legible (hh:mm:ss)
+                $totalDurationSeconds = [math]::Round($totalDurationNanoseconds / 1000000000, 2)
+                $totalDurationFormatted = [TimeSpan]::FromSeconds($totalDurationSeconds).ToString("hh\:mm\:ss")
                 
-                $endTime = $startTime.Add($totalDuration)
+                # Calcular la hora de finalización
+                $endTime = $startTime.AddSeconds($totalDurationSeconds)
                 
                 # Formatear las fechas y la duración
                 $startTimeFormatted = $startTime.ToString("MMM dd, yyyy HH:mm:ss")
                 $endTimeFormatted = $endTime.ToString("MMM dd, yyyy HH:mm:ss")
-                $durationFormatted = $totalDuration.TotalSeconds.ToString("0") + "s"
                 
                 #########################################################################
                 
@@ -233,34 +257,48 @@ stages:
                 if ($sessions.Count -ne $totalTestCases) {
                   Write-Host "Advertencia: El número de sesiones ($($sessions.Count)) no coincide con el número de escenarios ($($totalTestCases))."
                 }
-                  
-                $featuresTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th><th>Video</th></tr>"
-                foreach ($feature in $cucumberReport) {
-                  foreach ($element in $feature.elements) {
-                    # Inicializar el estado del escenario como "passed"
-                    $scenarioStatus = "passed"
-                    foreach ($step in $element.steps) {
-                      if ($step.result.status -eq "failed") {
-                      $scenarioStatus = "failed"
-                      break
-                    }
-                  }
-                  
-                  # Obtener el enlace de video correspondiente
-                  $videoLink = ""
-                  if ($sessionIndex -lt $sessions.Count) {
-                    $sessionArn = $sessions[$sessionIndex].arn
-                    $sessionId = ($sessionArn -split '/')[-1] # Extraer el ID de la sesión del ARN
-                    $region = "us-west-2" # Cambia esto si estás usando otra región
-                    $videoLink = "https://$region.console.aws.amazon.com/devicefarm/home#/browser/projects/$projectId/runsselenium/logs/$sessionId"
-                    $sessionIndex++
-                  } else {
-                    Write-Host "Advertencia: No hay más sesiones disponibles para asociar con los escenarios."
-                    $videoLink = "No disponible"
-                  }
                 
-                  #Agregar el escenario a la tabla con el enlace de video
-                  $featuresTable += "<tr><td>$($feature.name)</td><td>$($element.name)</td><td>$scenarioStatus</td><td><a href='$videoLink'>Ver Video</a></td></tr>"
+                $featuresTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th><th>Duración</th><th>Video</th></tr>"
+                
+                foreach ($feature in $cucumberReport) {
+                  
+                  foreach ($element in $feature.elements) {
+                        
+                    #Inicializar el estado del escenario como "passed"
+                    $scenarioStatus = "passed"
+                    
+                    $totalScenarioDuration = 0
+                
+                    foreach ($step in $element.steps) {
+                        #Sumar la duración de cada paso
+                        $totalScenarioDuration += $step.result.duration
+            
+                        if ($step.result.status -eq "failed") {
+                          $scenarioStatus = "failed"
+                        }
+                    }
+                
+                    #Convertir la duración total de nanosegundos a un formato legible (segundos)
+                    $scenarioDurationSeconds = [math]::Round($totalScenarioDuration / 1000000000, 2)
+                    $scenarioDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($scenarioDurationSeconds))
+        
+        
+                    #Obtener el enlace de video correspondiente
+                    
+                    $videoLink = ""
+                    if ($sessionIndex -lt $sessions.Count) {
+                      $sessionArn = $sessions[$sessionIndex].arn
+                      $sessionId = ($sessionArn -split '/')[-1] # Extraer el ID de la sesión del ARN
+                      $region = "us-west-2" # Cambia esto si estás usando otra región
+                      $videoLink = "https://$region.console.aws.amazon.com/devicefarm/home#/browser/projects/$projectId/runsselenium/logs/$sessionId"
+                      $sessionIndex++
+                    } else {
+                      Write-Host "Advertencia: No hay más sesiones disponibles para asociar con los escenarios."
+                      $videoLink = "No disponible"
+                    }
+                  
+                    #Agregar el escenario a la tabla con el enlace de video
+                    $featuresTable += "<tr><td>$($feature.name)</td><td>$($element.name)</td><td>$scenarioStatus</td><td>$scenarioDurationFormatted</td><td><a href='$videoLink'>Ver Video</a></td></tr>"
                   }
                 }
                 $featuresTable += "</table>"
@@ -275,7 +313,10 @@ stages:
                       <ul>
                       <li>Fecha y Hora de Inicio: <strong>$startTimeFormatted</strong></li>
                       <li>Fecha y Hora de Finalización: <strong>$endTimeFormatted</strong></li>
-                      <li>Duración Total: <strong>$durationFormatted</strong></li>
+                      <li>Duración Total: <strong>$totalDurationFormatted</strong></li>
+                      <li>Total de Casos: <strong>$totalTestCases</strong></li>
+                      <li>Casos Passed: <strong>$totalPassed</strong></li>
+                      <li>Casos Failed: <strong>$totalFailed</strong></li>
                       </ul>
                       <p>Puede descargar el reporte desde Azure DevOps haciendo clic en el siguiente enlace: <a href="$buildLink">Ver resultados</a></p>
                       <div>
