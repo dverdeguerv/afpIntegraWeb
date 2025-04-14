@@ -32,4 +32,11 @@ public class ChangeFundPage {
     public static final Target LBL_MESSAGE_CHANGE_FUND = Target.the("Válidar el mensaje {0}")
             .locatedBy("(//p[contains(text(),'{0}')])[1]");
 
+    public static final Target BUTTON_CAMBIAR_FONDO = Target.the("Botón cambiar fondo")
+            .locatedBy("(//div[text()='Cambiar tu Tipo de Fondo']/preceding-sibling::div)[2]//*[@fill='none']");
+
+    public static final Target BUTTON_INICIAR_TRAMITE = Target.the("Botón iniciar trámite")
+            .locatedBy("//div[contains(text(),'Iniciar trámite')]/parent::a");
+
+
 }

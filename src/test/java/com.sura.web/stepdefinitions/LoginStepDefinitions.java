@@ -4,8 +4,11 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import questions.ElementVisible;
 import questions.LoginQuestions;
 import tasks.login.*;
+import ui.LoginPage;
+import ui.ResetPasswordPage;
 
 import static net.bytebuddy.matcher.ElementMatchers.anyOf;
 import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
@@ -14,6 +17,7 @@ import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.anyOf;
+import static org.hamcrest.Matchers.is;
 
 public class LoginStepDefinitions {
 
@@ -92,4 +96,12 @@ public class LoginStepDefinitions {
 
 
     }
+
+    @Then("el usuario debería ver el mensaje de datos incorrectos o no es cliente de AFP Integra")
+    public void elUsuarioDeberíaVerElMensajeDeDatosIncorrectosONoEsClienteDeAFPIntegra() {
+
+        theActorInTheSpotlight().should(seeThat(ElementVisible.isVisible(
+                LoginPage.VALIDAR_MENSAJE_DATOSINCORRECT), is(true)));
+    }
+
 }

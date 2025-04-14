@@ -1,14 +1,17 @@
 package com.sura.web.stepdefinitions;
 
 import io.cucumber.java.en.And;
+import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import questions.ChangeFundQuestions;
 import tasks.changeFund.*;
 import tasks.common.ClickElement;
+import tasks.login.PrincipalUrl;
 import tasks.outlook.OpenOutlookAndRetrieveCode;
 import ui.ChangeFundPage;
 
 import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
+import static net.serenitybdd.screenplay.actors.OnStage.theActorCalled;
 import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
 import static org.hamcrest.Matchers.containsString;
 
@@ -78,5 +81,29 @@ public class ChangeFundStepDefinitions {
     @Then("el usuario valida el mensaje {string}")
     public void elUsuarioValidaElMensaje(String expectedMessage) {
         theActorInTheSpotlight().should(seeThat(ChangeFundQuestions.ValidateMessageChangeFund(expectedMessage), containsString(expectedMessage)));
+    }
+
+    @Given("que el usuario está en la página principal")
+    public void queElUsuarioEstáEnLaPáginaPrincipal() {
+        theActorCalled("user").wasAbleTo(PrincipalUrl.CambioAFP());
+    }
+
+
+    @And("el usuario acepta el cookis")
+    public void elUsuarioAceptaElCookis() {
+        theActorInTheSpotlight().attemptsTo(ButtonCookis.close());
+    }
+
+    @And("el usuario hace clic en la opción Cambiar tu Tipo de Fondo")
+    public void elUsuarioHaceClicEnLaOpciónCambiarTuTipoDeFondo() {
+      //  theActorInTheSpotlight().attemptsTo(new ButtonCambiarFondo());
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(ChangeFundPage.BUTTON_CAMBIAR_FONDO, true));
+
+    }
+
+    @And("el usuario hace clic en el botón iniciar trámite")
+    public void elUsuarioHaceClicEnElBotónIniciarTrámite() {
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(ChangeFundPage.BUTTON_INICIAR_TRAMITE, true));
+
     }
 }

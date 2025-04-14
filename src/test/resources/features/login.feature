@@ -76,3 +76,16 @@ Feature: Iniciar sesión en la aplicación web
       | Caso de Prueba | Tipo Documento | Usuario  | Contraseña   |
      # | CP14           | CIA            | 72777884 | Cercania2020 |
       | CP14           | DNI            | 45661984 | Cercania2020 |
+
+  @unhappy @login @esc06
+  Scenario Outline: "<Caso de prueba>" El usuario no se encuentra registrado
+    Given que el usuario está en la página de inicio de sesión
+    When   el usuario selecciona el tipo de documento "<tipoDocumento>"
+    And   el usuario ingresa el nombre de usuario "<usuario>"
+    And   el usuario ingresa la contraseña "abchg5g55"
+    And   el usuario hace clic en el botón de inicio de sesión
+    Then  el usuario debería ver el mensaje de datos incorrectos o no es cliente de AFP Integra
+
+    Examples:
+      | Caso de prueba | tipoDocumento | usuario  |
+      | CP13           | DNI           | 99999999 |

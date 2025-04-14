@@ -15,7 +15,7 @@ public class ButtonChangeTypeFund implements Task {
     public <T extends Actor> void performAs(T actor) {
 
         actor.attemptsTo(
-                WaitUntil.the(DashboardPage.CHANGE_YOUR_TYPE_FUND_BUTTON, isVisible()).forNoMoreThan(15).seconds(),
+                WaitUntil.the(DashboardPage.CHANGE_YOUR_TYPE_FUND_BUTTON, isVisible()).forNoMoreThan(30).seconds(),
                 WaitUntil.the(DashboardPage.CHANGE_YOUR_TYPE_FUND_BUTTON, isClickable()).forNoMoreThan(15).seconds(),
                 Click.on(DashboardPage.CHANGE_YOUR_TYPE_FUND_BUTTON)
         );

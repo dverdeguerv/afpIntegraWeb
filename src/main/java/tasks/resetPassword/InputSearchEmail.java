@@ -48,6 +48,7 @@ public class InputSearchEmail implements Task {
         actor.attemptsTo(
                 Task.where("{0} ingresa el texto de búsqueda y espera a que cargue la página",
                         WaitUntil.the(TXT_SEARCH, WebElementStateMatchers.isVisible()).forNoMoreThan(15).seconds(),
+                        Click.on(TXT_SEARCH),
                         Enter.theValue(enterSearchEmail).into(TXT_SEARCH).thenHit(Keys.ENTER),
                         WaitUntil.the(SELECT_FIRST_EMAIL_1, WebElementStateMatchers.isVisible()).forNoMoreThan(15).seconds()
                 )
