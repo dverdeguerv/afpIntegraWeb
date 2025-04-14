@@ -304,9 +304,42 @@ stages:
                 $featuresTable += "</table>"
                 ##############################################################################
                 
+                # Ruta al archivo index.html generado por Serenity
+                $serenityReportPath = "target/site/serenity/index.html"
+                
+                # Leer el contenido del archivo HTML
+                if (Test-Path $serenityReportPath) {
+                  $serenityReportContent = Get-Content $serenityReportPath -Raw -Encoding UTF8
+                  
+                  # Extraer los nombres de los escenarios, sus estados y tiempos de ejecución
+                  $serenityTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Escenario</th><th>Estado</th><th>Duración</th></tr>"
+                  $matches = [regex]::Matches($serenityReportContent, '<tr>\s*<td>(.*?)</td>\s*<td>(.*?)</td>\s*<td>(.*?)</td>\s*<td>(.*?)</td>\s*<td>(.*?)</td>\s*</tr>')
+                  foreach ($match in $matches) {
+                    $testName = $match.Groups[2].Value.Trim()
+                    $testStatus = $match.Groups[3].Value.Trim()
+                    $testDuration = $match.Groups[5].Value.Trim()
+                    
+                    # Agregar cada test a la tabla
+                    $serenityTable += "<tr><td>$testName</td><td>$testStatus</td><td>$testDuration</td></tr>"
+                  }
+                  $serenityTable += "</table>"
+                  
+                  if (-not $matches.Count) {
+                    Write-Host "No se pudieron extraer los tiempos de los tests del archivo index.html."
+                    $serenityTable = "<p>No se encontraron datos en el Serenity Report.</p>"
+                  }
+                } else {
+                  Write-Host "El archivo index.html no se encontró en la ruta especificada."
+                  $serenityTable = "<p>El archivo index.html no está disponible.</p>"
+                }
+
+                ##############################################################################
+                
                 $body = @"
                       <p>$greeting estimados,</p>
                       <p>Le informamos que se han completado las pruebas automatizadas para el siguiente flujo:</p>
+                      <p><strong>Features y escenarios ejecutados (Serenity Report):</strong></p>
+                      $serenityTable
                       <p><strong>Features y escenarios ejecutados:</strong></p>
                       $featuresTable
                       <p><strong>Detalles de la Ejecución:</strong></p>
