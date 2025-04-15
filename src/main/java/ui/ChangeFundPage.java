@@ -33,7 +33,7 @@ public class ChangeFundPage {
             .locatedBy("(//p[contains(text(),'{0}')])[1]");
 
     public static final Target BUTTON_CAMBIAR_FONDO = Target.the("Botón cambiar fondo")
-            .locatedBy("(//div[text()='Cambiar tu Tipo de Fondo']/preceding-sibling::div)[2]//*[@fill='none']");
+            .locatedBy("(//div[@class='CardComponent_c_card__icon_container__yPujY'])[24]//*[@class='FormalitiesHomeSection_s_formalities_home__modal_icon__6GyAH']");
 
     public static final Target BUTTON_INICIAR_TRAMITE = Target.the("Botón iniciar trámite")
             .locatedBy("//div[contains(text(),'Iniciar trámite')]/parent::a");

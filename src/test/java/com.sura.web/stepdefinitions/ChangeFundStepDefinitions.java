@@ -96,8 +96,8 @@ public class ChangeFundStepDefinitions {
 
     @And("el usuario hace clic en la opción Cambiar tu Tipo de Fondo")
     public void elUsuarioHaceClicEnLaOpciónCambiarTuTipoDeFondo() {
-      //  theActorInTheSpotlight().attemptsTo(new ButtonCambiarFondo());
-        theActorInTheSpotlight().attemptsTo(ClickElement.on(ChangeFundPage.BUTTON_CAMBIAR_FONDO, true));
+        theActorInTheSpotlight().attemptsTo(new ButtonCambiarFondo());
+     //   theActorInTheSpotlight().attemptsTo(ClickElement.on(ChangeFundPage.BUTTON_CAMBIAR_FONDO, true));
 
     }
 
