@@ -21,25 +21,27 @@ Feature: Cambio de fondos de pensiones AFP
       | CP04           | Del Contenedor Azul   |
       | CP05           | Del Pie de página     |
 
-
+##separar por escenarios para el lunes
   @transferAFP_esc02 @happy
   Scenario Outline: "<Caso de Prueba>" El usuario ya se encuentra registrado o usuario no se encuentra en una AFP
     Given que el usuario está en la página principal
     And   el usuario acepta el cookis
     When  el usuario hace clic en el botón de Hazte cliente
     And  el usuario hace clic en el botón Cámbiate Ya
-    And  el usuario hace clic en el botón Cámbiarme aquí "<Posición>"
+    And  el usuario hace clic en el botón Cámbiarme aquí "De la Cabecera"
     And  el usuario ingresa Número de DNI "<DNI>"
     And  el usuario ingresa Correo Electrónico "<correo>"
     And  el usuario confirma Correo Electrónico "<correo>"
     And  el usuario ingresa número de Celular "<celular>"
-    And  el usuario marca el check de mejores oportunidades de ahorro e inversión
+    ##no marca y marca
+    And  el usuario "marca" el check de mejores oportunidades de ahorro e inversión
     And   el usuario hace clic en botón Continuar
     Then  el usuario valida el mensaje "<mensajeTraspaso>" de informativo
 
     Examples:
-      | Caso de Prueba | Posición       | DNI      | celular   | mensajeTraspaso |
-      | CP01           | De la Cabecera | 45335136 | 929214484 | mensaje         |
+      | Caso de Prueba    | DNI      | celular   | mensajeTraspaso |
+      | CP01            | 45335136 | 929214484 | usuario ya registrado        |
+      | CP01           | 99999999| 929214484 | usuario no tiene AFP        |
 
 
   @tranferAFP_esc03 @happy
