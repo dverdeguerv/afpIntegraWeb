@@ -306,10 +306,10 @@ stages:
                 
                 # Ruta al archivo index.html generado por Serenity
                 $serenityReportPath = "target/site/serenity/index.html"
+                 $serenityReportContent = Get-Content $serenityReportPath -Raw -Encoding UTF8
                 
                 # Leer el contenido del archivo HTML
-                if (Test-Path $serenityReportPath) {
-                  $serenityReportContent = Get-Content $serenityReportPath -Raw -Encoding UTF8
+               
                   
                   # Extraer los nombres de los escenarios, sus estados y tiempos de ejecución
                   $serenityTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Escenario</th><th>Estado</th><th>Duración</th></tr>"
@@ -328,11 +328,7 @@ stages:
                     Write-Host "No se pudieron extraer los tiempos de los tests del archivo index.html."
                     $serenityTable = "<p>No se encontraron datos en el Serenity Report.</p>"
                   }
-                } else {
-                  Write-Host "El archivo index.html no se encontró en la ruta especificada."
-                  $serenityTable = "<p>El archivo index.html no está disponible.</p>"
-                }
-
+      
                 ##############################################################################
                 
                 $body = @"
