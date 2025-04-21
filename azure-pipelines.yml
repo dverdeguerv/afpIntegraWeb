@@ -77,26 +77,6 @@ stages:
               mvn serenity:aggregate
             displayName: 'Generar informes de Serenity y Cucumber'
 
-          - task: ArchiveFiles@2
-            condition: always()
-            inputs:
-              rootFolderOrFile: 'target/site/serenity'
-              includeRootFolder: false
-              archiveType: 'zip'
-              archiveFile: '$(SERENITY_REPORTS)'
-              replaceExistingArchive: true
-            displayName: 'Archivar informes de Serenity'
-
-          - task: ArchiveFiles@2
-            condition: always()
-            inputs:
-              rootFolderOrFile: 'target/cucumber-reports'
-              includeRootFolder: false
-              archiveType: 'zip'
-              archiveFile: '$(CUCUMBER_REPORTS)'
-              replaceExistingArchive: true
-            displayName: 'Archivar informes de Cucumber'
-
           - task: PowerShell@2
             displayName: 'Enviar reporte por correo'
             condition: and(always(), eq('${{ parameters.sendEmail }}', true))
@@ -306,7 +286,7 @@ stages:
                 
                 # Ruta al archivo index.html generado por Serenity
                 $serenityReportPath = "target/site/serenity/index.html"
-                 $serenityReportContent = Get-Content $serenityReportPath -Raw -Encoding UTF8
+                $serenityReportContent = Get-Content $serenityReportPath -Raw -Encoding UTF8
                 
                 # Leer el contenido del archivo HTML
                
@@ -406,6 +386,28 @@ stages:
                 } catch {
                     Write-Error "Error al conectar o enviar el correo: $_"
                 }
+          
+
+          - task: ArchiveFiles@2
+            condition: always()
+            inputs:
+              rootFolderOrFile: 'target/site/serenity'
+              includeRootFolder: false
+              archiveType: 'zip'
+              archiveFile: '$(SERENITY_REPORTS)'
+              replaceExistingArchive: true
+            displayName: 'Archivar informes de Serenity'
+
+          - task: ArchiveFiles@2
+            condition: always()
+            inputs:
+              rootFolderOrFile: 'target/cucumber-reports'
+              includeRootFolder: false
+              archiveType: 'zip'
+              archiveFile: '$(CUCUMBER_REPORTS)'
+              replaceExistingArchive: true
+            displayName: 'Archivar informes de Cucumber'
+
 
           - task: PublishBuildArtifacts@1
             inputs:
