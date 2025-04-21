@@ -32,5 +32,15 @@ public class ResetPasswordPage {
             .located(By.id("sltDocumentType"));
     public static final Target CLICK_OPTION_TYPE_DROPDOWN = Target.the("Clic en la opción {0}")
             .located(By.xpath("//div[@id='dropdown_options_sltDocumentType']//li[@data-keyprop='{0}']"));
+
+    public static final Target MENSAJE_SUPERASTESINTENTOS = Target.the("Mensaje por usuario incorrecto")
+            .locatedBy("//p[contains(text(),'Superaste el número de intentos.')]");
+
+    public static final Target MENSAJE_BLOQUEO = Target.the("Mensaje por usuario incorrecto")
+            .locatedBy("//div[contains(text(),'Por tu seguridad, hemos bloqueado temporalmente el ingreso a tu cuenta.')]");
+
+    public static final Target BUTTON_CAMBIARCONTRASEÑA = Target.the("clic en botón cambiar contraseña")
+            .locatedBy("//div[text()='Cambiar contraseña']/parent::button");
+
 }
 

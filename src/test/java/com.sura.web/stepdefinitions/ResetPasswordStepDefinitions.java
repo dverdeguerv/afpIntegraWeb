@@ -3,9 +3,12 @@ package com.sura.web.stepdefinitions;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import questions.ElementVisible;
 import questions.ResetPasswordQuestions;
+import tasks.common.ClickElement;
 import tasks.resetPassword.*;
-
+import ui.ResetPasswordPage;
+import static org.hamcrest.Matchers.is;
 import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
 import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
 import static org.hamcrest.Matchers.containsString;
@@ -90,5 +93,26 @@ public class ResetPasswordStepDefinitions {
     @And("el usuario hace clic en el siguiente")
     public void elUsuarioHaceClicEnElSiguiente() {
         theActorInTheSpotlight().attemptsTo(new ButtonContinue());
+    }
+
+
+
+
+
+    @Then("el usuario debería ver el mensaje de Superaste el número de intentos")
+    public void elUsuarioDeberíaVerElMensajeDeSuperasteElNúmeroDeIntentos() {
+        theActorInTheSpotlight().should(seeThat(ElementVisible.isVisible(
+                ResetPasswordPage.MENSAJE_SUPERASTESINTENTOS), is(true)));
+    }
+
+    @Then("el usuario visualiza el mensaje de bloqueo temporal")
+    public void elUsuarioVisualizaElMensajeDeBloqueoTemporal() {
+        theActorInTheSpotlight().should(seeThat(ElementVisible.isVisible(
+                ResetPasswordPage.MENSAJE_BLOQUEO), is(true)));
+    }
+
+    @And("el usuario hace clic en el botón Cambiar contraseña")
+    public void elUsuarioHaceClicEnElBotónCambiarContraseña() {
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(ResetPasswordPage.BUTTON_CAMBIARCONTRASEÑA,true));
     }
 }
