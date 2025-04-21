@@ -77,6 +77,22 @@ stages:
               mvn serenity:aggregate
             displayName: 'Generar informes de Serenity y Cucumber'
 
+          - script: |
+              if (Test-Path "target/site/serenity/index.html") {
+                  echo "El archivo index.html fue generado correctamente."
+              } else {
+                  echo "Error: El archivo index.html no fue encontrado."
+                  exit 1
+              }
+              
+              if (Test-Path "target/cucumber-reports/cucumber.json") {
+                  echo "El archivo cucumber.json fue generado correctamente."
+              } else {
+                  echo "Error: El archivo cucumber.json no fue encontrado."
+                  exit 1
+              }
+            displayName: 'Validar generación de archivos'
+
           - task: PowerShell@2
             displayName: 'Enviar reporte por correo'
             condition: and(always(), eq('${{ parameters.sendEmail }}', true))
