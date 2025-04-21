@@ -6,14 +6,17 @@ import io.cucumber.java.en.Then;
 import questions.ChangeFundQuestions;
 import tasks.changeFund.*;
 import tasks.common.ClickElement;
+import tasks.common.WaitFor;
 import tasks.login.PrincipalUrl;
 import tasks.outlook.OpenOutlookAndRetrieveCode;
 import ui.ChangeFundPage;
+import ui.CookiesPage;
 
 import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
 import static net.serenitybdd.screenplay.actors.OnStage.theActorCalled;
 import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
 import static org.hamcrest.Matchers.containsString;
+import static tasks.common.WaitFor.seconds;
 
 public class ChangeFundStepDefinitions {
 
@@ -91,7 +94,8 @@ public class ChangeFundStepDefinitions {
 
     @And("el usuario acepta el cookis")
     public void elUsuarioAceptaElCookis() {
-        theActorInTheSpotlight().attemptsTo(ButtonCookis.close());
+        theActorInTheSpotlight().attemptsTo(WaitFor.seconds(2)); //tiempo explicito
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(CookiesPage.COOKIES_ACCEPT, true));
     }
 
     @And("el usuario hace clic en la opción Cambiar tu Tipo de Fondo")

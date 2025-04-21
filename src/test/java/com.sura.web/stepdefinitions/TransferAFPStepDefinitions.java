@@ -3,14 +3,21 @@ package com.sura.web.stepdefinitions;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import net.serenitybdd.screenplay.targets.Target;
 import questions.ElementVisible;
 import tasks.common.ClickElement;
+import tasks.common.EnterText;
+import tasks.common.ScrollTo;
+import tasks.common.WaitFor;
 import ui.HomePage;
+import ui.TransferFormPage;
 import ui.TransferPage;
+
 
 import static org.hamcrest.Matchers.is;
 import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
 import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
+import static tasks.common.ScrollTo.element;
 
 import net.serenitybdd.screenplay.abilities.BrowseTheWeb;
 import org.openqa.selenium.WebDriver;
@@ -74,5 +81,51 @@ public class TransferAFPStepDefinitions {
     @Then("el usuario valida que ingreso al formulario de solicitud de traspaso")
     public void elUsuarioValidaQueIngresoAlFormularioDeSolicitudDeTraspaso() {
         theActorInTheSpotlight().should(seeThat(ElementVisible.isVisible(TransferPage.VALIDAR_SOLICITUD),is(true)));
+    }
+
+    @And("el usuario ingresa {string} en DNI")
+    public void elUsuarioIngresaEnDNI(String DNI) {
+        theActorInTheSpotlight().attemptsTo(EnterText.into(TransferFormPage.INPUT_DNI,
+                DNI.trim()));
+    }
+
+    @And("el usuario ingresa {string} en Correo Electrónico")
+    public void elUsuarioIngresaEnCorreoElectrónico(String correo) {
+        theActorInTheSpotlight().attemptsTo(EnterText.into(TransferFormPage.INPUT_CORREO,
+                correo.trim()));
+    }
+
+    @And("el usuario ingresa {string} en Confirmar Correo Electrónico")
+    public void elUsuarioIngresaEnConfirmarCorreoElectrónico(String correo) {
+        theActorInTheSpotlight().attemptsTo(EnterText.into(TransferFormPage.INPUT_CONFIRMAR_CORREO,
+                correo.trim()));
+    }
+
+    @And("el usuario ingresa {string} en Celular")
+    public void elUsuarioIngresaEnCelular(String celular) {
+        theActorInTheSpotlight().attemptsTo(EnterText.into(TransferFormPage.INPUT_CELULAR,
+                celular.trim()));
+    }
+
+    @And("el usuario {string} el check de mejores oportunidades de ahorro e inversión")
+    public void elUsuarioElCheckDeMejoresOportunidadesDeAhorroEInversión(String marca) {
+        if (marca.trim().equalsIgnoreCase("marca")){
+            theActorInTheSpotlight().attemptsTo(ClickElement.on(TransferFormPage.CHECK_INFO,false));
+        }
+    }
+
+
+    @And("el usuario sigue el proceso haciendo clic en el botón Continuar")
+    public void elUsuarioSigueElProcesoHaciendoClicEnElBotónContinuar() {
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(TransferFormPage.BUTTON_CONTINUAR, true));
+
+    }
+
+    @Then("el usuario valida el mensaje {string} al realizar un traspaso AFP Integra")
+    public void elUsuarioValidaElMensajeAlRealizarUnTraspasoAFPIntegra(String mensaje) {
+     //   theActorInTheSpotlight().attemptsTo(ScrollTo.element(TransferFormPage.TEXT_VALIDAR));
+        theActorInTheSpotlight().attemptsTo(WaitFor.seconds(3)); //tiempo explicito
+        theActorInTheSpotlight().should(seeThat(ElementVisible.isVisible(
+                TransferFormPage.TEXT_VALIDAR, mensaje), is(true)));
     }
 }

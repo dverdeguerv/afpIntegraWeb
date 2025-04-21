@@ -50,4 +50,6 @@ public class WithdrawVoluntaryContributionsPage {
     public static final Target LABEL_MESSAGE_SALDOMINIMO = Target.the("Mensaje informativo {0}")
             .locatedBy("//div[contains(@class,'i-text-center') and text()='{0}']");
 
+
+
 }
