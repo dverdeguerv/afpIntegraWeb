@@ -3,9 +3,11 @@ package com.sura.web.stepdefinitions;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
+import net.serenitybdd.screenplay.conditions.Check;
 import questions.ChangeFundQuestions;
 import tasks.changeFund.*;
 import tasks.common.ClickElement;
+import tasks.common.ClickElementJs;
 import tasks.common.WaitFor;
 import tasks.login.PrincipalUrl;
 import tasks.outlook.OpenOutlookAndRetrieveCode;
@@ -16,7 +18,6 @@ import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
 import static net.serenitybdd.screenplay.actors.OnStage.theActorCalled;
 import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
 import static org.hamcrest.Matchers.containsString;
-import static tasks.common.WaitFor.seconds;
 
 public class ChangeFundStepDefinitions {
 
@@ -41,7 +42,7 @@ public class ChangeFundStepDefinitions {
 
     @And("el usuario elige en tipo de fondo {string} el nuevo fondo {string}")
     public void elUsuarioEligeEnTipoDeFondoElNuevoFondo(String fund_type, String fund) {
-        theActorInTheSpotlight().attemptsTo(SelectTypeFundAndFund.withData(fund_type,fund));
+        theActorInTheSpotlight().attemptsTo(SelectTypeFundAndFund.withData(fund_type, fund));
     }
 
     @And("el usuario hace clic en el botón Continuar")
@@ -56,7 +57,6 @@ public class ChangeFundStepDefinitions {
 
     @And("el usuario acepta los términos y condiciones")
     public void elUsuarioAceptaLosTérminosYCondiciones() {
-       // theActorInTheSpotlight().attemptsTo(new CheckTermsAndConditions());
         theActorInTheSpotlight().attemptsTo(ClickElement.on(ChangeFundPage.ACCEPT_TERMS_CHECKBOX, true));
     }
 
@@ -83,7 +83,8 @@ public class ChangeFundStepDefinitions {
 
     @Then("el usuario valida el mensaje {string}")
     public void elUsuarioValidaElMensaje(String expectedMessage) {
-        theActorInTheSpotlight().should(seeThat(ChangeFundQuestions.ValidateMessageChangeFund(expectedMessage), containsString(expectedMessage)));
+        theActorInTheSpotlight().should(
+                seeThat(ChangeFundQuestions.ValidateMessageChangeFund(expectedMessage), containsString(expectedMessage)));
     }
 
     @Given("que el usuario está en la página principal")
@@ -91,18 +92,17 @@ public class ChangeFundStepDefinitions {
         theActorCalled("user").wasAbleTo(PrincipalUrl.CambioAFP());
     }
 
-
     @And("el usuario acepta el cookis")
     public void elUsuarioAceptaElCookis() {
-        theActorInTheSpotlight().attemptsTo(WaitFor.seconds(2)); //tiempo explicito
-        theActorInTheSpotlight().attemptsTo(ClickElement.on(CookiesPage.COOKIES_ACCEPT, true));
+        theActorInTheSpotlight().attemptsTo(WaitFor.seconds(10));
+        theActorInTheSpotlight().attemptsTo(Check.whether(CookiesPage.COOKIES_ACCEPT.resolveFor(
+                theActorInTheSpotlight()).isVisible()).andIfSo(ClickElement.on(CookiesPage.COOKIES_ACCEPT, true)));
     }
 
     @And("el usuario hace clic en la opción Cambiar tu Tipo de Fondo")
     public void elUsuarioHaceClicEnLaOpciónCambiarTuTipoDeFondo() {
-        theActorInTheSpotlight().attemptsTo(new ButtonCambiarFondo());
-     //   theActorInTheSpotlight().attemptsTo(ClickElement.on(ChangeFundPage.BUTTON_CAMBIAR_FONDO, true));
-
+        theActorInTheSpotlight().attemptsTo(WaitFor.seconds(3));
+        theActorInTheSpotlight().attemptsTo(ClickElementJs.on(ChangeFundPage.BUTTON_CAMBIAR_FONDO));
     }
 
     @And("el usuario hace clic en el botón iniciar trámite")

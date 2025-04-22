@@ -16,10 +16,10 @@ Feature: Cambio de fondos de pensiones AFP
     Examples:
       | Caso de Prueba | Posición       |
       | CP01           | De la Cabecera |
-    #  | CP02           | Del Banner            |
-     # | CP03           | Del Carrusel vertical |
-    #  | CP04           | Del Contenedor Azul   |
-    #  | CP05           | Del Pie de página     |
+      | CP02           | Del Banner            |
+      | CP03           | Del Carrusel vertical |
+      | CP04           | Del Contenedor Azul   |
+      | CP05           | Del Pie de página     |
 
 ##separar por escenarios para el lunes
   @transferAFP_esc02 @happy
@@ -39,10 +39,10 @@ Feature: Cambio de fondos de pensiones AFP
 
     Examples:
       | Caso de Prueba | DNI      | correo                      | celular   | mensaje                                 |
-     # | CP06           | 45335136 | irvin.mendoza20mr@gmail.com | 929214484 | Tú ya eres parte de AFP Integra         |
-     # | CP07           | 99999999 | irvin.mendoza20mr@gmail.com | 929214484 | Actualmente no te encuentras en una AFP |
-     # | CP08           | 06936146 | irvin.mendoza20mr@gmail.com | 929214484 | Actualmente no te encuentras en una AFP |
-     # | CP09           | 75953952 | irvin.mendoza20mr@gmail.com | 929214484 | Actualmente no te encuentras en una AFP |
+      | CP06           | 45335136 | irvin.mendoza20mr@gmail.com | 929214484 | Tú ya eres parte de AFP Integra         |
+      | CP07           | 99999999 | irvin.mendoza20mr@gmail.com | 929214484 | Actualmente no te encuentras en una AFP |
+      | CP08           | 06936146 | irvin.mendoza20mr@gmail.com | 929214484 | Actualmente no te encuentras en una AFP |
+      | CP09           | 75953952 | irvin.mendoza20mr@gmail.com | 929214484 | Actualmente no te encuentras en una AFP |
       | CP10           | 44545454 | proveedorirvin.mendoza@sura.pe | 929214450 | Cuéntanos, ¿actualmente vives en la dirección que aparece en tu DNI? |
 
 

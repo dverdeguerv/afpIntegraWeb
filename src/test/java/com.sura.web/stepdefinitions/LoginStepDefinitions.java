@@ -8,9 +8,7 @@ import questions.ElementVisible;
 import questions.LoginQuestions;
 import tasks.login.*;
 import ui.LoginPage;
-import ui.ResetPasswordPage;
 
-import static net.bytebuddy.matcher.ElementMatchers.anyOf;
 import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
 import static net.serenitybdd.screenplay.actors.OnStage.theActorCalled;
 import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
