@@ -355,44 +355,44 @@ stages:
                 # Leer el contenido del archivo JSON de Serenity con codificación UTF8
                 $serenityData = Get-Content -Path $serenityJsonFile.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
                 
-                # Inicializar las variables globales
-                $serenityStartTime = "N/A"
-                $serenityEndTime = "N/A"
-                $serenityExecutionTimeFormatted = "N/A"
+                # Inicializar la tabla HTML para Serenity
+                $serenityTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th><th>Duración</th></tr>"
                 
-                # Extraer tiempos de inicio y fin de Serenity
-                try {
-                  Write-Host "Valor de startTime en el JSON de Serenity: $($serenityData.startTime)"
-                  Write-Host "Valor de endTime en el JSON de Serenity: $($serenityData.endTime)"
+                # Recorrer los datos del archivo JSON de Serenity
+                foreach ($test in $serenityData) {
+                  $featureName = $test.name # Nombre de la característica
                   
-                  # Limpiar el formato de startTime y endTime eliminando el identificador de zona horaria
-                    $cleanedStartTime = $serenityData.startTime -replace "\[.*\]", ""
-                    $cleanedEndTime = $serenityData.endTime -replace "\[.*\]", ""
-                  
-                  Write-Host "startTime limpio: $cleanedStartTime"
-                  Write-Host "endTime limpio: $cleanedEndTime"
-                  
-                  # Intentar convertir startTime y endTime a DateTime
-                    $serenityStartTime = [datetime]::Parse($cleanedStartTime)
-                    $serenityEndTime = [datetime]::Parse($cleanedEndTime)
+                  # Recorrer cada caso de prueba (escenario) dentro de la característica
+                  foreach ($scenario in $test.testSteps) {
+                    $scenarioName = $scenario.description # Nombre del escenario
+                    $scenarioStatus = $scenario.result    # Estado del escenario (passed, failed, etc.)
+                    $scenarioDuration = [math]::Round($scenario.duration / 1000, 2) # Convertir duración de milisegundos a segundos
                     
-                    # Calcular el tiempo de ejecución formateado
-                    $serenityExecutionTimeFormatted = "{0:mm\:ss}" -f ($serenityEndTime - $serenityStartTime)
-                } catch {
-                  Write-Error "Error al convertir startTime o endTime a DateTime: $_"
-                  # Las variables ya están inicializadas con "N/A", no es necesario hacer nada más
+                    # Formatear la duración del escenario en formato legible (mm:ss)
+                    $scenarioDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($scenarioDuration))
+                    
+                    # Agregar la fila a la tabla
+                    $serenityTable += "<tr><td>$featureName</td><td>$scenarioName</td><td>$scenarioStatus</td><td>$scenarioDurationFormatted</td></tr>"
+                  }
                 }
+
+                # Cerrar la tabla
+                $serenityTable += "</table>"
+                
+                # Mostrar la tabla generada (opcional para depuración)
+                Write-Host "Tabla HTML generada para Serenity:"
+                Write-Host $serenityTable
+                
                   
                 ##############################################################################
                 
                 $body = @"
                       <p>$greeting estimados,</p>
                       <p>Le informamos que se han completado las pruebas automatizadas para el siguiente flujo:</p>
-                      <ul>
-                      <li><strong>Inicio de la ejecución (startTime):</strong> $serenityStartTime</li>
-                      <li><strong>Fin de la ejecución (endTime):</strong> $serenityEndTime</li>
-                      <li><strong>Duración total de la ejecución (calculada):</strong> $serenityExecutionTimeFormatted</li>
-                      </ul>
+                
+                      <p><strong>Detalles de los casos de prueba (Serenity):</strong></p>
+                      $serenityTable
+                
                       <p><strong>Features y escenarios ejecutados:</strong></p>
                       $featuresTable
                       <p><strong>Detalles de la Ejecución:</strong></p>
