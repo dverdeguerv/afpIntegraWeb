@@ -76,11 +76,13 @@ stages:
               echo "Generando informes de Serenity y Cucumber..."
               mvn serenity:aggregate
             displayName: 'Generar informes de Serenity y Cucumber'
+            condition: always()
 
           - script: |
               echo "Archivos en target/site/serenity:"
               ls -R target/site/serenity
             displayName: 'Listar archivos de Serenity'
+            condition: always()
 
           - task: ArchiveFiles@2
             condition: always()
@@ -117,6 +119,7 @@ stages:
                   exit 1
               }
             displayName: 'Validar generación de archivos'
+            condition: always()
 
           - task: PowerShell@2
             displayName: 'Enviar reporte por correo'
