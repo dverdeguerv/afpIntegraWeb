@@ -105,25 +105,6 @@ stages:
             displayName: 'Archivar informes de Cucumber'
 
           - task: PowerShell@2
-            displayName: 'Validar generación de archivos'
-            inputs:
-              targetType: 'inline'
-              script: |
-                # Ruta al archivo index.html generado por Serenity
-                $serenityReportPath = "$(System.DefaultWorkingDirectory)/target/site/serenity/index.html"
-
-                # Verificar si el archivo existe antes de intentar leerlo
-                if (Test-Path $serenityReportPath) {
-                    Write-Host "El archivo index.html fue encontrado en: $serenityReportPath"
-                    $serenityReportContent = Get-Content $serenityReportPath -Raw -Encoding UTF8
-                    Write-Host "Contenido del archivo index.html cargado correctamente."
-                } else {
-                    Write-Error "Error: El archivo index.html no fue encontrado en la ruta: $serenityReportPath"
-                    exit 1
-                }
-            condition: always()
-
-          - task: PowerShell@2
             displayName: 'Enviar reporte por correo'
             condition: and(always(), eq('${{ parameters.sendEmail }}', true))
             inputs:
@@ -330,38 +311,47 @@ stages:
                 $featuresTable += "</table>"
                 ##############################################################################
                 
-                # Ruta al archivo index.html generado por Serenity
-                $serenityReportPath = "$(System.DefaultWorkingDirectory)/target/site/serenity/index.html"
-                $serenityReportContent = Get-Content $serenityReportPath -Raw -Encoding UTF8
-                
-                # Leer el contenido del archivo HTML
-               
-                  
-                  # Extraer los nombres de los escenarios, sus estados y tiempos de ejecución
-                  $serenityTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Escenario</th><th>Estado</th><th>Duración</th></tr>"
-                  $matches = [regex]::Matches($serenityReportContent, '<tr>\s*<td>(.*?)</td>\s*<td>(.*?)</td>\s*<td>(.*?)</td>\s*<td>(.*?)</td>\s*<td>(.*?)</td>\s*</tr>')
-                  foreach ($match in $matches) {
-                    $testName = $match.Groups[2].Value.Trim()
-                    $testStatus = $match.Groups[3].Value.Trim()
-                    $testDuration = $match.Groups[5].Value.Trim()
-                    
-                    # Agregar cada test a la tabla
-                    $serenityTable += "<tr><td>$testName</td><td>$testStatus</td><td>$testDuration</td></tr>"
-                  }
-                  $serenityTable += "</table>"
-                  
-                  if (-not $matches.Count) {
-                    Write-Host "No se pudieron extraer los tiempos de los tests del archivo index.html."
-                    $serenityTable = "<p>No se encontraron datos en el Serenity Report.</p>"
-                  }
-      
+                #Ruta al directorio de los archivos JSON de Serenity
+                $serenityJsonDirectory = "$(System.DefaultWorkingDirectory)/target/site/serenity"
+          
+                # Buscar el archivo JSON principal de Serenity
+                $serenityJsonFile = Get-ChildItem -Path $serenityJsonDirectory -Filter *.json | Select-Object -First 1
+          
+                # Validar si se encontró un archivo JSON
+                if (-not $serenityJsonFile) {
+                  Write-Error "Error: No se encontró ningún archivo JSON de Serenity en la ruta: $serenityJsonDirectory"
+                  exit 1
+                }
+          
+                Write-Host "Archivo JSON de Serenity encontrado: $($serenityJsonFile.FullName)"
+          
+                # Leer el contenido del archivo JSON de Serenity
+                $serenityData = Get-Content -Path $serenityJsonFile.FullName -Raw | ConvertFrom-Json
+          
+                # Extraer la duración total de Serenity
+                $serenityTotalDurationMilliseconds = $serenityData.duration
+                $serenityTotalDurationSeconds = [math]::Round($serenityTotalDurationMilliseconds / 1000, 2)
+                $serenityTotalDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($serenityTotalDurationSeconds))
+          
+                # Extraer tiempos de inicio y fin de Serenity
+                $serenityStartTime = [datetime]::Parse($serenityData.startTime)
+                $serenityEndTime = [datetime]::Parse($serenityData.endTime)
+                $serenityExecutionTimeFormatted = "{0:mm\:ss}" -f ($serenityEndTime - $serenityStartTime)
+          
+                # Mostrar los resultados de Serenity
+                Write-Host "Duración total de Serenity (calculada desde 'duration'): $serenityTotalDurationFormatted"
+                Write-Host "Tiempo de ejecución de Serenity (calculado desde 'startTime' y 'endTime'): $serenityExecutionTimeFormatted"
+        
+        
                 ##############################################################################
                 
                 $body = @"
                       <p>$greeting estimados,</p>
                       <p>Le informamos que se han completado las pruebas automatizadas para el siguiente flujo:</p>
-                      <p><strong>Features y escenarios ejecutados (Serenity Report):</strong></p>
-                      $serenityTable
+                      <ul>
+                      <li><strong>Duración total de Serenity:</strong> $serenityTotalDurationFormatted</li>
+                      <li><strong>Tiempo de ejecución de Serenity (inicio a fin):</strong> $serenityExecutionTimeFormatted</li>
+                      </ul> 
                       <p><strong>Features y escenarios ejecutados:</strong></p>
                       $featuresTable
                       <p><strong>Detalles de la Ejecución:</strong></p>
