@@ -349,7 +349,9 @@ stages:
                 }
           
                 Write-Host "Archivo JSON de Serenity encontrado: $($serenityJsonFile.FullName)"
-          
+                
+                ######################################################
+                
                 # Leer el contenido del archivo JSON de Serenity con codificación UTF8
                 $serenityData = Get-Content -Path $serenityJsonFile.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
                 
@@ -363,17 +365,24 @@ stages:
                   Write-Host "Valor de startTime en el JSON de Serenity: $($serenityData.startTime)"
                   Write-Host "Valor de endTime en el JSON de Serenity: $($serenityData.endTime)"
                   
+                  # Limpiar el formato de startTime y endTime eliminando el identificador de zona horaria
+                    $cleanedStartTime = $serenityData.startTime -replace "\[.*\]", ""
+                    $cleanedEndTime = $serenityData.endTime -replace "\[.*\]", ""
+                  
+                  Write-Host "startTime limpio: $cleanedStartTime"
+                  Write-Host "endTime limpio: $cleanedEndTime"
+                  
                   # Intentar convertir startTime y endTime a DateTime
-                  $serenityStartTime = [datetime]::Parse($serenityData.startTime)
-                  $serenityEndTime = [datetime]::Parse($serenityData.endTime)
+                    $serenityStartTime = [datetime]::Parse($cleanedStartTime)
+                    $serenityEndTime = [datetime]::Parse($cleanedEndTime)
                     
-                  # Calcular el tiempo de ejecución formateado
-                  $serenityExecutionTimeFormatted = "{0:mm\:ss}" -f ($serenityEndTime - $serenityStartTime)
+                    # Calcular el tiempo de ejecución formateado
+                    $serenityExecutionTimeFormatted = "{0:mm\:ss}" -f ($serenityEndTime - $serenityStartTime)
                 } catch {
                   Write-Error "Error al convertir startTime o endTime a DateTime: $_"
                   # Las variables ya están inicializadas con "N/A", no es necesario hacer nada más
                 }
-                
+                  
                 ##############################################################################
                 
                 $body = @"
