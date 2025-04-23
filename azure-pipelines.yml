@@ -329,7 +329,7 @@ stages:
                 ##############################################################################
                 
                 # Ruta al archivo index.html generado por Serenity
-                $serenityReportPath = "target/site/serenity/index.html"
+                $serenityReportPath = "$(System.DefaultWorkingDirectory)/target/site/serenity/index.html"
                 $serenityReportContent = Get-Content $serenityReportPath -Raw -Encoding UTF8
                 
                 # Leer el contenido del archivo HTML
