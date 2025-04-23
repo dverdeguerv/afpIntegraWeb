@@ -359,16 +359,104 @@ stages:
                 Write-Host $serenityTable
                 
                 ##############################################################################
+                ##############################################################################
+                
+                # Inicializar la tabla HTML combinada
+                $combinedTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th><th>Duración (serenity)</th><th>Duración (cucumber)</th><th>Video</th></tr>"
+                
+                # Variables para los totales de duración
+                $totalSerenityDuration = 0
+                $totalCucumberDuration = 0
+                
+                # Leer el primer archivo JSON de Serenity
+                $serenityJsonDirectory = "$(System.DefaultWorkingDirectory)/target/site/serenity"
+                $serenityJsonFile = Get-ChildItem -Path $serenityJsonDirectory -Filter *.json | Select-Object -First 1
+                
+                if (-not $serenityJsonFile) {
+                  Write-Error "Error: No se encontró ningún archivo JSON en la ruta: $serenityJsonDirectory"
+                  exit 1
+                }
+              
+                Write-Host "Archivo JSON de Serenity seleccionado: $($serenityJsonFile.FullName)"
+                $serenityData = Get-Content -Path $serenityJsonFile.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
+                
+                # Leer el archivo JSON de Cucumber
+                $cucumberReportPath = "target/cucumber-reports/cucumber.json"
+                if (-not (Test-Path $cucumberReportPath)) {
+                  Write-Error "Error: No se encontró el archivo JSON de Cucumber en la ruta: $cucumberReportPath"
+                  exit 1
+                }
+                
+                $cucumberData = Get-Content $cucumberReportPath -Raw -Encoding UTF8 | ConvertFrom-Json
+                
+                # Validar que los datos de Serenity y Cucumber sean válidos
+                if (-not $serenityData.testSteps) {
+                  Write-Error "Error: El archivo de Serenity no contiene datos válidos de testSteps."
+                  exit 1
+                }
+                
+                if (-not $cucumberData) {
+                  Write-Error "Error: El archivo de Cucumber no contiene datos válidos."
+                  exit 1
+                }
+              
+                # Procesar los datos de Serenity y Cucumber
+                $sessionIndex = 0
+                foreach ($scenario in $serenityData.testSteps) {
+                  $featureName = $serenityData.userStory.storyName
+                  $scenarioName = $scenario.description -replace '^\d+:\s*', '' -replace '\s*\(.*\)$', '' # Limpiar el nombre del escenario
+                  $scenarioStatus = $scenario.result
+                  $serenityDuration = [math]::Round($scenario.duration / 1000, 2) # Convertir duración de milisegundos a segundos
+                  $serenityDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($serenityDuration))
+                  $totalSerenityDuration += $serenityDuration
+                  
+                  # Buscar el escenario correspondiente en Cucumber
+                  $cucumberScenario = $cucumberData | Where-Object { $_.name -eq $scenarioName }
+                  $cucumberDuration = 0
+                  $cucumberDurationFormatted = "N/A"
+                
+                  if ($cucumberScenario) {
+                    $cucumberDuration = [math]::Round(($cucumberScenario.steps | Measure-Object -Property duration -Sum).Sum / 1000000000, 2) # Convertir nanosegundos a segundos
+                    $cucumberDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($cucumberDuration))
+                    $totalCucumberDuration += $cucumberDuration
+                  }
+              
+                  # Generar enlace de video (si aplica)
+                  $videoLink = "N/A"
+                  if ($sessionIndex -lt $sessions.Count) {
+                    $session = $sessions[$sessionIndex]
+                    $sessionId = $session.sessionId
+                    $consoleLink = "https://console.aws.amazon.com/devicefarm/home?region=us-west-2#/projects/$projectId/testgrid-session/$sessionId"
+                    $videoLink = "<a href='$consoleLink'>Video de prueba ($sessionId)</a>"
+                    $sessionIndex++
+                  }
+              
+                  #Agregar la fila a la tabla
+                  $combinedTable += "<tr><td>$featureName</td><td>$scenarioName</td><td>$scenarioStatus</td><td>$serenityDurationFormatted</td><td>$cucumberDurationFormatted</td><td>$videoLink</td></tr>"
+                }
+              
+                # Agregar la fila de totales
+                $totalSerenityDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($totalSerenityDuration))
+                $totalCucumberDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($totalCucumberDuration))
+                $combinedTable += "<tr><td colspan='3'><b>Totales</b></td><td><b>$totalSerenityDurationFormatted</b></td><td><b>$totalCucumberDurationFormatted</b></td><td></td></tr>"
+                
+                # Cerrar la tabla
+                $combinedTable += "</table>"
+                
+                # Mostrar la tabla generada (opcional para depuración)
+                Write-Host "Tabla HTML combinada generada:"
+                Write-Host $combinedTable
+                
+                ##############################################################################
+                ##############################################################################
                 
                 $body = @"
                       <p>$greeting estimados,</p>
                       <p>Le informamos que se han completado las pruebas automatizadas para el siguiente flujo:</p>
+
+                      <p><strong>Features y escenarios ejecutados:</strong></p>
+                      $combinedTable
                 
-                      <p><strong>Detalles de los casos de prueba (Serenity):</strong></p>
-                      $serenityTable
-                
-                      <p><strong>Features y escenarios ejecutados (Cucumber):</strong></p>
-                      $featuresTable
                       <p><strong>Detalles de la Ejecución:</strong></p>
                       <ul>
                       <li>Fecha y Hora de Inicio: <strong>$startTimeFormatted</strong></li>
