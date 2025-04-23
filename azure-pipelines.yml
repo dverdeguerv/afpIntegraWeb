@@ -360,9 +360,6 @@ stages:
                 # Inicializar la tabla HTML para Serenity
                 $serenityTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th><th>Duración</th></tr>"
                 
-                # Leer el contenido del archivo JSON de Serenity
-                $serenityJsonPath = "ruta/al/archivo.json" # Cambia esto por la ruta real del archivo JSON
-                $serenityData = Get-Content -Path $serenityJsonPath -Raw -Encoding UTF8 | ConvertFrom-Json
                 
                 # Extraer el nombre del Feature
                 $featureName = $serenityData.userStory.storyName
