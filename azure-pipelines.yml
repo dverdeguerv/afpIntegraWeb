@@ -77,6 +77,26 @@ stages:
               mvn serenity:aggregate
             displayName: 'Generar informes de Serenity y Cucumber'
 
+          - task: ArchiveFiles@2
+            condition: always()
+            inputs:
+              rootFolderOrFile: 'target/site/serenity'
+              includeRootFolder: false
+              archiveType: 'zip'
+              archiveFile: '$(SERENITY_REPORTS)'
+              replaceExistingArchive: true
+            displayName: 'Archivar informes de Serenity'
+
+          - task: ArchiveFiles@2
+            condition: always()
+            inputs:
+              rootFolderOrFile: 'target/cucumber-reports'
+              includeRootFolder: false
+              archiveType: 'zip'
+              archiveFile: '$(CUCUMBER_REPORTS)'
+              replaceExistingArchive: true
+            displayName: 'Archivar informes de Cucumber'
+
           - script: |
               if (Test-Path "target/site/serenity/index.html") {
                   echo "El archivo index.html fue generado correctamente."
@@ -402,28 +422,6 @@ stages:
                 } catch {
                     Write-Error "Error al conectar o enviar el correo: $_"
                 }
-          
-
-          - task: ArchiveFiles@2
-            condition: always()
-            inputs:
-              rootFolderOrFile: 'target/site/serenity'
-              includeRootFolder: false
-              archiveType: 'zip'
-              archiveFile: '$(SERENITY_REPORTS)'
-              replaceExistingArchive: true
-            displayName: 'Archivar informes de Serenity'
-
-          - task: ArchiveFiles@2
-            condition: always()
-            inputs:
-              rootFolderOrFile: 'target/cucumber-reports'
-              includeRootFolder: false
-              archiveType: 'zip'
-              archiveFile: '$(CUCUMBER_REPORTS)'
-              replaceExistingArchive: true
-            displayName: 'Archivar informes de Cucumber'
-
 
           - task: PublishBuildArtifacts@1
             inputs:
