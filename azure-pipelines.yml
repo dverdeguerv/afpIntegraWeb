@@ -311,22 +311,47 @@ stages:
                 $featuresTable += "</table>"
                 ##############################################################################
                 
-                #Ruta al directorio de los archivos JSON de Serenity
+                
+                # Ruta al directorio de los archivos JSON de Serenity
                 $serenityJsonDirectory = "$(System.DefaultWorkingDirectory)/target/site/serenity"
           
-                # Buscar el archivo JSON principal de Serenity
-                $serenityJsonFile = Get-ChildItem -Path $serenityJsonDirectory -Filter *.json | Select-Object -First 1
+                # Buscar todos los archivos JSON en el directorio
+                $serenityJsonFiles = Get-ChildItem -Path $serenityJsonDirectory -Filter *.json
           
-                # Validar si se encontró un archivo JSON
+                # Validar si se encontraron archivos JSON
+                if (-not $serenityJsonFiles) {
+                  Write-Error "Error: No se encontró ningún archivo JSON en la ruta: $serenityJsonDirectory"
+                  exit 1
+                }
+          
+                # Filtrar el archivo JSON correcto basado en su contenido
+                $serenityJsonFile = $null
+                foreach ($file in $serenityJsonFiles) {
+                  try {
+                    # Leer el contenido del archivo JSON con codificación UTF8
+                    $jsonContent = Get-Content -Path $file.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
+                    
+                    # Verificar si contiene las claves esperadas
+                    if ($jsonContent.startTime -and $jsonContent.endTime -and $jsonContent.duration) {
+                      $serenityJsonFile = $file
+                      break
+                    }
+                  } catch {
+                    # Ignorar archivos que no sean JSON válidos
+                    Write-Host "Archivo ignorado: $($file.FullName) (no es un JSON válido o no contiene las claves esperadas)"
+                  }
+                }
+          
+                # Validar si se encontró el archivo JSON correcto
                 if (-not $serenityJsonFile) {
-                  Write-Error "Error: No se encontró ningún archivo JSON de Serenity en la ruta: $serenityJsonDirectory"
+                  Write-Error "Error: No se encontró un archivo JSON válido de Serenity en la ruta: $serenityJsonDirectory"
                   exit 1
                 }
           
                 Write-Host "Archivo JSON de Serenity encontrado: $($serenityJsonFile.FullName)"
           
-                # Leer el contenido del archivo JSON de Serenity
-                $serenityData = Get-Content -Path $serenityJsonFile.FullName -Raw | ConvertFrom-Json
+                # Leer el contenido del archivo JSON de Serenity con codificación UTF8
+                $serenityData = Get-Content -Path $serenityJsonFile.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
           
                 # Extraer la duración total de Serenity
                 $serenityTotalDurationMilliseconds = $serenityData.duration
@@ -341,8 +366,8 @@ stages:
                 # Mostrar los resultados de Serenity
                 Write-Host "Duración total de Serenity (calculada desde 'duration'): $serenityTotalDurationFormatted"
                 Write-Host "Tiempo de ejecución de Serenity (calculado desde 'startTime' y 'endTime'): $serenityExecutionTimeFormatted"
-        
-        
+                
+                
                 ##############################################################################
                 
                 $body = @"
