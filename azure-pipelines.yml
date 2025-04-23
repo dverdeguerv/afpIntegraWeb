@@ -367,7 +367,7 @@ stages:
                       <p><strong>Detalles de los casos de prueba (Serenity):</strong></p>
                       $serenityTable
                 
-                      <p><strong>Features y escenarios ejecutados:</strong></p>
+                      <p><strong>Features y escenarios ejecutados (Cucumber):</strong></p>
                       $featuresTable
                       <p><strong>Detalles de la Ejecución:</strong></p>
                       <ul>
