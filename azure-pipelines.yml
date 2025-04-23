@@ -311,79 +311,46 @@ stages:
                 $featuresTable += "</table>"
                 ##############################################################################
                 
-                
-                # Ruta al directorio de los archivos JSON de Serenity
-                $serenityJsonDirectory = "$(System.DefaultWorkingDirectory)/target/site/serenity"
-          
-                # Buscar todos los archivos JSON en el directorio
-                $serenityJsonFiles = Get-ChildItem -Path $serenityJsonDirectory -Filter *.json
-          
-                # Validar si se encontraron archivos JSON
-                if (-not $serenityJsonFiles) {
-                  Write-Error "Error: No se encontró ningún archivo JSON en la ruta: $serenityJsonDirectory"
-                  exit 1
-                }
-          
-                # Filtrar el archivo JSON correcto basado en su contenido
-                $serenityJsonFile = $null
-                foreach ($file in $serenityJsonFiles) {
-                  try {
-                    # Leer el contenido del archivo JSON con codificación UTF8
-                    $jsonContent = Get-Content -Path $file.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
-                    
-                    # Verificar si contiene las claves esperadas
-                    if ($jsonContent.startTime -and $jsonContent.endTime -and $jsonContent.duration) {
-                      $serenityJsonFile = $file
-                      break
-                    }
-                  } catch {
-                    # Ignorar archivos que no sean JSON válidos
-                    Write-Host "Archivo ignorado: $($file.FullName) (no es un JSON válido o no contiene las claves esperadas)"
-                  }
-                }
-          
-                # Validar si se encontró el archivo JSON correcto
-                if (-not $serenityJsonFile) {
-                  Write-Error "Error: No se encontró un archivo JSON válido de Serenity en la ruta: $serenityJsonDirectory"
-                  exit 1
-                }
-          
-                Write-Host "Archivo JSON de Serenity encontrado: $($serenityJsonFile.FullName)"
-                
-            
-                
-                # Leer el contenido del archivo JSON de Serenity con codificación UTF8
-                $serenityData = Get-Content -Path $serenityJsonFile.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
-                
-                ######################################################
-                
                 # Inicializar la tabla HTML para Serenity
                 $serenityTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th><th>Duración</th></tr>"
                 
+                # Leer el primer archivo JSON de Serenity en el directorio
+                $serenityJsonDirectory = "$(System.DefaultWorkingDirectory)/target/site/serenity"
+                $serenityJsonFile = Get-ChildItem -Path $serenityJsonDirectory -Filter *.json | Select-Object -First 1
                 
+                if (-not $serenityJsonFile) {
+                  Write-Error "Error: No se encontró ningún archivo JSON en la ruta: $serenityJsonDirectory"
+                  exit 1
+                }
+              
+                Write-Host "Archivo JSON de Serenity seleccionado: $($serenityJsonFile.FullName)"
+                $serenityData = Get-Content -Path $serenityJsonFile.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
+                
+                # Validar que el archivo contenga datos válidos
+                if (-not $serenityData.testSteps) {
+                  Write-Error "Error: El archivo $($serenityJsonFile.FullName) no contiene datos válidos de testSteps."
+                  exit 1
+                }
+              
                 # Extraer el nombre del Feature
                 $featureName = $serenityData.userStory.storyName
                 
-                # Agregar cada escenario a la tabla
-                $scenarioName = $serenityData.name
-                $scenarioStatus = $serenityData.result
-                $scenarioDuration = [math]::Round($serenityData.duration / 1000, 2) # Convertir duración de milisegundos a segundos
-                $scenarioDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($scenarioDuration))
-                
-                # Agregar la fila del escenario principal
-                $serenityTable += "<tr><td>$featureName</td><td>$scenarioName</td><td>$scenarioStatus</td><td>$scenarioDurationFormatted</td></tr>"
-                
-                # Recorrer los pasos individuales dentro del escenario
-                foreach ($step in $serenityData.testSteps) {
-                  $stepDescription = $step.description
-                  $stepStatus = $step.result
-                  $stepDuration = [math]::Round($step.duration / 1000, 2) # Convertir duración de milisegundos a segundos
-                  $stepDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($stepDuration))
-                  
-                  # Agregar cada paso como una fila adicional
-                  $serenityTable += "<tr><td>$featureName</td><td>$stepDescription</td><td>$stepStatus</td><td>$stepDurationFormatted</td></tr>"
+                # Limpiar el nombre del Feature si es necesario
+                if (-not $featureName) {
+                  $featureName = "Sin nombre"
                 }
-
+                
+                # Iterar sobre los escenarios en el archivo
+                foreach ($scenario in $serenityData.testSteps) {
+                  $scenarioName = $scenario.description -replace '^\d+:\s*', '' -replace '\s*\(.*\)$', '' # Limpiar el nombre del escenario
+                  $scenarioStatus = $scenario.result
+                  $scenarioDuration = [math]::Round($scenario.duration / 1000, 2) # Convertir duración de milisegundos a segundos
+                  $scenarioDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($scenarioDuration))
+                  
+                  # Agregar el escenario a la tabla
+                  $serenityTable += "<tr><td>$featureName</td><td>$scenarioName</td><td>$scenarioStatus</td><td>$scenarioDurationFormatted</td></tr>"
+                }
+              
                 # Cerrar la tabla
                 $serenityTable += "</table>"
                 
