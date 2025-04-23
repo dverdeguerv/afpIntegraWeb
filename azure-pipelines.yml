@@ -352,21 +352,27 @@ stages:
           
                 # Leer el contenido del archivo JSON de Serenity con codificación UTF8
                 $serenityData = Get-Content -Path $serenityJsonFile.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
-          
-                # Extraer la duración total de Serenity
-                $serenityTotalDurationMilliseconds = $serenityData.duration
-                $serenityTotalDurationSeconds = [math]::Round($serenityTotalDurationMilliseconds / 1000, 2)
-                $serenityTotalDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($serenityTotalDurationSeconds))
-          
-                # Extraer tiempos de inicio y fin de Serenity
-                $serenityStartTime = [datetime]::Parse($serenityData.startTime)
-                $serenityEndTime = [datetime]::Parse($serenityData.endTime)
-                $serenityExecutionTimeFormatted = "{0:mm\:ss}" -f ($serenityEndTime - $serenityStartTime)
-          
-                # Mostrar los resultados de Serenity
-                Write-Host "Duración total de Serenity (calculada desde 'duration'): $serenityTotalDurationFormatted"
-                Write-Host "Tiempo de ejecución de Serenity (calculado desde 'startTime' y 'endTime'): $serenityExecutionTimeFormatted"
                 
+                # Inicializar las variables globales
+                $serenityStartTime = "N/A"
+                $serenityEndTime = "N/A"
+                $serenityExecutionTimeFormatted = "N/A"
+                
+                # Extraer tiempos de inicio y fin de Serenity
+                try {
+                  Write-Host "Valor de startTime en el JSON de Serenity: $($serenityData.startTime)"
+                  Write-Host "Valor de endTime en el JSON de Serenity: $($serenityData.endTime)"
+                  
+                  # Intentar convertir startTime y endTime a DateTime
+                  $serenityStartTime = [datetime]::Parse($serenityData.startTime)
+                  $serenityEndTime = [datetime]::Parse($serenityData.endTime)
+                    
+                  # Calcular el tiempo de ejecución formateado
+                  $serenityExecutionTimeFormatted = "{0:mm\:ss}" -f ($serenityEndTime - $serenityStartTime)
+                } catch {
+                  Write-Error "Error al convertir startTime o endTime a DateTime: $_"
+                  # Las variables ya están inicializadas con "N/A", no es necesario hacer nada más
+                }
                 
                 ##############################################################################
                 
@@ -374,9 +380,10 @@ stages:
                       <p>$greeting estimados,</p>
                       <p>Le informamos que se han completado las pruebas automatizadas para el siguiente flujo:</p>
                       <ul>
-                      <li><strong>Duración total de Serenity:</strong> $serenityTotalDurationFormatted</li>
-                      <li><strong>Tiempo de ejecución de Serenity (inicio a fin):</strong> $serenityExecutionTimeFormatted</li>
-                      </ul> 
+                      <li><strong>Inicio de la ejecución (startTime):</strong> $serenityStartTime</li>
+                      <li><strong>Fin de la ejecución (endTime):</strong> $serenityEndTime</li>
+                      <li><strong>Duración total de la ejecución (calculada):</strong> $serenityExecutionTimeFormatted</li>
+                      </ul>
                       <p><strong>Features y escenarios ejecutados:</strong></p>
                       $featuresTable
                       <p><strong>Detalles de la Ejecución:</strong></p>
