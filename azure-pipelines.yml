@@ -77,6 +77,11 @@ stages:
               mvn serenity:aggregate
             displayName: 'Generar informes de Serenity y Cucumber'
 
+          - script: |
+              echo "Archivos en target/site/serenity:"
+              ls -R target/site/serenity
+            displayName: 'Listar archivos de Serenity'
+
           - task: ArchiveFiles@2
             condition: always()
             inputs:
