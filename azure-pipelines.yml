@@ -350,30 +350,41 @@ stages:
           
                 Write-Host "Archivo JSON de Serenity encontrado: $($serenityJsonFile.FullName)"
                 
-                ######################################################
+            
                 
                 # Leer el contenido del archivo JSON de Serenity con codificación UTF8
                 $serenityData = Get-Content -Path $serenityJsonFile.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
                 
+                ######################################################
+                
                 # Inicializar la tabla HTML para Serenity
                 $serenityTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th><th>Duración</th></tr>"
                 
-                # Recorrer los datos del archivo JSON de Serenity
-                foreach ($test in $serenityData) {
-                  $featureName = $test.name # Nombre de la característica
+                # Leer el contenido del archivo JSON de Serenity
+                $serenityJsonPath = "ruta/al/archivo.json" # Cambia esto por la ruta real del archivo JSON
+                $serenityData = Get-Content -Path $serenityJsonPath -Raw -Encoding UTF8 | ConvertFrom-Json
+                
+                # Extraer el nombre del Feature
+                $featureName = $serenityData.userStory.storyName
+                
+                # Agregar cada escenario a la tabla
+                $scenarioName = $serenityData.name
+                $scenarioStatus = $serenityData.result
+                $scenarioDuration = [math]::Round($serenityData.duration / 1000, 2) # Convertir duración de milisegundos a segundos
+                $scenarioDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($scenarioDuration))
+                
+                # Agregar la fila del escenario principal
+                $serenityTable += "<tr><td>$featureName</td><td>$scenarioName</td><td>$scenarioStatus</td><td>$scenarioDurationFormatted</td></tr>"
+                
+                # Recorrer los pasos individuales dentro del escenario
+                foreach ($step in $serenityData.testSteps) {
+                  $stepDescription = $step.description
+                  $stepStatus = $step.result
+                  $stepDuration = [math]::Round($step.duration / 1000, 2) # Convertir duración de milisegundos a segundos
+                  $stepDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($stepDuration))
                   
-                  # Recorrer cada caso de prueba (escenario) dentro de la característica
-                  foreach ($scenario in $test.testSteps) {
-                    $scenarioName = $scenario.description # Nombre del escenario
-                    $scenarioStatus = $scenario.result    # Estado del escenario (passed, failed, etc.)
-                    $scenarioDuration = [math]::Round($scenario.duration / 1000, 2) # Convertir duración de milisegundos a segundos
-                    
-                    # Formatear la duración del escenario en formato legible (mm:ss)
-                    $scenarioDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($scenarioDuration))
-                    
-                    # Agregar la fila a la tabla
-                    $serenityTable += "<tr><td>$featureName</td><td>$scenarioName</td><td>$scenarioStatus</td><td>$scenarioDurationFormatted</td></tr>"
-                  }
+                  # Agregar cada paso como una fila adicional
+                  $serenityTable += "<tr><td>$featureName</td><td>$stepDescription</td><td>$stepStatus</td><td>$stepDurationFormatted</td></tr>"
                 }
 
                 # Cerrar la tabla
@@ -383,7 +394,6 @@ stages:
                 Write-Host "Tabla HTML generada para Serenity:"
                 Write-Host $serenityTable
                 
-                  
                 ##############################################################################
                 
                 $body = @"
