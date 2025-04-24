@@ -385,7 +385,10 @@ stages:
                     
                     # Obtener la duración de Serenity para este escenario
                     $serenityDurationFormatted = "N/A" # Valor predeterminado si no se encuentra la duración en Serenity
-                    $serenityScenario = $serenityData.testSteps | Where-Object { $_.description -eq $element.name }
+                    $normalizedCucumberName = $element.name -replace '["]', '' -replace '\s+', ' ' # Normalizar el nombre del escenario de Cucumber
+                    $serenityScenario = $serenityData.testSteps | Where-Object {
+                      ($_.description -replace '["]', '' -replace '\s+', ' ') -eq $normalizedCucumberName
+                    }
                     
                     if ($serenityScenario) {
                       $serenityDuration = [math]::Round($serenityScenario.duration / 1000, 2) # Convertir milisegundos a segundos
