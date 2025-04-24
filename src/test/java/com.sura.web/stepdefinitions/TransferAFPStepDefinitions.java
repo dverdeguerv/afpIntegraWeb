@@ -123,9 +123,14 @@ public class TransferAFPStepDefinitions {
 
     @Then("el usuario valida el mensaje {string} al realizar un traspaso AFP Integra")
     public void elUsuarioValidaElMensajeAlRealizarUnTraspasoAFPIntegra(String mensaje) {
-     //   theActorInTheSpotlight().attemptsTo(ScrollTo.element(TransferFormPage.TEXT_VALIDAR));
-        theActorInTheSpotlight().attemptsTo(WaitFor.seconds(15)); //tiempo explicito
+     //   theActorInTheSpotlight().attemptsTo(WaitFor.seconds(15)); //tiempo explicito
         theActorInTheSpotlight().should(seeThat(ElementVisible.isVisible(
                 TransferFormPage.TEXT_VALIDAR, mensaje), is(true)));
+    }
+
+    @When("el usuario hace clic en el botón Hazte cliente en agencia digital")
+    public void elUsuarioHaceClicEnElBotónHazteClienteEnAgenciaDigital() {
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(HomePage.BUTTON_CAMBIATE_YA_LOGIN, true));
+
     }
 }

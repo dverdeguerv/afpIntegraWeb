@@ -94,7 +94,7 @@ public class ChangeFundStepDefinitions {
 
     @And("el usuario acepta el cookis")
     public void elUsuarioAceptaElCookis() {
-        theActorInTheSpotlight().attemptsTo(WaitFor.seconds(10));
+        theActorInTheSpotlight().attemptsTo(WaitFor.seconds(5));
         theActorInTheSpotlight().attemptsTo(Check.whether(CookiesPage.COOKIES_ACCEPT.resolveFor(
                 theActorInTheSpotlight()).isVisible()).andIfSo(ClickElement.on(CookiesPage.COOKIES_ACCEPT, true)));
     }
