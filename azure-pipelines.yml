@@ -360,60 +360,60 @@ stages:
                 
                 ##############################################################################
                 ##############################################################################
-                $featuresTable = ""
-                $featuresTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th><th>Duración</th><th>Duración (Serenity)</th><th>Video</th></tr>"
-  
+                # Generar la tercera tabla combinada
+                $combinedTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th><th>Duración (Serenity)</th><th>Duración (Cucumber)</th><th>Video</th></tr>"
+                
+                # Variables para calcular los tiempos totales
+                $totalSerenityDurationSeconds = 0
+                $totalCucumberDurationSeconds = 0
+                
+                # Índice para las sesiones de video
+                $sessionIndex = 0
+                
+                # Iterar sobre los datos de Cucumber y Serenity para combinar la información
                 foreach ($feature in $cucumberReport) {
-                  
-                  foreach ($element in $feature.elements) {
-                    # Inicializar el estado del escenario como "passed"
-                    $scenarioStatus = "passed"
-                    $totalScenarioDuration = 0
+                  foreach ($scenario in $feature.elements) {
+                    # Datos de Cucumber
+                    $featureName = $feature.name
+                    $scenarioName = $scenario.name
+                    $scenarioStatus = $scenario.steps | ForEach-Object { $_.result.status } | Select-Object -Last 1
+                    $scenarioDurationNanoseconds = $scenario.steps | Measure-Object -Property result.duration -Sum | Select-Object -ExpandProperty Sum
+                    $scenarioDurationCucumber = [math]::Round($scenarioDurationNanoseconds / 1000000000, 2)
+                    $totalCucumberDurationSeconds += $scenarioDurationCucumber
                     
-                    foreach ($step in $element.steps) {
-                      # Sumar la duración de cada paso
-                      $totalScenarioDuration += $step.result.duration
-                      
-                      if ($step.result.status -eq "failed") {
-                        $scenarioStatus = "failed"
-                      }
-                    }
-                
-                    # Convertir la duración total de nanosegundos a un formato legible (segundos)
-                    $scenarioDurationSeconds = [math]::Round($totalScenarioDuration / 1000000000, 2)
-                    $scenarioDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($scenarioDurationSeconds))
-                    
-                    # Obtener la duración de Serenity para este escenario
-                    $serenityDurationFormatted = "N/A" # Valor predeterminado si no se encuentra la duración en Serenity
-                    $normalizedCucumberName = $element.name -replace '["]', '' -replace '\s+', ' ' # Normalizar el nombre del escenario de Cucumber
-                    $serenityScenario = $serenityData.testSteps | Where-Object {
-                      ($_.description -replace '["]', '' -replace '\s+', ' ') -eq $normalizedCucumberName
-                    }
-                    
+                    # Buscar el escenario correspondiente en Serenity
+                    $serenityScenario = $serenityData.testSteps | Where-Object { $_.description -like "*$($scenarioName)*" }
+                    $serenityDurationSeconds = 0
                     if ($serenityScenario) {
-                      $serenityDuration = [math]::Round($serenityScenario.duration / 1000, 2) # Convertir milisegundos a segundos
-                      $serenityDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($serenityDuration))
+                      $serenityDurationSeconds = [math]::Round($serenityScenario.duration / 1000, 2)
+                      $totalSerenityDurationSeconds += $serenityDurationSeconds
                     }
-                
-                    # Obtener el enlace de video correspondiente
+                  
+                    # Generar enlace de video (si existe)
                     $videoLink = ""
                     if ($sessionIndex -lt $sessions.Count) {
                       $sessionArn = $sessions[$sessionIndex].arn
-                      $sessionId = ($sessionArn -split '/')[-1] # Extraer el ID de la sesión del ARN
+                      $sessionId = ($sessionArn -split '/')[-1]
                       $region = "us-west-2" # Cambia esto si estás usando otra región
                       $videoLink = "https://$region.console.aws.amazon.com/devicefarm/home#/browser/projects/$projectId/runsselenium/logs/$sessionId"
                       $sessionIndex++
-                    } else {
-                      Write-Host "Advertencia: No hay más sesiones disponibles para asociar con los escenarios."
-                      $videoLink = "No disponible"
                     }
-                
-                    # Agregar el escenario a la tabla con la nueva columna "Duración (Serenity)"
-                    $featuresTable += "<tr><td>$($feature.name)</td><td>$($element.name)</td><td>$scenarioStatus</td><td>$scenarioDurationFormatted</td><td>$serenityDurationFormatted</td><td><a href='$videoLink'>Ver Video</a></td></tr>"
+                  
+                    #Agregar fila a la tabla combinada
+                    $combinedTable += "<tr><td>$featureName</td><td>$scenarioName</td><td>$scenarioStatus</td><td>$serenityDurationSeconds</td><td>$scenarioDurationCucumber</td><td><a href='$videoLink'>Ver Video</a></td></tr>"
                   }
                 }
-                $featuresTable += "</table>"
+              
+                # Agregar fila final con los tiempos totales
+                $combinedTable += "<tr><td colspan='3'><b>Total</b></td><td><b>$([TimeSpan]::FromSeconds($totalSerenityDurationSeconds).ToString("hh\:mm\:ss"))</b></td><td><b>$([TimeSpan]::FromSeconds($totalCucumberDurationSeconds).ToString("hh\:mm\:ss"))</b></td><td></td></tr>"
                 
+                # Cerrar la tabla
+                $combinedTable += "</table>"
+                
+                # Mostrar la tabla generada (opcional para depuración)
+                Write-Host "Tabla combinada generada:"
+                Write-Host $combinedTable
+
                 ##############################################################################
                 ##############################################################################
                 
@@ -426,6 +426,10 @@ stages:
                 
                       <p><strong>Features y escenarios ejecutados (Cucumber):</strong></p>
                       $featuresTable
+                
+                      <p><b>Tabla combinada de resultados:</b></p>
+                      $combinedTable
+                
                       <p><strong>Detalles de la Ejecución:</strong></p>
                       <ul>
                       <li>Fecha y Hora de Inicio: <strong>$startTimeFormatted</strong></li>
