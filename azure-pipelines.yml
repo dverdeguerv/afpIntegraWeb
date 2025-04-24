@@ -358,61 +358,7 @@ stages:
                 Write-Host "Tabla HTML generada para Serenity:"
                 Write-Host $serenityTable
                 
-                ##############################################################################
-                ##############################################################################
-                # Generar la tercera tabla combinada
-                $combinedTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th><th>Duración (Serenity)</th><th>Duración (Cucumber)</th><th>Video</th></tr>"
                 
-                # Variables para calcular los tiempos totales
-                $totalSerenityDurationSeconds = 0
-                $totalCucumberDurationSeconds = 0
-                
-                # Índice para las sesiones de video
-                $sessionIndex = 0
-                
-                # Iterar sobre los datos de Cucumber y Serenity para combinar la información
-                foreach ($feature in $cucumberReport) {
-                  foreach ($scenario in $feature.elements) {
-                    # Datos de Cucumber
-                    $featureName = $feature.name
-                    $scenarioName = $scenario.name
-                    $scenarioStatus = $scenario.steps | ForEach-Object { $_.result.status } | Select-Object -Last 1
-                    $scenarioDurationNanoseconds = $scenario.steps | Measure-Object -Property result.duration -Sum | Select-Object -ExpandProperty Sum
-                    $scenarioDurationCucumber = [math]::Round($scenarioDurationNanoseconds / 1000000000, 2)
-                    $totalCucumberDurationSeconds += $scenarioDurationCucumber
-                    
-                    # Buscar el escenario correspondiente en Serenity
-                    $serenityScenario = $serenityData.testSteps | Where-Object { $_.description -like "*$($scenarioName)*" }
-                    $serenityDurationSeconds = 0
-                    if ($serenityScenario) {
-                      $serenityDurationSeconds = [math]::Round($serenityScenario.duration / 1000, 2)
-                      $totalSerenityDurationSeconds += $serenityDurationSeconds
-                    }
-                  
-                    # Generar enlace de video (si existe)
-                    $videoLink = ""
-                    if ($sessionIndex -lt $sessions.Count) {
-                      $sessionArn = $sessions[$sessionIndex].arn
-                      $sessionId = ($sessionArn -split '/')[-1]
-                      $region = "us-west-2" # Cambia esto si estás usando otra región
-                      $videoLink = "https://$region.console.aws.amazon.com/devicefarm/home#/browser/projects/$projectId/runsselenium/logs/$sessionId"
-                      $sessionIndex++
-                    }
-                  
-                    #Agregar fila a la tabla combinada
-                    $combinedTable += "<tr><td>$featureName</td><td>$scenarioName</td><td>$scenarioStatus</td><td>$serenityDurationSeconds</td><td>$scenarioDurationCucumber</td><td><a href='$videoLink'>Ver Video</a></td></tr>"
-                  }
-                }
-              
-                # Agregar fila final con los tiempos totales
-                $combinedTable += "<tr><td colspan='3'><b>Total</b></td><td><b>$([TimeSpan]::FromSeconds($totalSerenityDurationSeconds).ToString("hh\:mm\:ss"))</b></td><td><b>$([TimeSpan]::FromSeconds($totalCucumberDurationSeconds).ToString("hh\:mm\:ss"))</b></td><td></td></tr>"
-                
-                # Cerrar la tabla
-                $combinedTable += "</table>"
-                
-                # Mostrar la tabla generada (opcional para depuración)
-                Write-Host "Tabla combinada generada:"
-                Write-Host $combinedTable
 
                 ##############################################################################
                 ##############################################################################
@@ -421,15 +367,14 @@ stages:
                       <p>$greeting estimados,</p>
                       <p>Le informamos que se han completado las pruebas automatizadas para el siguiente flujo:</p>
                 
-                      <p><strong>Detalles de los casos de prueba (Serenity):</strong></p>
-                      $serenityTable
+                   
                 
                       <p><strong>Features y escenarios ejecutados (Cucumber):</strong></p>
                       $featuresTable
                 
-                      <p><b>Tabla combinada de resultados:</b></p>
-                      $combinedTable
-                
+                      <p><strong>Detalles de los casos de prueba (Serenity):</strong></p>
+                      $serenityTable
+                    
                       <p><strong>Detalles de la Ejecución:</strong></p>
                       <ul>
                       <li>Fecha y Hora de Inicio: <strong>$startTimeFormatted</strong></li>
