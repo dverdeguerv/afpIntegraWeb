@@ -305,7 +305,7 @@ stages:
                   }
                 }
 
-              # Calcular los totales de duración
+                # Calcular los totales de duración
                 $totalSerenityDurationSeconds = $serenityDurations.Values | ForEach-Object { ([timespan]::Parse($_)).TotalSeconds } | Measure-Object -Sum | Select-Object -ExpandProperty Sum
                 $totalSerenityDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($totalSerenityDurationSeconds))
                 
