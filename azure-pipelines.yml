@@ -428,7 +428,11 @@ stages:
                     }
                 
                     # Obtener la duración de Serenity para el escenario
-                    $serenityDuration = $serenityDurations[$element.name] -ne $null ? $serenityDurations[$element.name] : "No disponible"
+                    if ($serenityDurations.ContainsKey($element.name)) {
+                      $serenityDuration = $serenityDurations[$element.name]
+                    } else {
+                      $serenityDuration = "No disponible"
+                    }
                 
                     #Agregar el escenario a la tabla con el enlace de video y duración de Serenity
                     $featuresTable += "<tr><td>$($feature.name)</td><td>$($element.name)</td><td>$scenarioStatus</td><td>$scenarioDurationFormatted</td><td>$serenityDuration</td><td><a href='$videoLink'>Ver Video</a></td></tr>"
