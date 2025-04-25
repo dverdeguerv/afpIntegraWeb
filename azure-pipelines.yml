@@ -109,7 +109,7 @@ stages:
                 $smtpUser = "$(smtpUser)" # Usamos las variables del grupo aquí
                 $smtpPassword = "$(smtpPassword)" # Usamos las variables del grupo aquí
                 $recipients = "$(smtpRecipients)" # Usamos las variables del grupo aquí
-                $subject = "Resultados de Pruebas Automatizadas"
+                # $subject = "Resultados de Pruebas Automatizadas"
                 $buildLink = "$(System.TeamFoundationCollectionUri)$(System.TeamProject)/_build/results?buildId=$(Build.BuildId)&view=results"
                 
                 # Obtener la hora local de PE 
@@ -382,6 +382,19 @@ stages:
                       <p>Gracias por tu atención.</p>
                       <p>Saludos,</p>
                 "@
+                
+                # Leer el archivo cucumber.json
+                $cucumberReportPath = "target/cucumber-reports/cucumber.json"
+                $cucumberReport = Get-Content $cucumberReportPath -Raw -Encoding UTF8 | ConvertFrom-Json
+
+                # Obtener los nombres de todos los features ejecutados
+                $featureNames = $cucumberReport | ForEach-Object { $_.name }
+
+                # Concatenar los nombres de los features en una sola cadena separados por comas
+                $featuresList = $featureNames -join ', '
+
+                # Definir el asunto del correo con los nombres de los features
+                $subject = "Resultados de Pruebas Automatizadas - Features: $featuresList"
 
                 # Convertir la contraseña a un formato seguro
                 $securePassword = ConvertTo-SecureString $smtpPassword -AsPlainText -Force
