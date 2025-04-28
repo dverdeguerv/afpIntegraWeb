@@ -125,7 +125,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
 
   #escenario alternativo falta implementar (bloqueante en correo)
   @esc06resetPassword @happy
-  Scenario Outline: "<Caso de prueba>" El usuario con tipo de documento "<Tipo de Documento>" cambia la contraseña desde la pagina AFP Integra
+  Scenario Outline: "<Caso de prueba>" El usuario con tipo de documento "<Tipo de Documento>" cambia la contraseña desde la pagina principal AFP Integra
     Given que el usuario está en la página principal
     And   el usuario acepta el cookis
     When   el usuario hace clic en la opción Crear o recuperar contraseña
