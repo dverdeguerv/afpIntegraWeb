@@ -251,37 +251,63 @@ stages:
 
                 Write-Host "Enlaces de los videos generados:"
                 Write-Host $videoLinksHtml
-                              
+                
                 ##############################################################################
                 ##############################################################################
                 
                 $sessionIndex = 0
                 
-                # Cambiar el orden de las columnas y renombrar "Duración" a "Duración (cucumber/aws)"
-                $featuresTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th><th>Duración (Serenity)</th><th>Duración (Cucumber/AWS)</th><th>Video</th></tr>"
+                $featuresTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th><th>Duración</th><th>Duración (Serenity)</th><th>Video</th></tr>"
+                
+                # Leer el primer archivo JSON de Serenity en el directorio
+                $serenityJsonDirectory = "$(System.DefaultWorkingDirectory)/target/site/serenity"
+                $serenityJsonFile = Get-ChildItem -Path $serenityJsonDirectory -Filter *.json | Select-Object -First 1
+                
+                if (-not $serenityJsonFile) {
+                  Write-Error "Error: No se encontró ningún archivo JSON en la ruta: $serenityJsonDirectory"
+                  exit 1
+                }
+                
+                Write-Host "Archivo JSON de Serenity seleccionado: $($serenityJsonFile.FullName)"
+                $serenityData = Get-Content -Path $serenityJsonFile.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
+                
+                # Validar que el archivo contenga datos válidos
+                if (-not $serenityData.testSteps) {
+                  Write-Error "Error: El archivo $($serenityJsonFile.FullName) no contiene datos válidos de testSteps."
+                  exit 1
+                }
+                
+                # Crear un diccionario para mapear escenarios con sus duraciones en Serenity
+                $serenityDurations = @{}
+                foreach ($scenario in $serenityData.testSteps) {
+                  $scenarioName = $scenario.description -replace '^\d+:\s*', '' -replace '\s*\(.*\)$', '' # Limpiar el nombre del escenario
+                  $scenarioDuration = [math]::Round($scenario.duration / 1000, 2) # Convertir duración de milisegundos a segundos
+                  $scenarioDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($scenarioDuration))
+                  $serenityDurations[$scenarioName] = $scenarioDurationFormatted
+                }
                 
                 foreach ($feature in $cucumberReport) {
                   foreach ($element in $feature.elements) {
-                  
-                    # Inicializar el estado del escenario como "passed"
+                
+                    #Inicializar el estado del escenario como "passed"
                     $scenarioStatus = "passed"
-                    
+                
                     $totalScenarioDuration = 0
-                    
+                
                     foreach ($step in $element.steps) {
-                      # Sumar la duración de cada paso
-                      $totalScenarioDuration += $step.result.duration
-                      
-                      if ($step.result.status -eq "failed") {
-                        $scenarioStatus = "failed"
-                      }
+                        #Sumar la duración de cada paso
+                        $totalScenarioDuration += $step.result.duration
+                
+                        if ($step.result.status -eq "failed") {
+                          $scenarioStatus = "failed"
+                        }
                     }
-                  
-                    # Convertir la duración total de nanosegundos a un formato legible (segundos)
+                
+                    #Convertir la duración total de nanosegundos a un formato legible (segundos)
                     $scenarioDurationSeconds = [math]::Round($totalScenarioDuration / 1000000000, 2)
                     $scenarioDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($scenarioDurationSeconds))
-                    
-                    # Obtener el enlace de video correspondiente
+                
+                    #Obtener el enlace de video correspondiente
                     $videoLink = ""
                     if ($sessionIndex -lt $sessions.Count) {
                       $sessionArn = $sessions[$sessionIndex].arn
@@ -290,19 +316,19 @@ stages:
                       $videoLink = "https://$region.console.aws.amazon.com/devicefarm/home#/browser/projects/$projectId/runsselenium/logs/$sessionId"
                       $sessionIndex++
                     } else {
-                    Write-Host "Advertencia: No hay más sesiones disponibles para asociar con los escenarios."
+                      Write-Host "Advertencia: No hay más sesiones disponibles para asociar con los escenarios."
                       $videoLink = "No disponible"
                     }
-                    
+                
                     # Obtener la duración de Serenity para el escenario
                     if ($serenityDurations.ContainsKey($element.name)) {
                       $serenityDuration = $serenityDurations[$element.name]
                     } else {
                       $serenityDuration = "No disponible"
                     }
-                  
-                    # Agregar el escenario a la tabla con el nuevo orden de columnas
-                    $featuresTable += "<tr><td>$($feature.name)</td><td>$($element.name)</td><td>$scenarioStatus</td><td>$serenityDuration</td><td>$scenarioDurationFormatted</td><td><a href='$videoLink'>Ver Video</a></td></tr>"
+                
+                    #Agregar el escenario a la tabla con el enlace de video y duración de Serenity
+                    $featuresTable += "<tr><td>$($feature.name)</td><td>$($element.name)</td><td>$scenarioStatus</td><td>$scenarioDurationFormatted</td><td>$serenityDuration</td><td><a href='$videoLink'>Ver Video</a></td></tr>"
                   }
                 }
                 $featuresTable += "</table>"
