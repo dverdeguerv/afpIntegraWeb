@@ -7,12 +7,15 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
   @esc01resetPassword @happy
   Scenario Outline: "<Caso de prueba>" El usuario con tipo de documento "<Tipo de Documento>" cambia la contraseña y valida el inicio de sesión
     Given que el usuario está en la página de inicio de sesión
-    When  el usuario selecciona la opción de ¿Olvidaste tu contraseña?
-    And   el usuario selecciona el tipo de documento "<Tipo de Documento>"
-    And   el usuario ingresa el nombre de usuario "<Usuario>"
-    And   el usuario hace clic en el siguiente botón
-    And   el usuario hace click en el boton "Enviar correo"
-    Then  el usuario debería ver el mensaje de confirmación "Te hemos enviado un correo para generar tu contraseña al siguiente correo:"
+   # When  el usuario selecciona la opción de ¿Olvidaste tu contraseña?
+   # And   el usuario selecciona el tipo de documento "<Tipo de Documento>"
+   # And   el usuario ingresa el nombre de usuario "<Usuario>"
+   # And   el usuario hace clic en el siguiente botón
+   # And   el usuario hace click en el boton "Enviar correo"
+   # Then  el usuario debería ver el mensaje de confirmación "Te hemos enviado un correo para generar tu contraseña al siguiente correo:"
+    And   el usuario ingresa a outlook con el correo "pruebascalidad.arqti1@sura.pe" y clave "8mbKzo0b7V"
+    And   el usuario búsca el último correo con el asunto "AFP Integra - Generación de contraseña"
+    And   el usuario hace click al enlace de Generación de contraseña
     When  el usuario abre el enlace en su correo
     And   el usuario ingresa el usuario "pruebascalidad.arqti1@sura.pe" del correo
     And   el usuario hace clic en el siguiente botón

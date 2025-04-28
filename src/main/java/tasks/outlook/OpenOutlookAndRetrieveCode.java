@@ -41,7 +41,7 @@ public class OpenOutlookAndRetrieveCode implements Task {
     @Step("{0} abre una nueva pestaña, inicia sesión en Outlook y obtiene el código de seguridad")
     public <T extends Actor> void performAs(T actor) {
         WebDriver driver = BrowseTheWeb.as(actor).getDriver();
-        String originalWindow = driver.getWindowHandle();
+        //String originalWindow = driver.getWindowHandle();
 
         // Abrir una nueva pestaña
         ((JavascriptExecutor) driver).executeScript("window.open()");

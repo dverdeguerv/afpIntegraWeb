@@ -3,10 +3,14 @@ package com.sura.web.stepdefinitions;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import net.serenitybdd.model.environment.EnvironmentSpecificConfiguration;
+import net.thucydides.model.environment.SystemEnvironmentVariables;
 import questions.ElementVisible;
 import questions.ResetPasswordQuestions;
-import tasks.common.ClickElement;
+import tasks.common.*;
 import tasks.resetPassword.*;
+import ui.LoginOutlookPage;
+import ui.OutlookPage;
 import ui.ResetPasswordPage;
 import static org.hamcrest.Matchers.is;
 import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
@@ -114,5 +118,39 @@ public class ResetPasswordStepDefinitions {
     @And("el usuario hace clic en el botón Cambiar contraseña")
     public void elUsuarioHaceClicEnElBotónCambiarContraseña() {
         theActorInTheSpotlight().attemptsTo(ClickElement.on(ResetPasswordPage.BUTTON_CAMBIARCONTRASEÑA,true));
+    }
+
+    @And("el usuario ingresa a outlook con el correo {string} y clave {string}")
+    public void elUsuarioIngresaAOutlookConElCorreoYClave(String correo, String clave) {
+
+        String outlookUrl = EnvironmentSpecificConfiguration.from(SystemEnvironmentVariables.createEnvironmentVariables())
+                .getProperty("environments.default.outlook.url");
+        
+        theActorInTheSpotlight().attemptsTo(
+                OpenNewTab.now(),
+                NavigateToUrl.to(outlookUrl),
+                ClickElement.on(LoginOutlookPage.INP_EMAIL_USER,false),
+                EnterText.into(LoginOutlookPage.INP_EMAIL_USER,correo),
+                ClickElement.on(LoginOutlookPage.NEXT_BUTTON,false),
+                WaitFor.seconds(2),
+                ClickElement.on(LoginOutlookPage.INP_PASSWORD_USER,false),
+                EnterText.into(LoginOutlookPage.INP_PASSWORD_USER,clave),
+                ClickElement.on(LoginOutlookPage.NEXT_BUTTON,false),
+                ClickElement.on(LoginOutlookPage.BTN_YES_NOT_OPTION,false, "Sí"),
+                WaitForPageToLoad.withTimeout(10),
+                ClickElement.on(OutlookPage.ACCOUNT_1, false),
+                WaitForPageToLoad.withTimeout(10)
+        );
+    }
+
+    @And("el usuario búsca el último correo con el asunto {string}")
+    public void elUsuarioBúscaElÚltimoCorreoConElAsunto(String asunto) {
+        theActorInTheSpotlight().attemptsTo(
+                WaitFor.seconds(10),
+                ClickElement.on(OutlookPage.TXT_SEARCH,false),
+                EnterText.into(OutlookPage.TXT_SEARCH,asunto),
+                ClickElement.on(OutlookPage.BTN_SEARCH,false),
+                SelectFirstEmail.now()
+        );
     }
 }

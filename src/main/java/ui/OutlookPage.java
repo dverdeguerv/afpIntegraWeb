@@ -7,6 +7,9 @@ public class OutlookPage {
     public static final Target LBL_SECURITY_CODE = Target.the("security code")
             .locatedBy("//td[@class='x_code']//div//p");
 
+    public static final Target BTN_SEARCH = Target.the("botón search")
+            .locatedBy("//button[@title='Buscar']");
+
     public static final Target TXT_SEARCH = Target.the("búsqueda")
             .locatedBy("//input[@id='topSearchInput']");
 
