@@ -76,6 +76,7 @@ stages:
               echo "Generando informes de Serenity y Cucumber..."
               mvn serenity:aggregate
             displayName: 'Generar informes de Serenity y Cucumber'
+            condition: always()
 
           - task: ArchiveFiles@2
             condition: always()
@@ -108,7 +109,7 @@ stages:
                 $smtpUser = "$(smtpUser)" # Usamos las variables del grupo aquí
                 $smtpPassword = "$(smtpPassword)" # Usamos las variables del grupo aquí
                 $recipients = "$(smtpRecipients)" # Usamos las variables del grupo aquí
-                $subject = "Resultados de Pruebas Automatizadas"
+                # $subject = "Resultados de Pruebas Automatizadas"
                 $buildLink = "$(System.TeamFoundationCollectionUri)$(System.TeamProject)/_build/results?buildId=$(Build.BuildId)&view=results"
                 
                 # Obtener la hora local de PE 
@@ -137,7 +138,7 @@ stages:
                 $totalTestCases = 0
                 $totalPassed = 0
                 $totalFailed = 0
-  
+                
                 # Sumar las duraciones de todos los pasos en todos los escenarios
                 foreach ($feature in $cucumberReport) {
                   foreach ($scenario in $feature.elements) {
@@ -175,6 +176,7 @@ stages:
                 $startTimeFormatted = $startTime.ToString("MMM dd, yyyy HH:mm:ss")
                 $endTimeFormatted = $endTime.ToString("MMM dd, yyyy HH:mm:ss")
                 
+                #########################################################################
                 #########################################################################
                 
                 $totalTestCases = 0
@@ -249,30 +251,53 @@ stages:
 
                 Write-Host "Enlaces de los videos generados:"
                 Write-Host $videoLinksHtml
+                              
+                ##############################################################################
+                ##############################################################################
                 
-                #########################################################################
                 $sessionIndex = 0
-
-                # Validar que el número de sesiones coincida con el número de escenarios
-                if ($sessions.Count -ne $totalTestCases) {
-                  Write-Host "Advertencia: El número de sesiones ($($sessions.Count)) no coincide con el número de escenarios ($($totalTestCases))."
+                
+                $featuresTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th><th>Duración</th><th>Duración (Serenity)</th><th>Video</th></tr>"
+                
+                # Leer el primer archivo JSON de Serenity en el directorio
+                $serenityJsonDirectory = "$(System.DefaultWorkingDirectory)/target/site/serenity"
+                $serenityJsonFile = Get-ChildItem -Path $serenityJsonDirectory -Filter *.json | Select-Object -First 1
+                
+                if (-not $serenityJsonFile) {
+                  Write-Error "Error: No se encontró ningún archivo JSON en la ruta: $serenityJsonDirectory"
+                  exit 1
                 }
                 
-                $featuresTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th><th>Duración</th><th>Video</th></tr>"
+                Write-Host "Archivo JSON de Serenity seleccionado: $($serenityJsonFile.FullName)"
+                $serenityData = Get-Content -Path $serenityJsonFile.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
+                
+                # Validar que el archivo contenga datos válidos
+                if (-not $serenityData.testSteps) {
+                  Write-Error "Error: El archivo $($serenityJsonFile.FullName) no contiene datos válidos de testSteps."
+                  exit 1
+                }
+                
+                # Crear un diccionario para mapear escenarios con sus duraciones en Serenity
+                $serenityDurations = @{}
+                foreach ($scenario in $serenityData.testSteps) {
+                  $scenarioName = $scenario.description -replace '^\d+:\s*', '' -replace '\s*\(.*\)$', '' # Limpiar el nombre del escenario
+                  $scenarioDuration = [math]::Round($scenario.duration / 1000, 2) # Convertir duración de milisegundos a segundos
+                  $scenarioDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($scenarioDuration))
+                  $serenityDurations[$scenarioName] = $scenarioDurationFormatted
+                }
                 
                 foreach ($feature in $cucumberReport) {
-                  
                   foreach ($element in $feature.elements) {
-                        
+                
                     #Inicializar el estado del escenario como "passed"
                     $scenarioStatus = "passed"
-                    
+                
                     $totalScenarioDuration = 0
                 
                     foreach ($step in $element.steps) {
                         #Sumar la duración de cada paso
                         $totalScenarioDuration += $step.result.duration
-            
+                
                         if ($step.result.status -eq "failed") {
                           $scenarioStatus = "failed"
                         }
@@ -281,10 +306,8 @@ stages:
                     #Convertir la duración total de nanosegundos a un formato legible (segundos)
                     $scenarioDurationSeconds = [math]::Round($totalScenarioDuration / 1000000000, 2)
                     $scenarioDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($scenarioDurationSeconds))
-        
-        
+                
                     #Obtener el enlace de video correspondiente
-                    
                     $videoLink = ""
                     if ($sessionIndex -lt $sessions.Count) {
                       $sessionArn = $sessions[$sessionIndex].arn
@@ -296,19 +319,30 @@ stages:
                       Write-Host "Advertencia: No hay más sesiones disponibles para asociar con los escenarios."
                       $videoLink = "No disponible"
                     }
-                  
-                    #Agregar el escenario a la tabla con el enlace de video
-                    $featuresTable += "<tr><td>$($feature.name)</td><td>$($element.name)</td><td>$scenarioStatus</td><td>$scenarioDurationFormatted</td><td><a href='$videoLink'>Ver Video</a></td></tr>"
+                
+                    # Obtener la duración de Serenity para el escenario
+                    if ($serenityDurations.ContainsKey($element.name)) {
+                      $serenityDuration = $serenityDurations[$element.name]
+                    } else {
+                      $serenityDuration = "No disponible"
+                    }
+                
+                    #Agregar el escenario a la tabla con el enlace de video y duración de Serenity
+                    $featuresTable += "<tr><td>$($feature.name)</td><td>$($element.name)</td><td>$scenarioStatus</td><td>$scenarioDurationFormatted</td><td>$serenityDuration</td><td><a href='$videoLink'>Ver Video</a></td></tr>"
                   }
                 }
                 $featuresTable += "</table>"
+                
+                ##############################################################################
                 ##############################################################################
                 
                 $body = @"
                       <p>$greeting estimados,</p>
                       <p>Le informamos que se han completado las pruebas automatizadas para el siguiente flujo:</p>
+                
                       <p><strong>Features y escenarios ejecutados:</strong></p>
                       $featuresTable
+                
                       <p><strong>Detalles de la Ejecución:</strong></p>
                       <ul>
                       <li>Fecha y Hora de Inicio: <strong>$startTimeFormatted</strong></li>
@@ -348,6 +382,19 @@ stages:
                       <p>Gracias por tu atención.</p>
                       <p>Saludos,</p>
                 "@
+                
+                # Leer el archivo cucumber.json
+                $cucumberReportPath = "target/cucumber-reports/cucumber.json"
+                $cucumberReport = Get-Content $cucumberReportPath -Raw -Encoding UTF8 | ConvertFrom-Json
+
+                # Obtener los nombres de todos los features ejecutados
+                $featureNames = $cucumberReport | ForEach-Object { $_.name }
+
+                # Concatenar los nombres de los features en una sola cadena separados por comas
+                $featuresList = $featureNames -join ', '
+
+                # Definir el asunto del correo con los nombres de los features
+                $subject = "Resultados de Pruebas Automatizadas - Features: $featuresList"
 
                 # Convertir la contraseña a un formato seguro
                 $securePassword = ConvertTo-SecureString $smtpPassword -AsPlainText -Force
