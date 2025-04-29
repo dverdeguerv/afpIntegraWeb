@@ -15,7 +15,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
    # Then  el usuario debería ver el mensaje de confirmación "Te hemos enviado un correo para generar tu contraseña al siguiente correo:"
     And   el usuario ingresa a outlook con el correo "pruebascalidad.arqti1@sura.pe" y clave "8mbKzo0b7V"
     And   el usuario búsca el último correo con el asunto "AFP Integra - Generación de contraseña"
-#    And   el usuario hace click al enlace de Generación de contraseña
+    And   el usuario hace click al enlace de Generación de contraseña
 #    When  el usuario abre el enlace en su correo
 #    And   el usuario ingresa el usuario "pruebascalidad.arqti1@sura.pe" del correo
 #    And   el usuario hace clic en el siguiente botón
@@ -23,7 +23,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
 #    And   el usuario hace clic en el siguiente botón
 #    And   el usuario "Sí" desea recordar la sesión
 #    And   el usuario busca el correo "AFP Integra - Generación de contraseña"
-#    And   el usuario ingresa una nueva contraseña "<Nueva Contraseña>"
+    And   el usuario ingresa una nueva contraseña "<Nueva Contraseña>"
 #    And   el usuario hace clic en el siguiente
 #    Then  el usuario debería ver el mensaje de verificación "¡Estupendo!"
 #    When  el usuario selecciona el tipo de documento "<Tipo de Documento>"

@@ -154,4 +154,11 @@ public class ResetPasswordStepDefinitions {
                 SelectFirstEmail.now()
         );
     }
+
+    @And("el usuario hace click al enlace de Generación de contraseña")
+    public void elUsuarioHaceClickAlEnlaceDeGeneraciónDeContraseña() {
+        theActorInTheSpotlight().attemptsTo(ButtonShowContent.now());
+        theActorInTheSpotlight().attemptsTo(ClickLinkChoose.now());
+        theActorInTheSpotlight().attemptsTo(SwitchToTab.to(2));
+    }
 }

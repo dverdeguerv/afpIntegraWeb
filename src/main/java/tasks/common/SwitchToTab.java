@@ -1,4 +1,4 @@
-package tasks.resetPassword;
+package tasks.common;
 
 import net.serenitybdd.annotations.Step;
 import net.serenitybdd.screenplay.Actor;

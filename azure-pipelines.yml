@@ -310,13 +310,15 @@ stages:
                     #Convertir la duración total de nanosegundos a un formato legible (segundos)
                     $scenarioDurationSeconds = [math]::Round($totalScenarioDuration / 1000000000, 2)
                     $scenarioDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($scenarioDurationSeconds))
-                    
+                
                     # Sumar al total de Cucumber
                     $totalCucumberDurationSeconds += $scenarioDurationSeconds
-                    
+                
                     # Obtener la duración de Serenity para el escenario
                     if ($serenityDurations.ContainsKey($element.name)) {
                       $serenityDuration = $serenityDurations[$element.name]
+                      $serenityDurationSeconds = ([timespan]::Parse($serenityDuration)).TotalSeconds
+                      $totalSerenityDurationSeconds += $serenityDurationSeconds
                     } else {
                       $serenityDuration = "No disponible"
                     }
@@ -340,21 +342,12 @@ stages:
                 }
                 
                 # Formatear los totales en formato mm:ss
-                
-                # Obtener el tiempo total de ejecución de Serenity
-                $totalSerenityDurationFormatted = 0
-                if ($serenityData.duration) {
-                  $totalSerenityDurationSeconds = [math]::Round($serenityData.duration / 1000, 2) # Convertir milisegundos a segundos
-                  $totalSerenityDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($totalSerenityDurationSeconds))
-                } else {
-                  $totalSerenityDurationFormatted = "No disponible"
-                }
-                
+                $totalSerenityDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($totalSerenityDurationSeconds))
                 $totalCucumberDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($totalCucumberDurationSeconds))
                 
                 # Agregar la fila de totales al final de la tabla
                 $featuresTable += "<tr><td colspan='3'><b>Totales</b></td><td><b>$totalSerenityDurationFormatted</b></td><td><b>$totalCucumberDurationFormatted</b></td><td></td></tr>"
-  
+                
                 $featuresTable += "</table>"
                 
                 ##############################################################################
