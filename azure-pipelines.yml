@@ -257,8 +257,8 @@ stages:
                 
                 $sessionIndex = 0
                 
-                $featuresTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th><th>Duración</th><th>Duración (Serenity)</th><th>Video</th></tr>"
-                
+                $featuresTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th><th>Duración (Serenity)</th><th>Duración (cucumber)</th><th>Video</th></tr>"
+
                 # Leer el primer archivo JSON de Serenity en el directorio
                 $serenityJsonDirectory = "$(System.DefaultWorkingDirectory)/target/site/serenity"
                 $serenityJsonFile = Get-ChildItem -Path $serenityJsonDirectory -Filter *.json | Select-Object -First 1
@@ -328,7 +328,7 @@ stages:
                     }
                 
                     #Agregar el escenario a la tabla con el enlace de video y duración de Serenity
-                    $featuresTable += "<tr><td>$($feature.name)</td><td>$($element.name)</td><td>$scenarioStatus</td><td>$scenarioDurationFormatted</td><td>$serenityDuration</td><td><a href='$videoLink'>Ver Video</a></td></tr>"
+                    $featuresTable += "<tr><td>$($feature.name)</td><td>$($element.name)</td><td>$scenarioStatus</td><td>$serenityDuration</td><td>$scenarioDurationFormatted</td><td><a href='$videoLink'>Ver Video</a></td></tr>"
                   }
                 }
                 $featuresTable += "</table>"
