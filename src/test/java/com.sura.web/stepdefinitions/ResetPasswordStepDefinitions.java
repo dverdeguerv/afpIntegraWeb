@@ -146,10 +146,11 @@ public class ResetPasswordStepDefinitions {
     @And("el usuario búsca el último correo con el asunto {string}")
     public void elUsuarioBúscaElÚltimoCorreoConElAsunto(String asunto) {
         theActorInTheSpotlight().attemptsTo(
-                WaitFor.seconds(10),
+                WaitFor.seconds(5),
                 ClickElement.on(OutlookPage.TXT_SEARCH,false),
                 EnterText.into(OutlookPage.TXT_SEARCH,asunto),
                 ClickElement.on(OutlookPage.BTN_SEARCH,false),
+                WaitFor.seconds(2),
                 SelectFirstEmail.now()
         );
     }

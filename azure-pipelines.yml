@@ -317,8 +317,6 @@ stages:
                     # Obtener la duración de Serenity para el escenario
                     if ($serenityDurations.ContainsKey($element.name)) {
                       $serenityDuration = $serenityDurations[$element.name]
-                      $serenityDurationSeconds = ([timespan]::Parse($serenityDuration)).TotalSeconds
-                      $totalSerenityDurationSeconds += $serenityDurationSeconds
                     } else {
                       $serenityDuration = "No disponible"
                     }
@@ -342,7 +340,16 @@ stages:
                 }
                 
                 # Formatear los totales en formato mm:ss
-                $totalSerenityDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($totalSerenityDurationSeconds))
+                
+                # Obtener el tiempo total de ejecución de Serenity
+                $totalSerenityDurationFormatted = 0
+                if ($serenityData.duration) {
+                  $totalSerenityDurationSeconds = [math]::Round($serenityData.duration / 1000, 2) # Convertir milisegundos a segundos
+                  $totalSerenityDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($totalSerenityDurationSeconds))
+                } else {
+                  $totalSerenityDurationFormatted = "No disponible"
+                }
+                
                 $totalCucumberDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($totalCucumberDurationSeconds))
                 
                 # Agregar la fila de totales al final de la tabla
