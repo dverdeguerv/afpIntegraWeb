@@ -2,16 +2,19 @@ package com.sura.web.stepdefinitions;
 
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import net.serenitybdd.screenplay.waits.WaitUntil;
 import questions.ElementVisible;
 import tasks.common.ClickElement;
+import tasks.common.ClickElementJs;
 import tasks.common.EnterText;
+import tasks.common.WaitFor;
 import tasks.voluntaryContributions.SelectOriginOfMoney;
-import ui.DashboardPage;
-import ui.VoluntaryContributionsPage;
-import ui.WithdrawVoluntaryContributionsPage;
+import ui.*;
 
 import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
 import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
+import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isVisible;
 import static org.hamcrest.Matchers.is;
 
 public class VoluntaryContributionsStepDefinitions {
@@ -26,9 +29,16 @@ public class VoluntaryContributionsStepDefinitions {
 
     @And("el usuario hace clic a Empecemos")
     public void elUsuarioHaceClicAEmpecemos() {
-        theActorInTheSpotlight().attemptsTo(ClickElement.on(
-                VoluntaryContributionsPage.LETS_BEGIN_BUTTON,
-                false));
+     //   theActorInTheSpotlight().attemptsTo(ClickElement.on(
+      //          VoluntaryContributionsPage.LETS_BEGIN_BUTTON,
+      //          false));
+        theActorInTheSpotlight().attemptsTo(
+                WaitUntil.the(VoluntaryContributionsPage.LETS_BEGIN_BUTTON, isVisible())
+                        .forNoMoreThan(30).seconds(), // Espera dinámica de hasta 15 segundos
+                ClickElement.on(VoluntaryContributionsPage.LETS_BEGIN_BUTTON, false)
+        );
+
+
     }
 
     @And("el usuario selecciona Abrir Una Cuenta {string}")
@@ -163,5 +173,18 @@ public class VoluntaryContributionsStepDefinitions {
         if (mas_informacion.trim().equalsIgnoreCase("SI")){
             theActorInTheSpotlight().attemptsTo(ClickElement.on(VoluntaryContributionsPage.MORE_INFO_CHECK,false));
         }
+    }
+
+    @When("el usuario hace la búsqueda de Abrir una cuenta de Aportes Aporte Voluntarios")
+    public void elUsuarioHaceLaBúsquedaDeAbrirUnaCuentaDeAportesAporteVoluntarios() {
+        theActorInTheSpotlight().attemptsTo(WaitFor.seconds(3));
+        theActorInTheSpotlight().attemptsTo(ClickElementJs.on(HomePage.BUSQUEDA_ABRIR_CUENTA));
+    }
+
+    @And("el usuario hace clic en la opción Abrir una cuenta de Aportes Aporte Voluntarios")
+    public void elUsuarioHaceClicEnLaOpciónAbrirUnaCuentaDeAportesAporteVoluntarios() {
+        theActorInTheSpotlight().attemptsTo(WaitFor.seconds(3));
+        theActorInTheSpotlight().attemptsTo(ClickElementJs.on(HomePage.BUTTON_ABRIR_CUENTA));
+
     }
 }

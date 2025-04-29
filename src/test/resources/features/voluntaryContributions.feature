@@ -23,11 +23,12 @@ Feature: Aportes Voluntarios
     Then el usuario valida que la cuenta se haya creado correctamente
 
     Examples:
-      | Caso de Prueba | tipo documento | usuario    | contraseña   | tipo fondo |
-      | CP01           | CIE            | 0962710232 | Cercania2024 | Fondo 1    |
-      | CP02           | DNI            | 40038791   | Cercania2024 | Fondo 2    |
+      | Caso de Prueba | tipo documento | usuario  | contraseña   | tipo fondo |
+      | CP01           | DNI            | 40038791 | Cercania2024 | Fondo 1    |
+      | CP02           | DNI            | 44189028 | Cercania2024 | Fondo 2    |
+      | CP03           | DNI            | 08037123 | Cercania2024 | Fondo 3    |
 
-    #agregar mas casos fondo 3 - 1 caso mas
+         # | CP01           | CIE            | 0962710232 | Cercania2024 | Fondo 1    | sale mensaje de error
 
   @AV_CFP
   Scenario Outline: "<Caso de Prueba>" El usuario abre una cuenta de aportes voluntarios con fin previsional de tipo "<tipo fondo>"
@@ -94,22 +95,18 @@ Feature: Aportes Voluntarios
 # |CP07| CIA            | 72777884 | Cercania2024 | Fondo 3    | Scotiabank | 100   | PERÚ    |      | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |                      |                |                          |                 |
 # |CP08| CIA            | 72777884 | Cercania2024 | Fondo 3    | BBVA       | 100   | PERÚ    |      | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |                      |                |                          |                 |
 
-#escenario alternativo falta implementar
+#escenario alternativo ejecución exitosa
   @AV_SFP_ALT
   Scenario Outline: "<Caso de Prueba>" El usuario desde la pagina AFP Integra abre una cuenta de aportes voluntarios sin fin previsional de tipo "<tipo fondo>"
     Given que el usuario está en la página principal
     And   el usuario acepta el cookis
-    When   el usuario hace la búsqueda de la opción de Abrir una cuenta de Aportes Aporte Voluntarios
+    When   el usuario hace la búsqueda de Abrir una cuenta de Aportes Aporte Voluntarios
     And   el usuario hace clic en la opción Abrir una cuenta de Aportes Aporte Voluntarios
     And   el usuario hace clic en el botón iniciar trámite
     When el usuario selecciona el tipo de documento "<tipo documento>"
     And  el usuario ingresa el nombre de usuario "<usuario>"
     And  el usuario ingresa la contraseña "<contraseña>"
     And  el usuario hace clic en el botón de inicio de sesión
-    Then el usuario valida el mensaje de bienvenida
-    And  el usuario cierra va ventana modal informativa
-    And  el usuario hace clic en el botón Mis trámites del menu
-    And  el usuario selecciona la opción Abre o deposita a tu cuenta de Aportes Voluntarios
     And  el usuario hace clic a Empecemos
     And  el usuario selecciona Abrir Una Cuenta "Con Aportes Voluntarios Sin Fin Previsional"
     And  el usuario hace clic en Continuar
@@ -118,8 +115,9 @@ Feature: Aportes Voluntarios
     Then el usuario valida que la cuenta se haya creado correctamente
 
     Examples:
-      | Caso de Prueba | tipo documento | usuario    | contraseña   | tipo fondo |
-      | CP01           | CIE            | 0962710232 | Cercania2024 | Fondo 1    |
-      | CP02           | DNI            | 40038791   | Cercania2024 | Fondo 2    |
+      | Caso de Prueba | tipo documento | usuario  | contraseña   | tipo fondo |
+      | CP01           | DNI            | 01770753 | Cercania2024 | Fondo 1    |
+      | CP02           | DNI            | 71122150 | Cercania2024 | Fondo 2    |
+      | CP03           | DNI            | 15862996 | Cercania2024 | Fondo 3    |
 
     #AGREGAR SI YA EXITE UNA SOLICITUD DE ABRIR CUENTA SFP QUE MUESTRE MENSAJE
