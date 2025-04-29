@@ -257,6 +257,10 @@ stages:
                 
                 $sessionIndex = 0
                 
+                # Inicializar acumuladores para los totales
+                $totalSerenityDurationSeconds = 0
+                $totalCucumberDurationSeconds = 0
+                
                 $featuresTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th><th>Duración (Serenity)</th><th>Duración (cucumber)</th><th>Video</th></tr>"
 
                 # Leer el primer archivo JSON de Serenity en el directorio
@@ -306,6 +310,18 @@ stages:
                     #Convertir la duración total de nanosegundos a un formato legible (segundos)
                     $scenarioDurationSeconds = [math]::Round($totalScenarioDuration / 1000000000, 2)
                     $scenarioDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($scenarioDurationSeconds))
+                    
+                    # Sumar al total de Cucumber
+                    $totalCucumberDurationSeconds += $scenarioDurationSeconds
+                    
+                    # Obtener la duración de Serenity para el escenario
+                    if ($serenityDurations.ContainsKey($element.name)) {
+                      $serenityDuration = $serenityDurations[$element.name]
+                      $serenityDurationSeconds = ([timespan]::Parse($serenityDuration)).TotalSeconds
+                      $totalSerenityDurationSeconds += $serenityDurationSeconds
+                    } else {
+                      $serenityDuration = "No disponible"
+                    }
                 
                     #Obtener el enlace de video correspondiente
                     $videoLink = ""
@@ -320,17 +336,18 @@ stages:
                       $videoLink = "No disponible"
                     }
                 
-                    # Obtener la duración de Serenity para el escenario
-                    if ($serenityDurations.ContainsKey($element.name)) {
-                      $serenityDuration = $serenityDurations[$element.name]
-                    } else {
-                      $serenityDuration = "No disponible"
-                    }
-                
                     #Agregar el escenario a la tabla con el enlace de video y duración de Serenity
                     $featuresTable += "<tr><td>$($feature.name)</td><td>$($element.name)</td><td>$scenarioStatus</td><td>$serenityDuration</td><td>$scenarioDurationFormatted</td><td><a href='$videoLink'>Ver Video</a></td></tr>"
                   }
                 }
+                
+                # Formatear los totales en formato mm:ss
+                $totalSerenityDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($totalSerenityDurationSeconds))
+                $totalCucumberDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($totalCucumberDurationSeconds))
+                
+                # Agregar la fila de totales al final de la tabla
+                $featuresTable += "<tr><td colspan='3'><b>Totales</b></td><td><b>$totalSerenityDurationFormatted</b></td><td><b>$totalCucumberDurationFormatted</b></td><td></td></tr>"
+  
                 $featuresTable += "</table>"
                 
                 ##############################################################################
