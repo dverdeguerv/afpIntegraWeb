@@ -7,12 +7,12 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
   @esc01resetPassword @happy
   Scenario Outline: "<Caso de prueba>" El usuario con tipo de documento "<Tipo de Documento>" cambia la contraseña y valida el inicio de sesión
     Given que el usuario está en la página de inicio de sesión
-   # When  el usuario selecciona la opción de ¿Olvidaste tu contraseña?
-   # And   el usuario selecciona el tipo de documento "<Tipo de Documento>"
-   # And   el usuario ingresa el nombre de usuario "<Usuario>"
-   # And   el usuario hace clic en el siguiente botón
-   # And   el usuario hace click en el boton "Enviar correo"
-   # Then  el usuario debería ver el mensaje de confirmación "Te hemos enviado un correo para generar tu contraseña al siguiente correo:"
+    When  el usuario selecciona la opción de ¿Olvidaste tu contraseña?
+    And   el usuario selecciona el tipo de documento "<Tipo de Documento>"
+    And   el usuario ingresa el nombre de usuario "<Usuario>"
+    And   el usuario hace clic en el siguiente botón
+    And   el usuario hace click en el boton "Enviar correo"
+    Then  el usuario debería ver el mensaje de confirmación "Te hemos enviado un correo para generar tu contraseña al siguiente correo:"
     And   el usuario ingresa a outlook con el correo "pruebascalidad.arqti1@sura.pe" y clave "8mbKzo0b7V"
     And   el usuario búsca el último correo con el asunto "AFP Integra - Generación de contraseña"
     And   el usuario hace click al enlace de Generación de contraseña
@@ -23,19 +23,21 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
 #    And   el usuario hace clic en el siguiente botón
 #    And   el usuario "Sí" desea recordar la sesión
 #    And   el usuario busca el correo "AFP Integra - Generación de contraseña"
+    And   el usuario cierra el mensaje informativo
     And   el usuario ingresa una nueva contraseña "<Nueva Contraseña>"
-#    And   el usuario hace clic en el siguiente
-#    Then  el usuario debería ver el mensaje de verificación "¡Estupendo!"
-#    When  el usuario selecciona el tipo de documento "<Tipo de Documento>"
-#    And   el usuario ingresa el nombre de usuario "<Usuario>"
-#    And   el usuario ingresa la contraseña "<Nueva Contraseña>"
-#    And   el usuario hace clic en el botón de inicio de sesión
-#    Then  el usuario valida el mensaje de bienvenida
+    And   el usuario hace clic en el siguiente
+    Then  el usuario debería ver el mensaje de verificación "¡Estupendo!"
+    When  el usuario abre la página de inicio de sesión para probar el cambio de contraseña
+    And   el usuario selecciona el tipo de documento "<Tipo de Documento>"
+    And   el usuario ingresa el nombre de usuario "<Usuario>"
+    And   el usuario ingresa la contraseña "<Nueva Contraseña>"
+    And   el usuario hace clic en el botón de inicio de sesión
+    Then  el usuario valida el mensaje de bienvenida
 
     Examples:
       | Caso de prueba | Tipo de Documento | Usuario  | Nueva Contraseña |
-      | CP01           | DNI               | 00797231 | Cercania2024     |
-   #   | CP02           | CE                | 001108718  | Cercania2024   |
+   #   | CP01           | DNI               | 00797231 | Cercania2024     |
+      | CP02           | CE                | 001108718  | Cercania2024   |
 #      | CP03           | PAS               | D588394    | Cercania2024   |
 #      | CP04           | PTP               | 85808405   | Cercania2024   |
     #  | CP05           | CRE               | 09783628   | Cercania2024     |

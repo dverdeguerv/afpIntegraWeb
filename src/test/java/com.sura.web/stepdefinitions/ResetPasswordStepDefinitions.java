@@ -12,6 +12,8 @@ import tasks.resetPassword.*;
 import ui.LoginOutlookPage;
 import ui.OutlookPage;
 import ui.ResetPasswordPage;
+import ui.WithdrawVoluntaryContributionsPage;
+
 import static org.hamcrest.Matchers.is;
 import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
 import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
@@ -82,16 +84,20 @@ public class ResetPasswordStepDefinitions {
 
     @Then("el usuario debería ver el mensaje de verificación {string}")
     public void elUsuarioDeberíaVerElMensajeDeVerificación(String messageVerificationEmail) {
+
+        theActorInTheSpotlight().should(seeThat(ElementVisible.isVisible(
+                ResetPasswordPage.LABEL_GREAT), is(true)));
+
         // Get the message
-        String message = ResetPasswordQuestions.ValidateMessageConfirmationEmail().answeredBy(theActorInTheSpotlight());
+      //  String message = ResetPasswordQuestions.ValidateMessageConfirmationEmail().answeredBy(theActorInTheSpotlight());
 
         // Print the message to the console
-        System.out.println("Confirmation Email Message: " + message);
+    //    System.out.println("Confirmation Email Message: " + message);
 
         // Store the message in a variable
-        String confirmationMessage = message;
-        theActorInTheSpotlight().should(seeThat(ResetPasswordQuestions.ValidateMessageConfirmationEmail(), containsString(messageVerificationEmail)));
-        theActorInTheSpotlight().attemptsTo(new ButtonUnderStood());
+     //   String confirmationMessage = message;
+     //   theActorInTheSpotlight().should(seeThat(ResetPasswordQuestions.ValidateMessageConfirmationEmail(), containsString(messageVerificationEmail)));
+    //    theActorInTheSpotlight().attemptsTo(new ButtonUnderStood());
     }
 
     @And("el usuario hace clic en el siguiente")
@@ -132,7 +138,7 @@ public class ResetPasswordStepDefinitions {
                 ClickElement.on(LoginOutlookPage.INP_EMAIL_USER,false),
                 EnterText.into(LoginOutlookPage.INP_EMAIL_USER,correo),
                 ClickElement.on(LoginOutlookPage.NEXT_BUTTON,false),
-                WaitFor.seconds(2),
+                WaitFor.seconds(5),
                 ClickElement.on(LoginOutlookPage.INP_PASSWORD_USER,false),
                 EnterText.into(LoginOutlookPage.INP_PASSWORD_USER,clave),
                 ClickElement.on(LoginOutlookPage.NEXT_BUTTON,false),
@@ -157,8 +163,29 @@ public class ResetPasswordStepDefinitions {
 
     @And("el usuario hace click al enlace de Generación de contraseña")
     public void elUsuarioHaceClickAlEnlaceDeGeneraciónDeContraseña() {
-        theActorInTheSpotlight().attemptsTo(ButtonShowContent.now());
-        theActorInTheSpotlight().attemptsTo(ClickLinkChoose.now());
-        theActorInTheSpotlight().attemptsTo(SwitchToTab.to(2));
+
+        theActorInTheSpotlight().attemptsTo(
+                ButtonShowContent.now(),
+                ClickLinkChoose.now(),
+                WaitFor.seconds(5),
+                SwitchToTab.to(2)
+        );
+    }
+
+    @And("el usuario cierra el mensaje informativo")
+    public void elUsuarioCierraElMensajeInformativo() {
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(ResetPasswordPage.OK_BUTTON,false));
+    }
+
+    @When("el usuario abre la página de inicio de sesión para probar el cambio de contraseña")
+    public void elUsuarioAbreLaPáginaDeInicioDeSesiónParaProbarElCambioDeContraseña() {
+
+        String loginurl = EnvironmentSpecificConfiguration.from(SystemEnvironmentVariables.createEnvironmentVariables())
+                .getProperty("environments.default.login.url");
+
+        theActorInTheSpotlight().attemptsTo(
+                OpenNewTab.now(),
+                NavigateToUrl.to(loginurl)
+        );
     }
 }

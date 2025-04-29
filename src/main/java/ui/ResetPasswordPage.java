@@ -42,5 +42,7 @@ public class ResetPasswordPage {
     public static final Target BUTTON_CAMBIARCONTRASEÑA = Target.the("clic en botón cambiar contraseña")
             .locatedBy("//div[text()='Cambiar contraseña']/parent::button");
 
+    public static final Target LABEL_GREAT = Target.the("great message")
+            .locatedBy("//span[text()='¡Estupendo!']");
 }
 

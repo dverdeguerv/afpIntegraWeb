@@ -24,7 +24,7 @@ public class LoginStepDefinitions {
         theActorCalled("user").wasAbleTo(OpenUrl.loginAFP());
     }
 
-    @When("el usuario selecciona el tipo de documento {string}")
+    @And("el usuario selecciona el tipo de documento {string}")
     public void elUsuarioSeleccionaElTipoDeDocumento(String typeDocument) {
         theActorInTheSpotlight().attemptsTo(SelectDocumentType.withData(typeDocument));
     }
