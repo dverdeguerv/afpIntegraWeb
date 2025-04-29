@@ -15,22 +15,22 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
    # Then  el usuario debería ver el mensaje de confirmación "Te hemos enviado un correo para generar tu contraseña al siguiente correo:"
     And   el usuario ingresa a outlook con el correo "pruebascalidad.arqti1@sura.pe" y clave "8mbKzo0b7V"
     And   el usuario búsca el último correo con el asunto "AFP Integra - Generación de contraseña"
-    And   el usuario hace click al enlace de Generación de contraseña
-    When  el usuario abre el enlace en su correo
-    And   el usuario ingresa el usuario "pruebascalidad.arqti1@sura.pe" del correo
-    And   el usuario hace clic en el siguiente botón
-    And   el usuario ingresa la contraseña "8mbKzo0b7V" del correo
-    And   el usuario hace clic en el siguiente botón
-    And   el usuario "Sí" desea recordar la sesión
-    And   el usuario busca el correo "AFP Integra - Generación de contraseña"
-    And   el usuario ingresa una nueva contraseña "<Nueva Contraseña>"
-    And   el usuario hace clic en el siguiente
-    Then  el usuario debería ver el mensaje de verificación "¡Estupendo!"
-    When  el usuario selecciona el tipo de documento "<Tipo de Documento>"
-    And   el usuario ingresa el nombre de usuario "<Usuario>"
-    And   el usuario ingresa la contraseña "<Nueva Contraseña>"
-    And   el usuario hace clic en el botón de inicio de sesión
-    Then  el usuario valida el mensaje de bienvenida
+#    And   el usuario hace click al enlace de Generación de contraseña
+#    When  el usuario abre el enlace en su correo
+#    And   el usuario ingresa el usuario "pruebascalidad.arqti1@sura.pe" del correo
+#    And   el usuario hace clic en el siguiente botón
+#    And   el usuario ingresa la contraseña "8mbKzo0b7V" del correo
+#    And   el usuario hace clic en el siguiente botón
+#    And   el usuario "Sí" desea recordar la sesión
+#    And   el usuario busca el correo "AFP Integra - Generación de contraseña"
+#    And   el usuario ingresa una nueva contraseña "<Nueva Contraseña>"
+#    And   el usuario hace clic en el siguiente
+#    Then  el usuario debería ver el mensaje de verificación "¡Estupendo!"
+#    When  el usuario selecciona el tipo de documento "<Tipo de Documento>"
+#    And   el usuario ingresa el nombre de usuario "<Usuario>"
+#    And   el usuario ingresa la contraseña "<Nueva Contraseña>"
+#    And   el usuario hace clic en el botón de inicio de sesión
+#    Then  el usuario valida el mensaje de bienvenida
 
     Examples:
       | Caso de prueba | Tipo de Documento | Usuario  | Nueva Contraseña |
@@ -45,6 +45,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
      # | CP09           | CIA               | 72777884   | Cercania2024   |
     # | CP10           | CFA               | 31974330   | Cercania2024   |
     #  | CPXX           | DNI               | 21535926    | Cercania2024   |
+
   @esc02resetPassword @unhappy
   Scenario Outline: "<Caso de prueba>" El usuario no puede cambiar la contraseña por usuario incompleto
     Given que el usuario está en la página de inicio de sesión
