@@ -34,8 +34,7 @@ public class ChangeFundPage {
 
     public static final Target BUTTON_CAMBIAR_FONDO = Target.the("Botón cambiar fondo")
             .locatedBy("(//div[text()='Cambiar tu Tipo de Fondo'])[1]");
-    //(//div[@class='CardComponent_c_card__icon_container__yPujY'])[24]//*[@class='FormalitiesHomeSection_s_formalities_home__modal_icon__6GyAH']
-//(//*[local-name()='svg' and contains(@class, 'FormalitiesHomeSection')])[24]
+
     public static final Target BUTTON_INICIAR_TRAMITE = Target.the("Botón iniciar trámite")
             .locatedBy("//div[contains(text(),'Iniciar trámite')]/parent::a");
 

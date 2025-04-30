@@ -60,7 +60,7 @@ Feature: Cambio de Fondos
   # EL FONDO SE VISUALIZA EN EL DASHBOARD
   # usuario
 
-#escenario alternativo falta implementar (cambio tipo de fondo esta bloqueado para pruebas)
+#escenario alternativo falta implementar (cambio tipo de fondo esta bloqueado en boton si empecemos)
   @changeFund_esc03
   Scenario Outline: "<Caso de Prueba>" El usuario realiza un cambio de su fondo de pensiones desde la página principal con exito
     Given que el usuario está en la página principal
@@ -71,6 +71,9 @@ Feature: Cambio de Fondos
     And   el usuario ingresa el nombre de usuario "<usuario>"
     And   el usuario ingresa la contraseña "<contraseña>"
     And   el usuario hace clic en el botón de inicio de sesión
+
+
+
     And   el usuario cierra va ventana modal informativa
     Then  el usuario valida el mensaje de bienvenida
     And   el usuario hace clic en el botón Mis trámites del menu
