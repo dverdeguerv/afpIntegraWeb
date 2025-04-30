@@ -28,7 +28,7 @@ Feature: Aportes Voluntarios
       | CP02           | DNI            | 44189028 | Cercania2024 | Fondo 2    |
       | CP03           | DNI            | 08037123 | Cercania2024 | Fondo 3    |
 
-         # | CP01           | CIE            | 0962710232 | Cercania2024 | Fondo 1    | sale mensaje de error
+         # | CP01           | CIE            | 0962710232 | Cercania2024 | Fondo 1    | sale mensaje error
 
   @AV_CFP
   Scenario Outline: "<Caso de Prueba>" El usuario abre una cuenta de aportes voluntarios con fin previsional de tipo "<tipo fondo>"
