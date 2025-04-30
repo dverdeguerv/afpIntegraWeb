@@ -41,40 +41,9 @@ public class ResetPasswordStepDefinitions {
         theActorInTheSpotlight().should(seeThat(ResetPasswordQuestions.ValidateMessageConfirmation(), containsString(message.trim())));
     }
 
-    @When("el usuario abre el enlace en su correo")
-    public void elUsuarioAbreElEnlaceEnSuCorreo() {
-        theActorInTheSpotlight().wasAbleTo(OpenUrlOutlook.loginOutlook());
-    }
-
-    @And("el usuario ingresa el usuario {string} del correo")
-    public void elUsuarioIngresaElUsuarioDelCorreo(String userEmail) {
-        theActorInTheSpotlight().attemptsTo(InputUserEmail.withData(userEmail));
-    }
-
     @And("el usuario hace clic en el siguiente botón")
     public void elUsuarioHaceClicEnElSiguienteBotón() {
         theActorInTheSpotlight().attemptsTo(new ButtonNext());
-    }
-
-    @And("el usuario ingresa la contraseña {string} del correo")
-    public void elUsuarioIngresaLaContraseñaDelCorreo(String passwordEmail) {
-        theActorInTheSpotlight().attemptsTo(InputPasswordEmail.withData(passwordEmail));
-    }
-
-    @And("el usuario {string} desea recordar la sesión")
-    public void elUsuarioDeseaRecordarLaSesión(String opcion) {
-        theActorInTheSpotlight().attemptsTo(ButtonYesNotSession.withData(opcion));
-    }
-
-    @And("el usuario busca el correo {string}")
-    public void elUsuarioBuscaElCorreo(String titleEmail) {
-        theActorInTheSpotlight().attemptsTo(InputSearchEmail.withData(titleEmail));
-       // theActorInTheSpotlight().attemptsTo(new ButtonSearch());
-        theActorInTheSpotlight().attemptsTo(new SelectFirstEmail());
-        theActorInTheSpotlight().attemptsTo(ButtonShowContent.now());
-        theActorInTheSpotlight().attemptsTo(ClickLinkChoose.now());
-        theActorInTheSpotlight().attemptsTo(SwitchToTab.to(2));
-        theActorInTheSpotlight().attemptsTo(new ButtonOk());
     }
 
     @And("el usuario ingresa una nueva contraseña {string}")
@@ -104,10 +73,6 @@ public class ResetPasswordStepDefinitions {
     public void elUsuarioHaceClicEnElSiguiente() {
         theActorInTheSpotlight().attemptsTo(new ButtonContinue());
     }
-
-
-
-
 
     @Then("el usuario debería ver el mensaje de Superaste el número de intentos")
     public void elUsuarioDeberíaVerElMensajeDeSuperasteElNúmeroDeIntentos() {
