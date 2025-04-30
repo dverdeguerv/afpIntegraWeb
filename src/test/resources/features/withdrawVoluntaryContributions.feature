@@ -1,10 +1,10 @@
-@wyvc
+@RetiroAportesVoluntarios
 Feature: Retiro de Aportes Voluntarios
   Como usuario afiliado
   Quiero realizar el retiro de mis aportes voluntarios de manera segura y eficiente
   Para poder disponer de mis fondos según lo requiera.
 
-  @wyvc_esc01 @happy
+  @Escenario1 @RetiroParcial @happy
   Scenario Outline: "<Caso de Prueba>" El usuario realiza un retiro de aportes voluntarios parcial seleccionando banco "<banco>" y tipo "<tipo de cuenta>"
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona el tipo de documento "<tipo documento>"
@@ -50,7 +50,7 @@ Feature: Retiro de Aportes Voluntarios
       | CP15           | DNI            | 32956445 | Cercania2024 | 10.1    | SCOTIABANK | Cuenta Corriente Soles | 010-0160000              |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
       | CP16           | DNI            | 16002553 | Cercania2024 | 2487.87 | SCOTIABANK | Cuenta Corriente Soles | 010-0160000              |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
 
-  @wyvc_esc02 @happy
+  @Escenario2 @RetiroTotal @happy
   Scenario Outline: "<Caso de Prueba>" El usuario realiza un retiro de aportes voluntarios total seleccionando banco "<banco>" y tipo "<tipo de cuenta>"
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona el tipo de documento "<tipo documento>"
@@ -87,7 +87,7 @@ Feature: Retiro de Aportes Voluntarios
       | CP23           | DNI            | 40337251 | Cercania2024 | SCOTIABANK | Ahorro Soles           | 010-0160000              |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
       | CP24           | DNI            | 42821897 | Cercania2024 | SCOTIABANK | Cuenta Corriente Soles | 010-0160000              |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
 
-  @wyvc_esc03 @unhappy
+  @Escenario3 @MontoMayor @unhappy
   Scenario Outline: "<Caso de Prueba>" El usuario intenta retirar un monto mayor a lo permitido
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona el tipo de documento "<tipo documento>"
@@ -107,7 +107,7 @@ Feature: Retiro de Aportes Voluntarios
       | Caso de Prueba | tipo documento | usuario  | contraseña   | monto    |
       | CP25           | DNI            | 06540138 | Cercania2024 | 99999999 |
 
-  @wyvc_esc04 @unhappy
+  @Escenario4 @MontoMenor @unhappy
   Scenario Outline: "<Caso de Prueba>" El usuario intenta retirar un monto menor a lo permitido
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona el tipo de documento "<tipo documento>"
@@ -127,7 +127,7 @@ Feature: Retiro de Aportes Voluntarios
       | Caso de Prueba | tipo documento | usuario  | contraseña   | monto |
       | CP26           | DNI            | 06540138 | Cercania2024 | 9.99  |
 
-  @wyvc_esc05 @unhappy
+  @Escenario5 @CuentaInvalida @unhappy
   Scenario Outline: "<Caso de Prueba>" El usuario ingresa el banco "<banco>" y tipo "<tipo de cuenta>" con un número de cuenta no válido
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona el tipo de documento "<tipo documento>"
@@ -157,7 +157,7 @@ Feature: Retiro de Aportes Voluntarios
       | CP33           | DNI            | 06540138 | Cercania2024 | SCOTIABANK | Ahorro Soles           | 000000000          |                     |
       | CP34           | DNI            | 06540138 | Cercania2024 | SCOTIABANK | Cuenta Corriente Soles | 000000000          |                     |
 
-  @wyvc_esc06 @unhappy
+  @Escenario6 @CodigoIncorrecto @unhappy
   Scenario Outline: "<Caso de Prueba>" El usuario ingresa el banco "<banco>" y tipo "<tipo de cuenta>" con un código de seguridad incorrecto
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona el tipo de documento "<tipo documento>"
@@ -193,7 +193,7 @@ Feature: Retiro de Aportes Voluntarios
       | CP41           | DNI            | 40770739 | Cercania2024 | 100   | SCOTIABANK | Ahorro Soles           | 010-0160000              |                         |
       | CP42           | DNI            | 40770739 | Cercania2024 | 100   | SCOTIABANK | Cuenta Corriente Soles | 010-0160000              |                         |
 
-  @wyvc_esc07 @unhappy
+  @Escenario7 @RetiroSinSaldo @unhappy
   Scenario Outline: "<Caso de Prueba>" El usuario intenta retirar sin saldo mínimo
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona el tipo de documento "<tipo documento>"
@@ -210,3 +210,4 @@ Feature: Retiro de Aportes Voluntarios
     Examples:
       | Caso de Prueba | tipo documento | usuario  | contraseña   |
       | CP43           | DNI            | 23253853 | Cercania2024 |
+
