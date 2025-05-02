@@ -11,6 +11,10 @@ import net.serenitybdd.screenplay.matchers.WebElementStateMatchers;
 import net.serenitybdd.screenplay.waits.WaitUntil;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
+import tasks.common.ClickElement;
+import tasks.common.EnterText;
+import tasks.common.WaitFor;
+import tasks.resetPassword.SelectFirstEmail;
 import ui.LoginOutlookPage;
 import ui.OutlookPage;
 
@@ -32,7 +36,7 @@ public class SearchSecurityCode implements Task {
 
     @Override
     public <T extends Actor> void performAs(T actor) {
-
+/*
         actor.attemptsTo(
                 Task.where("{0} inicia sesión en Outlook",
                         // Desplazarse al botón
@@ -48,13 +52,24 @@ public class SearchSecurityCode implements Task {
         actor.attemptsTo(
                 Task.where("{0} ingresa el texto de búsqueda y espera a que cargue la página",
                         Enter.theValue(asunto).into(TXT_SEARCH).thenHit(Keys.ENTER),
+                        WaitFor.seconds(5),
                         WaitUntil.the(SELECT_FIRST_EMAIL_1, isVisible()).forNoMoreThan(10).seconds()
                 )
         );
-
-
-        // Esperar a que aparezcan los resultados y seleccionar el último correo
+*/
         actor.attemptsTo(
+                WaitFor.seconds(5),
+                ClickElement.on(OutlookPage.TXT_SEARCH,false),
+                EnterText.into(OutlookPage.TXT_SEARCH,asunto),
+                ClickElement.on(OutlookPage.BTN_SEARCH,false),
+                WaitFor.seconds(2),
+                SelectFirstEmail.now()
+        );
+
+
+                // Esperar a que aparezcan los resultados y seleccionar el último correo
+        actor.attemptsTo(
+                WaitFor.seconds(5),
                 Task.where("{0} selecciona el último correo",
                         Check.whether(WebElementStateMatchers.isVisible().matches(SELECT_FIRST_EMAIL_1.resolveFor(actor)))
                                 .andIfSo(Click.on(SELECT_FIRST_EMAIL_1))
@@ -67,6 +82,7 @@ public class SearchSecurityCode implements Task {
         );
 
         actor.attemptsTo(
+                WaitFor.seconds(5),
                 WaitUntil.the(WIDE_CONTENT, isVisible()).forNoMoreThan(30).seconds(),
                 Scroll.to(WIDE_CONTENT)
         );
@@ -74,6 +90,7 @@ public class SearchSecurityCode implements Task {
         actor.attemptsTo(
 
                 // Esperar hasta que el elemento sea visible
+                WaitFor.seconds(5),
                 WaitUntil.the(LBL_SECURITY_CODE, isVisible()).forNoMoreThan(30).seconds(),
                 // Desplazarse al elemento LBL_SECURITY_CODE
                 Scroll.to(LBL_SECURITY_CODE)

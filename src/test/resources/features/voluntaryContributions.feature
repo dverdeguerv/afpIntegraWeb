@@ -81,7 +81,7 @@ Feature: Aportes Voluntarios
 
     #AGREGAR SI YA EXITE UNA SOLICITUD DE ABRIR CUENTA SFP QUE MUESTRE MENSAJE
 
-  @Escenario3 @SinFinPrevisional @Deposito
+  @Escenario4 @SinFinPrevisional @Deposito
   Scenario Outline: "<Caso de Prueba>" El usuario abre una cuenta de aportes voluntarios SFP de tipo "<tipo fondo>" y realiza un deposito único con la entidad bancaria "<banco>"
     Given que el usuario está en la página de inicio de sesión
     When el usuario selecciona el tipo de documento "<tipo documento>"

@@ -4,16 +4,20 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import model.Bank;
+import net.serenitybdd.model.environment.EnvironmentSpecificConfiguration;
+import net.thucydides.model.environment.SystemEnvironmentVariables;
 import questions.ElementVisible;
 import tasks.changeFund.EnterSecurityCodeInFields;
-import tasks.common.ClickElement;
-import tasks.common.EnterText;
+import tasks.common.*;
 import tasks.dashboard.MyProceduresOptions;
 import tasks.outlook.LoginOutlook;
 import tasks.outlook.SearchSecurityCode;
+import tasks.resetPassword.SelectFirstEmail;
 import tasks.withdrawVoluntaryContributions.ButtonEntendido;
 import tasks.withdrawVoluntaryContributions.InputAmountWithdraw;
 import tasks.withdrawVoluntaryContributions.SelectWithdrawType;
+import ui.LoginOutlookPage;
+import ui.OutlookPage;
 import ui.WithdrawVoluntaryContributionsPage;
 
 import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
@@ -29,6 +33,7 @@ public class WithdrawVoluntaryContributionsStepDefinitions {
 
     @And("el usuario selecciona el tipo de retiro {string}")
     public void elUsuarioSeleccionaElTipoDeRetiro(String tipo_retiro) {
+        theActorInTheSpotlight().attemptsTo(WaitFor.seconds(20));
         theActorInTheSpotlight().attemptsTo(SelectWithdrawType.click(tipo_retiro));
     }
 
@@ -87,13 +92,43 @@ public class WithdrawVoluntaryContributionsStepDefinitions {
     }
 
     @And("el usuario ingresa a outlook con su correo: {string} y clave: {string}")
-    public void elUsuarioIngresaAOutlookConSuCorreoYClave(String usuario, String clave) {
-        theActorInTheSpotlight().attemptsTo(LoginOutlook.login(usuario,clave));
+    public void elUsuarioIngresaAOutlookConSuCorreoYClave(String correo, String clave) {
+       // theActorInTheSpotlight().attemptsTo(LoginOutlook.login(correo,clave));
+
+        String outlookUrl = EnvironmentSpecificConfiguration.from(SystemEnvironmentVariables.createEnvironmentVariables())
+                .getProperty("environments.default.outlook.url");
+
+        theActorInTheSpotlight().attemptsTo(
+                OpenNewTab.now(),
+                NavigateToUrl.to(outlookUrl),
+                ClickElement.on(LoginOutlookPage.INP_EMAIL_USER,false),
+                EnterText.into(LoginOutlookPage.INP_EMAIL_USER,correo),
+                ClickElement.on(LoginOutlookPage.NEXT_BUTTON,false),
+                WaitFor.seconds(5),
+                ClickElement.on(LoginOutlookPage.INP_PASSWORD_USER,false),
+                EnterText.into(LoginOutlookPage.INP_PASSWORD_USER,clave),
+                ClickElement.on(LoginOutlookPage.NEXT_BUTTON,false),
+                ClickElement.on(LoginOutlookPage.BTN_YES_NOT_OPTION,false, "Sí"),
+                WaitForPageToLoad.withTimeout(10),
+                ClickElement.on(OutlookPage.ACCOUNT_1, false),
+                WaitFor.seconds(5)
+               // WaitForPageToLoad.withTimeout(30)
+        );
     }
 
     @And("el usuario búsca el último correo con el asunto {string} y obtiene el código de seguridad")
     public void elUsuarioBúscaElÚltimoCorreoConElAsuntoYObtieneElCódigoDeSeguridad(String asunto) {
         theActorInTheSpotlight().attemptsTo(SearchSecurityCode.With(asunto));
+//        theActorInTheSpotlight().attemptsTo(
+//                WaitFor.seconds(5),
+//                ClickElement.on(OutlookPage.TXT_SEARCH,false),
+//                EnterText.into(OutlookPage.TXT_SEARCH,asunto),
+//                ClickElement.on(OutlookPage.BTN_SEARCH,false),
+//                WaitFor.seconds(2),
+//                SelectFirstEmail.now()
+//        );
+
+
     }
 
     @When("el usuario hace clic en Confirmar Retiro")
