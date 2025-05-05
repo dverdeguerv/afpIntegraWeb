@@ -25,30 +25,31 @@ Feature: Retiro de Aportes Voluntarios
     And   el usuario acepta los términos y condiciones del retiro
     And   el usuario hace clic en el botón Continar retiro
     And   el usuario hace clic en el botón Continuar para enviar código de seguridad del retiro
-    And   el usuario ingresa a outlook con su correo: "<correo>" y clave: "<clave>"
-    And   el usuario búsca el último correo con el asunto "AFP Integra - Código de Seguridad para Retiro de Aporte Voluntario" y obtiene el código de seguridad
+    And   el usuario ingresa a outlook con el correo "pruebascalidad.arqti1@sura.pe" y clave "8mbKzo0b7V"
+    And   el usuario búsca el último correo con el asunto "AFP Integra - Código de Seguridad para Retiro de Aporte Voluntario"
+    And   el usuario obtiene un código de seguridad
     And   el usuario ingresa el código de seguridad obtenido
     When  el usuario hace clic en Confirmar Retiro
     Then  el usuario valida mensaje de retiro de aportes voluntario exitoso
 
     Examples:
-      | Caso de Prueba | tipo documento | usuario  | contraseña   | monto | banco | tipo de cuenta | cuenta                   | cci                     | correo                        | clave      |
- #     | CP01           | DNI            | 04413667 | Cercania2024 | 11    | BBVA  | Ahorro Soles   | 0011 - 1234 - 0212345678 | 123-123-123123123213-21 | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
-   #   | CP02           | DNI            | 04413667 | Cercania2024 | 2487.87 | BBVA       | Ahorro Soles           | 0011 - 1234 - 0212345678 | 123-123-123123123213-21 | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
-#      | CP03           | DNI            | 04413667 | Cercania2024 | 10.1    | BBVA       | Cuenta Corriente Soles | 0011-0661-0100004571     | 123-123-123123123213-21 | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
-#      | CP04           | DNI            | 21535926 | Cercania2024 | 2487.87 | BBVA       | Cuenta Corriente Soles | 0011-0661-0100004571     | 123-123-123123123213-21 | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
- #     | CP05           | DNI            | 21535926 | Cercania2024 | 10.1    | BCP        | Ahorro Soles           | 191-00709940-0-95        |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
-#      | CP06           | DNI            | 21535926 | Cercania2024 | 2487.87 | BCP        | Ahorro Soles           | 191-00709940-0-95        |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
-#      | CP07           | DNI            | 72159283 | Cercania2024 | 10.1    | BCP        | Cuenta Corriente Soles | 191-0070994-0-09         |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
-#      | CP08           | DNI            | 72159283 | Cercania2024 | 2487.87 | BCP        | Cuenta Corriente Soles | 191-0070994-0-09         |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
- #     | CP09           | DNI            | 72159283 | Cercania2024 | 10.1    | INTERBANK  | Ahorro Soles           | 100-0000137229           |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
-#      | CP10           | DNI            | 06197878 | Cercania2024 | 2487.87 | INTERBANK  | Ahorro Soles           | 100-0000137229           |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
-#      | CP11           | DNI            | 06197878 | Cercania2024 | 10.1    | INTERBANK  | Cuenta Corriente Soles | 100-0000137229           |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
-#      | CP12           | DNI            | 06197878 | Cercania2024 | 2487.87 | INTERBANK  | Cuenta Corriente Soles | 100-0000137229           |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
-      | CP13           | DNI            | 32956445 | Cercania2024 | 10.1    | SCOTIABANK | Ahorro Soles           | 010-0160000              |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
-#      | CP14           | DNI            | 32956445 | Cercania2024 | 2487.87 | SCOTIABANK | Ahorro Soles           | 010-0160000              |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
-#      | CP15           | DNI            | 32956445 | Cercania2024 | 10.1    | SCOTIABANK | Cuenta Corriente Soles | 010-0160000              |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
-#      | CP16           | DNI            | 16002553 | Cercania2024 | 2487.87 | SCOTIABANK | Cuenta Corriente Soles | 010-0160000              |                         | pruebascalidad.arqti1@sura.pe | 8mbKzo0b7V |
+      | Caso de Prueba | tipo documento | usuario  | contraseña   | monto | banco      | tipo de cuenta | cuenta      | cci |
+ #     | CP01           | DNI            | 04413667 | Cercania2024 | 11    | BBVA  | Ahorro Soles   | 0011 - 1234 - 0212345678 | 123-123-123123123213-21 |
+   #   | CP02           | DNI            | 04413667 | Cercania2024 | 2487.87 | BBVA       | Ahorro Soles           | 0011 - 1234 - 0212345678 | 123-123-123123123213-21 |
+#      | CP03           | DNI            | 04413667 | Cercania2024 | 10.1    | BBVA       | Cuenta Corriente Soles | 0011-0661-0100004571     | 123-123-123123123213-21 |
+#      | CP04           | DNI            | 21535926 | Cercania2024 | 2487.87 | BBVA       | Cuenta Corriente Soles | 0011-0661-0100004571     | 123-123-123123123213-21 |
+ #     | CP05           | DNI            | 21535926 | Cercania2024 | 10.1    | BCP        | Ahorro Soles           | 191-00709940-0-95        |                         |
+#      | CP06           | DNI            | 21535926 | Cercania2024 | 2487.87 | BCP        | Ahorro Soles           | 191-00709940-0-95        |                         |
+#      | CP07           | DNI            | 72159283 | Cercania2024 | 10.1    | BCP        | Cuenta Corriente Soles | 191-0070994-0-09         |                         |
+#      | CP08           | DNI            | 72159283 | Cercania2024 | 2487.87 | BCP        | Cuenta Corriente Soles | 191-0070994-0-09         |                         |
+ #     | CP09           | DNI            | 72159283 | Cercania2024 | 10.1    | INTERBANK  | Ahorro Soles           | 100-0000137229           |                         |
+#      | CP10           | DNI            | 06197878 | Cercania2024 | 2487.87 | INTERBANK  | Ahorro Soles           | 100-0000137229           |                         |
+#      | CP11           | DNI            | 06197878 | Cercania2024 | 10.1    | INTERBANK  | Cuenta Corriente Soles | 100-0000137229           |                         |
+#      | CP12           | DNI            | 06197878 | Cercania2024 | 2487.87 | INTERBANK  | Cuenta Corriente Soles | 100-0000137229           |                         |
+      | CP13           | DNI            | 32956445 | Cercania2024 | 10.1  | SCOTIABANK | Ahorro Soles   | 010-0160000 |     |
+#      | CP14           | DNI            | 32956445 | Cercania2024 | 2487.87 | SCOTIABANK | Ahorro Soles           | 010-0160000              |                         |
+#      | CP15           | DNI            | 32956445 | Cercania2024 | 10.1    | SCOTIABANK | Cuenta Corriente Soles | 010-0160000              |                         |
+#      | CP16           | DNI            | 16002553 | Cercania2024 | 2487.87 | SCOTIABANK | Cuenta Corriente Soles | 010-0160000              |                         |
 
   @Escenario2 @RetiroTotal @happy
   Scenario Outline: "<Caso de Prueba>" El usuario realiza un retiro de aportes voluntarios total seleccionando banco "<banco>" y tipo "<tipo de cuenta>"
@@ -211,3 +212,34 @@ Feature: Retiro de Aportes Voluntarios
       | Caso de Prueba | tipo documento | usuario  | contraseña   |
       | CP43           | DNI            | 23253853 | Cercania2024 |
 
+#escenario alternativo falta ejecución
+  @Escenario8 @RetiroParcial @Alternativo
+  Scenario Outline: "<Caso de Prueba>" El usuario desde la pagina AFP Integra realiza retiro de aportes voluntarios parcial con banco "<banco>" y tipo "<tipo de cuenta>"
+    Given que el usuario está en la página principal
+    And   el usuario acepta el cookis
+    When  el usuario hace la búsqueda de Retirar de tu cuenta de Aportes Voluntarios
+    And  el usuario hace clic en la opción Retirar de tu cuenta de Aportes Voluntarios
+    And  el usuario hace clic en el botón iniciar trámite
+    When  el usuario selecciona el tipo de documento "<tipo documento>"
+    And   el usuario ingresa el nombre de usuario "<usuario>"
+    And   el usuario ingresa la contraseña "<contraseña>"
+    And   el usuario hace clic en el botón de inicio de sesión
+    And   el usuario selecciona el tipo de retiro "Retiro parcial"
+    And   el usuario ingresa el monto de "<monto>" soles
+    And   el usuario selecciona el banco "<banco>" donde recibirá su dinero
+    And   el usuario selecciona el tipo de cuenta "<tipo de cuenta>"
+    And   el usuario ingresa "<cuenta>" en número de cuenta
+    And   el usuario ingresa "<cci>" en CCI
+    And   el usuario acepta los términos y condiciones del retiro
+    And   el usuario hace clic en el botón Continar retiro
+    And   el usuario hace clic en el botón Continuar para enviar código de seguridad del retiro
+    And   el usuario ingresa a outlook con el correo "pruebascalidad.arqti1@sura.pe" y clave "8mbKzo0b7V"
+    And   el usuario búsca el último correo con el asunto "AFP Integra - Código de Seguridad para Retiro de Aporte Voluntario"
+    And   el usuario obtiene un código de seguridad
+    And   el usuario ingresa el código de seguridad obtenido
+    When  el usuario hace clic en Confirmar Retiro
+    Then  el usuario valida mensaje de retiro de aportes voluntario exitoso
+
+    Examples:
+      | Caso de Prueba | tipo documento | usuario  | contraseña   | monto | banco     | tipo de cuenta | cuenta         | cci |
+      | CP09           | DNI            | 72159283 | Cercania2024 | 10.1  | INTERBANK | Ahorro Soles   | 100-0000137229 |     |

@@ -33,7 +33,7 @@ public class WithdrawVoluntaryContributionsStepDefinitions {
 
     @And("el usuario selecciona el tipo de retiro {string}")
     public void elUsuarioSeleccionaElTipoDeRetiro(String tipo_retiro) {
-        theActorInTheSpotlight().attemptsTo(WaitFor.seconds(20));
+        theActorInTheSpotlight().attemptsTo(WaitFor.seconds(50));
         theActorInTheSpotlight().attemptsTo(SelectWithdrawType.click(tipo_retiro));
     }
 
@@ -116,9 +116,9 @@ public class WithdrawVoluntaryContributionsStepDefinitions {
         );
     }
 
-    @And("el usuario búsca el último correo con el asunto {string} y obtiene el código de seguridad")
-    public void elUsuarioBúscaElÚltimoCorreoConElAsuntoYObtieneElCódigoDeSeguridad(String asunto) {
-        theActorInTheSpotlight().attemptsTo(SearchSecurityCode.With(asunto));
+    @And("el usuario obtiene un código de seguridad")
+    public void elUsuarioObtieneUnCódigoDeSeguridad() {
+        theActorInTheSpotlight().attemptsTo(SearchSecurityCode.on());
 //        theActorInTheSpotlight().attemptsTo(
 //                WaitFor.seconds(5),
 //                ClickElement.on(OutlookPage.TXT_SEARCH,false),
@@ -169,4 +169,15 @@ public class WithdrawVoluntaryContributionsStepDefinitions {
     }
 
 
+    @When("el usuario hace la búsqueda de Retirar de tu cuenta de Aportes Voluntarios")
+    public void elUsuarioHaceLaBúsquedaDeRetirarDeTuCuentaDeAportesVoluntarios() {
+        theActorInTheSpotlight().attemptsTo(WaitFor.seconds(3));
+        theActorInTheSpotlight().attemptsTo(ClickElementJs.on(WithdrawVoluntaryContributionsPage.BUSQUEDA_RETIRO_VOLUNTARIO));
+    }
+
+    @And("el usuario hace clic en la opción Retirar de tu cuenta de Aportes Voluntarios")
+    public void elUsuarioHaceClicEnLaOpciónRetirarDeTuCuentaDeAportesVoluntarios() {
+        theActorInTheSpotlight().attemptsTo(WaitFor.seconds(3));
+        theActorInTheSpotlight().attemptsTo(ClickElementJs.on(WithdrawVoluntaryContributionsPage.BUTTON_RETIRO_VOLUNTARIO));
+    }
 }
