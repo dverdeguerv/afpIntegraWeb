@@ -70,7 +70,7 @@ stages:
               publishJUnitResults: true
               testResultsFiles: '**/surefire-reports/TEST-*.xml'
               goals: 'clean install'
-              options: '-Dcucumber.filter.tags=${{ parameters.tags }} -Denvironment=${{ parameters.environment }} -Dbrowser=${{ parameters.browser }}'
+              options: '-Dcucumber.filter.tags="${{ parameters.tags }}" -Denvironment=${{ parameters.environment }} -Dbrowser=${{ parameters.browser }}'
 
           - script: |
               echo "Generando informes de Serenity y Cucumber..."
