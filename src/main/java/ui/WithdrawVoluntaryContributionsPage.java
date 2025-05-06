@@ -50,6 +50,12 @@ public class WithdrawVoluntaryContributionsPage {
     public static final Target LABEL_MESSAGE_SALDOMINIMO = Target.the("Mensaje informativo {0}")
             .locatedBy("//div[contains(@class,'i-text-center') and text()='{0}']");
 
+    public static final Target BUSQUEDA_RETIRO_VOLUNTARIO = Target.the("Búsqueda de retiro de aportes voluntarios desde página principal")
+            .locatedBy("(//li[@data-testid='indicator'])[6]");
+
+    public static final Target BUTTON_RETIRO_VOLUNTARIO = Target.the("Botón retiro voluntario desde página principal")
+            .locatedBy("(//div[text()='Retirar de tu cuenta de Aportes Voluntarios'])[2]");
+
 
 
 }
