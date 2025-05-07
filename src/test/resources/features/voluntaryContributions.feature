@@ -78,11 +78,8 @@ Feature: Aportes Voluntarios
       | CP08           | DNI            | 71122150 | Cercania2024 | Fondo 2    |
       | CP09           | DNI            | 15862996 | Cercania2024 | Fondo 3    |
 
-
-    #AGREGAR SI YA EXITE UNA SOLICITUD DE ABRIR CUENTA SFP QUE MUESTRE MENSAJE (valida mensaje de error)
   #primero pasa el proceso y segunda vez mensaje que ya esta en proceso
-#Deposito bloqueado
-
+  #Ejecución exitosa en Azure - Irvin
   @Escenario4 @SolicitudProceso @Unhappy
   Scenario Outline: "<Caso de Prueba>" El usuario crea solicitud de aportes voluntarios y validar que ya tiene solicitud en proceso
     Given que el usuario está en la página de inicio de sesión
@@ -113,8 +110,7 @@ Feature: Aportes Voluntarios
       | Caso de Prueba | tipo documento | usuario  | contraseña   | tipo fondo |
       | CP10          | DNI            | 01700842 | Cercania2024 | Fondo 1    |
 
-
-
+    #deposito bloqueado
   @Escenario5 @SinFinPrevisional @Deposito
   Scenario Outline: "<Caso de Prueba>" El usuario abre una cuenta de aportes voluntarios SFP de tipo "<tipo fondo>" y realiza un deposito único con la entidad bancaria "<banco>"
     Given que el usuario está en la página de inicio de sesión

@@ -4,7 +4,7 @@ Feature: Traspaso a AFP Integra
   Quiero realizar el traspaso a AFP Integra
   Para poder obtener mejores beneficios
 
-#escenario ejecucion exitosa
+  #Ejecución exitosa en Azure - Irvin
   @Escenario1 @CambiarmeAqui @Happy
   Scenario Outline: "<Caso de Prueba>" El usuario valida que el botón "<Posición>" redireccione a la Solicitud de Traspaso a AFP Integra
     Given que el usuario está en la página principal
@@ -22,7 +22,7 @@ Feature: Traspaso a AFP Integra
       | CP04           | Del Contenedor Azul   |
       | CP05           | Del Pie de página     |
 
-#escenario ejecucion exitosa
+#escenario ejecucion exitosa en producción
   @Escenario2 @MensajeEstado @Happy
   Scenario Outline: "<Caso de Prueba>" El usuario con DNI "<caracteristicaDNI>" valida el mensaje "<mensaje>"
     Given que el usuario está en la página principal
@@ -49,7 +49,7 @@ Feature: Traspaso a AFP Integra
     #DNI ya esta registrado en AFP integr #DNI que no esta registrado en reniec #usar DNI nuevo ,no esta en AFP, ONP y te deja afiliar
   #usar DNI,esta ONP y te deja afiliar #usar DNI,esta en AFP diferente a integra y mensaje
 
-#escenario ejecución exitosa
+ #Ejecución exitosa en Azure (observado) - Irvin
   @Escenario3 @IngresoPorLogin @Happy
   Scenario: CP11 El usuario valida el ingreso al formulario de solicitud de Traspaso AFP desde la pagina agencia digital AFP
     Given que el usuario está en la página de inicio de sesión
@@ -73,7 +73,6 @@ Feature: Traspaso a AFP Integra
     And  el usuario ingresa "<celular>" en Celular
     And  el usuario "marca" el check de mejores oportunidades de ahorro e inversión
     And  el usuario sigue el proceso haciendo clic en el botón Continuar
-
 
     Examples:
       | Caso de Prueba | DNI      | correo                         | celular   | caracteristicaDNI                          |

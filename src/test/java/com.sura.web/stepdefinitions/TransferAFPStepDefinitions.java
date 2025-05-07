@@ -130,7 +130,7 @@ public class TransferAFPStepDefinitions {
 
     @When("el usuario hace clic en el botón Hazte cliente en agencia digital")
     public void elUsuarioHaceClicEnElBotónHazteClienteEnAgenciaDigital() {
-        theActorInTheSpotlight().attemptsTo(ClickElement.on(HomePage.BUTTON_CAMBIATE_YA_LOGIN, true));
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(HomePage.BUTTON_HAZTE_CLIENTE_LOGIN, true));
 
     }
 }

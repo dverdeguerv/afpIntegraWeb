@@ -10,7 +10,7 @@ public class HomePage {
     public static final Target BUTTON_CAMBIATE_YA = Target.the("clic en botón cámbiate ya")
             .locatedBy("//a[@id='home__modal__change_to_integra']");
 
-    public static final Target BUTTON_CAMBIATE_YA_LOGIN = Target.the("clic en botón cámbiate ya agencia digital")
+    public static final Target BUTTON_HAZTE_CLIENTE_LOGIN = Target.the("clic en botón cámbiate ya agencia digital")
             .locatedBy("//p[text()='Hazte cliente']");
 
     public static final Target BUTTON_RECUPERAR_CONTRASENA = Target.the("click en Botón recuperar contraseña")
