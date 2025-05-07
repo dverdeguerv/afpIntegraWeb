@@ -116,20 +116,7 @@ public class WithdrawVoluntaryContributionsStepDefinitions {
         );
     }
 
-    @And("el usuario obtiene un código de seguridad")
-    public void elUsuarioObtieneUnCódigoDeSeguridad() {
-        theActorInTheSpotlight().attemptsTo(SearchSecurityCode.on());
-//        theActorInTheSpotlight().attemptsTo(
-//                WaitFor.seconds(5),
-//                ClickElement.on(OutlookPage.TXT_SEARCH,false),
-//                EnterText.into(OutlookPage.TXT_SEARCH,asunto),
-//                ClickElement.on(OutlookPage.BTN_SEARCH,false),
-//                WaitFor.seconds(2),
-//                SelectFirstEmail.now()
-//        );
 
-
-    }
 
     @When("el usuario hace clic en Confirmar Retiro")
     public void elUsuarioHaceClicEnConfirmarRetiro() {
@@ -179,5 +166,11 @@ public class WithdrawVoluntaryContributionsStepDefinitions {
     public void elUsuarioHaceClicEnLaOpciónRetirarDeTuCuentaDeAportesVoluntarios() {
         theActorInTheSpotlight().attemptsTo(WaitFor.seconds(3));
         theActorInTheSpotlight().attemptsTo(ClickElementJs.on(WithdrawVoluntaryContributionsPage.BUTTON_RETIRO_VOLUNTARIO));
+    }
+
+    @And("el usuario ingresa el código de seguridad obtenido")
+    public void elUsuarioIngresaElCódigoDeSeguridadObtenido() {
+        String securityCode = theActorInTheSpotlight().recall("securityCode");
+        theActorInTheSpotlight().attemptsTo(EnterSecurityCodeInFields.with(securityCode));
     }
 }

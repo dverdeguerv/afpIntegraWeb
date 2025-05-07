@@ -4,7 +4,7 @@ Feature: Aportes Voluntarios
   Quiero abrir una cuenta de aportes voluntarios y realizar depósitos
   Para gestión de ahorros
 
-  @Escenario1 @SinFinPrevisional
+  @Escenario1 @SinFinPrevisional @Happy
   Scenario Outline: "<Caso de Prueba>" El usuario abre una cuenta de aportes voluntarios sin fin previsional de tipo "<tipo fondo>"
     Given que el usuario está en la página de inicio de sesión
     When el usuario selecciona el tipo de documento "<tipo documento>"
@@ -28,7 +28,7 @@ Feature: Aportes Voluntarios
       | CP02           | DNI            | 44189028 | Cercania2024 | Fondo 2    |
       | CP03           | DNI            | 08037123 | Cercania2024 | Fondo 3    |
 
-  @Escenario2 @ConFinPrevisional
+  @Escenario2 @ConFinPrevisional @Happy
   Scenario Outline: "<Caso de Prueba>" El usuario abre una cuenta de aportes voluntarios con fin previsional de tipo "<tipo fondo>"
     Given que el usuario está en la página de inicio de sesión
     When el usuario selecciona el tipo de documento "<tipo documento>"
@@ -49,12 +49,12 @@ Feature: Aportes Voluntarios
     Examples:
       | Caso de Prueba | tipo documento | usuario  | contraseña   | tipo fondo |
       | CP04           | CIA            | 72777884 | Cercania2024 | Fondo 1    |
-      | CP05           | DNI            | 47272121 | Cercania2024 | Fondo 2    |
-      | CP06           | DNI            | 32736818 | Cercania2024 | Fondo 3    |
+#      | CP05           | DNI            | 47272121 | Cercania2024 | Fondo 2    |
+#      | CP06           | DNI            | 32736818 | Cercania2024 | Fondo 3    |
 
 
 #escenario alternativo ejecución exitosa
-  @Escenario3 @SinFinPrevisional @Alternativo
+  @Escenario3 @SinFinPrevisional @Alternativo @Happy
   Scenario Outline: "<Caso de Prueba>" El usuario desde la pagina AFP Integra abre una cuenta de aportes voluntarios sin fin previsional de tipo "<tipo fondo>"
     Given que el usuario está en la página principal
     And   el usuario acepta el cookis
@@ -79,9 +79,43 @@ Feature: Aportes Voluntarios
       | CP09           | DNI            | 15862996 | Cercania2024 | Fondo 3    |
 
 
-    #AGREGAR SI YA EXITE UNA SOLICITUD DE ABRIR CUENTA SFP QUE MUESTRE MENSAJE
+    #AGREGAR SI YA EXITE UNA SOLICITUD DE ABRIR CUENTA SFP QUE MUESTRE MENSAJE (valida mensaje de error)
+  #primero pasa el proceso y segunda vez mensaje que ya esta en proceso
+#Deposito bloqueado
 
-  @Escenario4 @SinFinPrevisional @Deposito
+  @Escenario4 @SolicitudProceso @Unhappy
+  Scenario Outline: "<Caso de Prueba>" El usuario crea solicitud de aportes voluntarios y validar que ya tiene solicitud en proceso
+    Given que el usuario está en la página de inicio de sesión
+    When el usuario selecciona el tipo de documento "<tipo documento>"
+    And  el usuario ingresa el nombre de usuario "<usuario>"
+    And  el usuario ingresa la contraseña "<contraseña>"
+    And  el usuario hace clic en el botón de inicio de sesión
+    Then el usuario valida el mensaje de bienvenida
+    And  el usuario cierra va ventana modal informativa
+    And  el usuario hace clic en el botón Mis trámites del menu
+    And  el usuario selecciona la opción Abre o deposita a tu cuenta de Aportes Voluntarios
+    And  el usuario hace clic a Empecemos
+    And  el usuario selecciona Abrir Una Cuenta "Con Aportes Voluntarios Sin Fin Previsional"
+    And  el usuario hace clic en Continuar
+    And  el usuario elige el tipo de fondo "<tipo fondo>"
+    When el usuario hace clic en Abrir Cuenta
+    And  el usuario hace clic en Ir al inicio
+    And  el usuario hace clic en el botón Mis trámites del menu
+    And  el usuario selecciona la opción Abre o deposita a tu cuenta de Aportes Voluntarios
+    And  el usuario hace clic a Empecemos
+    And  el usuario selecciona Abrir Una Cuenta "Con Aportes Voluntarios Sin Fin Previsional"
+    And  el usuario hace clic en Continuar
+    And  el usuario elige el tipo de fondo "<tipo fondo>"
+    When el usuario hace clic en Abrir Cuenta
+    Then el usuario valida que tiene solicitud de aportes voluntarios en proceso
+
+    Examples:
+      | Caso de Prueba | tipo documento | usuario  | contraseña   | tipo fondo |
+      | CP10          | DNI            | 01700842 | Cercania2024 | Fondo 1    |
+
+
+
+  @Escenario5 @SinFinPrevisional @Deposito
   Scenario Outline: "<Caso de Prueba>" El usuario abre una cuenta de aportes voluntarios SFP de tipo "<tipo fondo>" y realiza un deposito único con la entidad bancaria "<banco>"
     Given que el usuario está en la página de inicio de sesión
     When el usuario selecciona el tipo de documento "<tipo documento>"

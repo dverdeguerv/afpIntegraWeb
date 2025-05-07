@@ -94,4 +94,10 @@ public class VoluntaryContributionsPage {
     public static final Target BANK_INPUT = Target.the("Entidad financiera {0}")
             .locatedBy("(//input[@id='inpEntity'])[{0}]");
 
+    public static final Target BUTTON_IR_INICIO = Target.the("Botón ir a inicio")
+            .locatedBy("(//span[text()='Ir al Inicio'])[1]");
+
+    public static final Target MESSAGE_PROCESS_SOLICITUD = Target.the("Mensaje ya tiene solicitud proceso")
+            .locatedBy("(//div[contains(text(),'ya tienes una solicitud de apertura')])[1]");
+
 }

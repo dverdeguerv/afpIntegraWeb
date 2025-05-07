@@ -1,10 +1,11 @@
-@trasferAFP
-Feature: Cambio de fondos de pensiones a AFP Integra
-  Como usuario de un fondo de pensión AFP
-  Quiero realizar el cambio de fondo de pensión a AFP Integra
+@TraspasoIntegra
+Feature: Traspaso a AFP Integra
+  Como usuario de un fondo de pensión
+  Quiero realizar el traspaso a AFP Integra
   Para poder obtener mejores beneficios
+
 #escenario ejecucion exitosa
-  @transferAFP_esc01 @happy
+  @Escenario1 @CambiarmeAqui @Happy
   Scenario Outline: "<Caso de Prueba>" El usuario valida que el botón "<Posición>" redireccione a la Solicitud de Traspaso a AFP Integra
     Given que el usuario está en la página principal
     And   el usuario acepta el cookis
@@ -22,7 +23,7 @@ Feature: Cambio de fondos de pensiones a AFP Integra
       | CP05           | Del Pie de página     |
 
 #escenario ejecucion exitosa
-  @transferAFP_esc02 @happy
+  @Escenario2 @MensajeEstado @Happy
   Scenario Outline: "<Caso de Prueba>" El usuario con DNI "<caracteristicaDNI>" valida el mensaje "<mensaje>"
     Given que el usuario está en la página principal
     And  el usuario acepta el cookis
@@ -45,15 +46,11 @@ Feature: Cambio de fondos de pensiones a AFP Integra
       | CP09           | 75953952 | irvin.mendoza20mr@gmail.com    | 929214484 | Actualmente no te encuentras en una AFP                              | que se encuentra en ONP                    |
       | CP10           | 44545454 | proveedorirvin.mendoza@sura.pe | 929214450 | Cuéntanos, ¿actualmente vives en la dirección que aparece en tu DNI? | que se encuentre en otra AFP               |
 
-
-    #DNI ya esta registrado en AFP integra
-  #DNI que no esta registrado en reniec
-  #usar DNI nuevo ,no esta en AFP, ONP y te deja afiliar
-  #usar DNI,esta ONP y te deja afiliar
-#usar DNI,esta en AFP diferente a integra y mensaje
+    #DNI ya esta registrado en AFP integr #DNI que no esta registrado en reniec #usar DNI nuevo ,no esta en AFP, ONP y te deja afiliar
+  #usar DNI,esta ONP y te deja afiliar #usar DNI,esta en AFP diferente a integra y mensaje
 
 #escenario ejecución exitosa
-  @transferAFP_esc03 @happy
+  @Escenario3 @IngresoPorLogin @Happy
   Scenario: CP11 El usuario valida el ingreso al formulario de solicitud de Traspaso AFP desde la pagina agencia digital AFP
     Given que el usuario está en la página de inicio de sesión
     When  el usuario hace clic en el botón Hazte cliente en agencia digital
@@ -63,8 +60,8 @@ Feature: Cambio de fondos de pensiones a AFP Integra
     Then el usuario valida que ingreso al formulario de solicitud de traspaso
 
 #escenario falta colocar pasos (bloqueado el flujo)
-  @transferAFP_esc04 @happy
-  Scenario Outline: "<Caso de Prueba>" El usuario con DNI "<caracteristicaDNI>" realiza su traspaso a AFP integra
+  @Escenario4 @TraspasoExitoso @Happy
+  Scenario Outline: "<Caso de Prueba>" El usuario con DNI "<caracteristicaDNI>" realiza su traspaso a AFP integra exitosamente
     Given que el usuario está en la página principal
     And  el usuario acepta el cookis
     When el usuario hace clic en el botón de Hazte cliente
