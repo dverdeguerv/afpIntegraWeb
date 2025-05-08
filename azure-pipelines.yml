@@ -364,7 +364,6 @@ stages:
                       <ul>
                       <li>Fecha y Hora de Inicio: <strong>$startTimeFormatted</strong></li>
                       <li>Fecha y Hora de Finalización: <strong>$endTimeFormatted</strong></li>
-                      <li>Duración Total: <strong>$totalDurationFormatted</strong></li>
                       <li>Total de Casos: <strong>$totalTestCases</strong></li>
                       <li>Casos Passed: <strong>$totalPassed</strong></li>
                       <li>Casos Failed: <strong>$totalFailed</strong></li>
