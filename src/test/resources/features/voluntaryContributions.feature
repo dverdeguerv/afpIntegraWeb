@@ -3,7 +3,7 @@ Feature: Aportes Voluntarios
   Como un usuario registrado
   Quiero abrir una cuenta de aportes voluntarios y realizar depósitos
   Para gestión de ahorros
-
+#Ejecución exitosa en Azure - Irvin
   @Escenario1 @SinFinPrevisional @Happy
   Scenario Outline: "<Caso de Prueba>" El usuario abre una cuenta de aportes voluntarios sin fin previsional de tipo "<tipo fondo>"
     Given que el usuario está en la página de inicio de sesión
@@ -49,8 +49,8 @@ Feature: Aportes Voluntarios
     Examples:
       | Caso de Prueba | tipo documento | usuario  | contraseña   | tipo fondo |
       | CP04           | CIA            | 72777884 | Cercania2024 | Fondo 1    |
-#      | CP05           | DNI            | 47272121 | Cercania2024 | Fondo 2    |
-#      | CP06           | DNI            | 32736818 | Cercania2024 | Fondo 3    |
+      | CP05           | DNI            | 47272121 | Cercania2024 | Fondo 2    |
+      | CP06           | DNI            | 32736818 | Cercania2024 | Fondo 3    |
 
 
 #escenario alternativo ejecución exitosa
