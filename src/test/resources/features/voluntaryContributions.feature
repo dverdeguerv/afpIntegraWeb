@@ -27,7 +27,7 @@ Feature: Aportes Voluntarios
       | CP01           | DNI            | 40038791 | Cercania2024 | Fondo 1    |
       | CP02           | DNI            | 44189028 | Cercania2024 | Fondo 2    |
       | CP03           | DNI            | 08037123 | Cercania2024 | Fondo 3    |
-
+#Ejecución exitosa en Azure - Irvin
   @Escenario2 @ConFinPrevisional @Happy
   Scenario Outline: "<Caso de Prueba>" El usuario abre una cuenta de aportes voluntarios con fin previsional de tipo "<tipo fondo>"
     Given que el usuario está en la página de inicio de sesión
@@ -53,7 +53,7 @@ Feature: Aportes Voluntarios
       | CP06           | DNI            | 32736818 | Cercania2024 | Fondo 3    |
 
 
-#escenario alternativo ejecución exitosa
+#Ejecución exitosa en Azure - Irvin
   @Escenario3 @SinFinPrevisional @Alternativo @Happy
   Scenario Outline: "<Caso de Prueba>" El usuario desde la pagina AFP Integra abre una cuenta de aportes voluntarios sin fin previsional de tipo "<tipo fondo>"
     Given que el usuario está en la página principal
@@ -78,8 +78,7 @@ Feature: Aportes Voluntarios
       | CP08           | DNI            | 71122150 | Cercania2024 | Fondo 2    |
       | CP09           | DNI            | 15862996 | Cercania2024 | Fondo 3    |
 
-  #primero pasa el proceso y segunda vez mensaje que ya esta en proceso
-  #Ejecución exitosa en Azure - Irvin
+  #Ejecución exitosa en Azure - Irvin  #primero pasa el proceso y segunda vez mensaje que ya esta en proceso
   @Escenario4 @SolicitudProceso @Unhappy
   Scenario Outline: "<Caso de Prueba>" El usuario crea solicitud de aportes voluntarios y validar que ya tiene solicitud en proceso
     Given que el usuario está en la página de inicio de sesión

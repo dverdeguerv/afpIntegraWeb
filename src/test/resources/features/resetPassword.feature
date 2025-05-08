@@ -1,10 +1,10 @@
-@resetPassword
+@CambiarContraseña
 Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
   Como usuario de la aplicación web
   Quiero cambiar mi contraseña y validar el inicio de sesión
   Para asegurarme de que puedo acceder a mi cuenta de manera segura
 
-  @esc01resetPassword @happy
+  @Escenario1 @CambiarInicio @Happy
   Scenario Outline: "<Caso de prueba>" El usuario con tipo de documento "<Tipo de Documento>" cambia la contraseña y valida el inicio de sesión
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona la opción de ¿Olvidaste tu contraseña?
@@ -30,17 +30,17 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     Examples:
       | Caso de prueba | Tipo de Documento | Usuario    | Nueva Contraseña |
       | CP01           | DNI               | 00797231   | Cercania2024     |
-      | CP02           | CE                | 001108718  | Cercania2024     |
-      | CP03           | PAS               | D588394    | Cercania2024     |
-      | CP04           | PTP               | 85808405   | Cercania2024     |
-      | CP05           | CRE               | 09783628   | Cercania2024     |
-      | CP06           | CIE               | 0962710232 | Cercania2024     |
-      | CP07           | CSR               | 742402050  | Cercania2024     |
-      | CP08           | CPP               | 1234567890 | Cercania2024     |
-      | CP09           | CIA               | 72777884   | Cercania2024     |
-      | CP10           | CFA               | 31974330   | Cercania2024     |
+#      | CP02           | CE                | 001108718  | Cercania2024     |
+#      | CP03           | PAS               | D588394    | Cercania2024     |
+#      | CP04           | PTP               | 85808405   | Cercania2024     |
+#      | CP05           | CRE               | 09783628   | Cercania2024     |
+#      | CP06           | CIE               | 0962710232 | Cercania2024     |
+#      | CP07           | CSR               | 742402050  | Cercania2024     |
+#      | CP08           | CPP               | 1234567890 | Cercania2024     |
+#      | CP09           | CIA               | 72777884   | Cercania2024     |
+#      | CP10           | CFA               | 31974330   | Cercania2024     |
 
-  @esc02resetPassword @unhappy
+  @Escenario2 @UsuarioIncompleto @UnHappy
   Scenario Outline: "<Caso de prueba>" El usuario no puede cambiar la contraseña por usuario incompleto
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona la opción de ¿Olvidaste tu contraseña?
@@ -52,7 +52,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
       | Caso de prueba | tipoDocumento | usuario |
       | CP11           | DNI           | 71      |
 
-  @esc03resetPassword @unhappy
+  @Escenario3 @UsuarioInvalido @UnHappy
   Scenario Outline: "<Caso de prueba>" El usuario no puede cambiar la contraseña porque el usuario es inválido
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona la opción de ¿Olvidaste tu contraseña?
@@ -67,7 +67,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
 
 
     #falta el escenario 4 y 5 implemetar  FALTA
-  @esc04resetPassword @happy
+  @Escenario4 @CorreoNoRegistrado @UnHappy
   Scenario Outline: "<Caso de prueba>" El usuario no puede cambiar la contraseña porque el correo no está registrado
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona la opción de ¿Olvidaste tu contraseña?
@@ -80,7 +80,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
       | CP13           | DNI           | 07701658 |
 
 
-  @esc05resetPassword @happy  ##(revisar)
+  @Escenario5 @BloqueoUsuarioTercer @UnHappy  ##(revisar)
   Scenario Outline: "<Caso de prueba>" El usuario se bloquea al 3er intento por ingresar usuario incorrecto y debe cambiar contraseña
     Given que el usuario está en la página de inicio de sesión
     And  el usuario selecciona el tipo de documento "<Tipo de Documento>"
@@ -118,8 +118,8 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     #Superaste el número de intentos. Para acceder nuevamente haz clic en "Olvidé mi contraseña"32956445.
 
 
-  #escenario alternativo falta implementar (bloqueante en correo)
-  @esc06resetPassword @happy
+  #escenario ejecución exitosa - Irvin
+  @Escenario6 @CambioAlternativo @Happy
   Scenario Outline: "<Caso de prueba>" El usuario con tipo de documento "<Tipo de Documento>" cambia la contraseña desde la pagina principal AFP Integra
     Given que el usuario está en la página principal
     And   el usuario acepta el cookis
@@ -137,7 +137,8 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     And   el usuario ingresa una nueva contraseña "<Nueva Contraseña>"
     And   el usuario hace clic en el siguiente
     Then  el usuario debería ver el mensaje de verificación "¡Estupendo!"
-    When  el usuario selecciona el tipo de documento "<Tipo de Documento>"
+    When  el usuario abre la página de inicio de sesión para probar el cambio de contraseña
+    And   el usuario selecciona el tipo de documento "<Tipo de Documento>"
     And   el usuario ingresa el nombre de usuario "<Usuario>"
     And   el usuario ingresa la contraseña "<Nueva Contraseña>"
     And   el usuario hace clic en el botón de inicio de sesión

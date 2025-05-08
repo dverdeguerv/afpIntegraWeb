@@ -49,7 +49,8 @@ Feature: Traspaso a AFP Integra
     #DNI ya esta registrado en AFP integr #DNI que no esta registrado en reniec #usar DNI nuevo ,no esta en AFP, ONP y te deja afiliar
   #usar DNI,esta ONP y te deja afiliar #usar DNI,esta en AFP diferente a integra y mensaje
 
- #Ejecución exitosa en Azure (observado) - Irvin
+
+ #Ejecución exitosa en Azure (observado)  - Irvin
   @Escenario3 @IngresoPorLogin @Happy
   Scenario: CP11 El usuario valida el ingreso al formulario de solicitud de Traspaso AFP desde la pagina agencia digital AFP
     Given que el usuario está en la página de inicio de sesión
@@ -58,6 +59,14 @@ Feature: Traspaso a AFP Integra
     And   el usuario acepta el cookis
     And  el usuario hace clic en el botón Cámbiarme aquí "De la Cabecera"
     Then el usuario valida que ingreso al formulario de solicitud de traspaso
+
+
+
+
+
+
+
+
 
 #escenario falta colocar pasos (bloqueado el flujo)
   @Escenario4 @TraspasoExitoso @Happy

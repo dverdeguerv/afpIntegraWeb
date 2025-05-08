@@ -9,10 +9,7 @@ import questions.ElementVisible;
 import questions.ResetPasswordQuestions;
 import tasks.common.*;
 import tasks.resetPassword.*;
-import ui.LoginOutlookPage;
-import ui.OutlookPage;
-import ui.ResetPasswordPage;
-import ui.WithdrawVoluntaryContributionsPage;
+import ui.*;
 
 import static org.hamcrest.Matchers.is;
 import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
@@ -112,5 +109,18 @@ public class ResetPasswordStepDefinitions {
                 OpenNewTab.now(),
                 NavigateToUrl.to(loginurl)
         );
+    }
+
+    @When("el usuario hace clic en la opción Crear o recuperar contraseña")
+    public void elUsuarioHaceClicEnLaOpciónCrearORecuperarContraseña() {
+        // theActorInTheSpotlight().attemptsTo(WaitFor.seconds(3));
+        theActorInTheSpotlight().attemptsTo(ClickElementJs.on(HomePage.BUTTON_RECUPERAR_CONTRASENA));
+
+    }
+
+    @And("el usuario hace clic en el botón Cambiar contraseña desde pagina principal")
+    public void elUsuarioHaceClicEnElBotónCambiarContraseñaDesdePaginaPrincipal() {
+        // theActorInTheSpotlight().attemptsTo(WaitFor.seconds(3));
+        theActorInTheSpotlight().attemptsTo(ClickElementJs.on(HomePage.BUTTON_CAMBIAR_CONTRASENA));
     }
 }
