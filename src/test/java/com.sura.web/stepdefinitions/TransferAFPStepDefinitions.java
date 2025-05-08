@@ -5,10 +5,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import net.serenitybdd.screenplay.targets.Target;
 import questions.ElementVisible;
-import tasks.common.ClickElement;
-import tasks.common.EnterText;
-import tasks.common.ScrollTo;
-import tasks.common.WaitFor;
+import tasks.common.*;
 import ui.HomePage;
 import ui.TransferFormPage;
 import ui.TransferPage;
@@ -27,6 +24,7 @@ public class TransferAFPStepDefinitions {
 
     @When("el usuario hace clic en el botón de Hazte cliente")
     public void elUsuarioHaceClicEnElBotónDeHazteCliente() {
+        theActorInTheSpotlight().attemptsTo(WaitForPageToLoad.withTimeout(10));
         theActorInTheSpotlight().attemptsTo(ClickElement.on(HomePage.BUTTON_HAZTE_CLIENTE, true));
     }
 
@@ -130,7 +128,7 @@ public class TransferAFPStepDefinitions {
 
     @When("el usuario hace clic en el botón Hazte cliente en agencia digital")
     public void elUsuarioHaceClicEnElBotónHazteClienteEnAgenciaDigital() {
-        theActorInTheSpotlight().attemptsTo(ClickElement.on(HomePage.BUTTON_CAMBIATE_YA_LOGIN, true));
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(HomePage.BUTTON_HAZTE_CLIENTE_LOGIN, true));
 
     }
 }

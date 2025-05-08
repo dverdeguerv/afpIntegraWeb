@@ -60,11 +60,7 @@ public class ChangeFundStepDefinitions {
         theActorInTheSpotlight().attemptsTo(ClickElement.on(ChangeFundPage.ACCEPT_TERMS_CHECKBOX, true));
     }
 
-    @And("el usuario ingresa el código de seguridad obtenido")
-    public void elUsuarioIngresaElCódigoDeSeguridadObtenido() {
-        String securityCode = theActorInTheSpotlight().recall("securityCode");
-        theActorInTheSpotlight().attemptsTo(EnterSecurityCodeInFields.with(securityCode));
-    }
+
 
     @And("el usuario hace clic en el botón Continuar para enviar código de seguridad")
     public void elUsuarioHaceClicEnElBotónContinuarParaEnviarCódigoDeSeguridad() {
@@ -76,10 +72,6 @@ public class ChangeFundStepDefinitions {
         theActorInTheSpotlight().attemptsTo(new ButtonValidateCode());
     }
 
-    @And("el usuario ingresa a outlook con su correo: {string} y clave: {string}, búsca el úmtimo correo con el asunto {string} y obtiene el código de seguridad")
-    public void elUsuarioIngresaAOutlookConSuCorreoYClaveBúscaElÚmtimoCorreoConElAsuntoYObtieneElCódigoDeSeguridad(String correo, String clave, String asunto) {
-        theActorInTheSpotlight().attemptsTo(OpenOutlookAndRetrieveCode.withCredentials(correo, clave, asunto));
-    }
 
     @Then("el usuario valida el mensaje {string}")
     public void elUsuarioValidaElMensaje(String expectedMessage) {
@@ -101,7 +93,7 @@ public class ChangeFundStepDefinitions {
 
     @And("el usuario hace clic en la opción Cambiar tu Tipo de Fondo")
     public void elUsuarioHaceClicEnLaOpciónCambiarTuTipoDeFondo() {
-        theActorInTheSpotlight().attemptsTo(WaitFor.seconds(3));
+       // theActorInTheSpotlight().attemptsTo(WaitFor.seconds(3));
         theActorInTheSpotlight().attemptsTo(ClickElementJs.on(ChangeFundPage.BUTTON_CAMBIAR_FONDO));
     }
 

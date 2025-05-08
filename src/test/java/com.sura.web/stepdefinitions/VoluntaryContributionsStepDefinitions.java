@@ -53,7 +53,7 @@ public class VoluntaryContributionsStepDefinitions {
     public void elUsuarioHaceClicEnContinuar() {
         theActorInTheSpotlight().attemptsTo(ClickElement.on(
                 VoluntaryContributionsPage.CONTINUE_BUTTON,
-                false
+                true
                 ));
     }
 
@@ -186,5 +186,18 @@ public class VoluntaryContributionsStepDefinitions {
         theActorInTheSpotlight().attemptsTo(WaitFor.seconds(3));
         theActorInTheSpotlight().attemptsTo(ClickElementJs.on(HomePage.BUTTON_ABRIR_CUENTA));
 
+    }
+
+    @And("el usuario hace clic en Ir al inicio")
+    public void elUsuarioHaceClicEnIrAlInicio() {
+        theActorInTheSpotlight().attemptsTo(WaitFor.seconds(10));
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(VoluntaryContributionsPage.BUTTON_IR_INICIO, true));
+
+    }
+
+    @Then("el usuario valida que tiene solicitud de aportes voluntarios en proceso")
+    public void elUsuarioValidaQueTieneSolicitudDeAportesVoluntariosEnProceso() {
+        theActorInTheSpotlight().should(seeThat(ElementVisible.isVisible(
+                VoluntaryContributionsPage.MESSAGE_PROCESS_SOLICITUD), is(true)));
     }
 }
