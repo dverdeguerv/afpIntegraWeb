@@ -39,7 +39,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
 #      | CP08           | CPP               | 1234567890 | Cercania2024     |
 #      | CP09           | CIA               | 72777884   | Cercania2024     |
 #      | CP10           | CFA               | 31974330   | Cercania2024     |
-
+#repite en login
   @Escenario2 @UsuarioIncompleto @UnHappy
   Scenario Outline: "<Caso de prueba>" El usuario no puede cambiar la contraseña por usuario incompleto
     Given que el usuario está en la página de inicio de sesión
@@ -51,7 +51,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     Examples:
       | Caso de prueba | tipoDocumento | usuario |
       | CP11           | DNI           | 71      |
-
+#repite en login
   @Escenario3 @UsuarioInvalido @UnHappy
   Scenario Outline: "<Caso de prueba>" El usuario no puede cambiar la contraseña porque el usuario es inválido
     Given que el usuario está en la página de inicio de sesión
@@ -66,20 +66,21 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
       | CP12           | CE            | 001108710 |
 
 
-    #falta el escenario 4 y 5 implemetar  FALTA
+
   @Escenario4 @CorreoNoRegistrado @UnHappy
   Scenario Outline: "<Caso de prueba>" El usuario no puede cambiar la contraseña porque el correo no está registrado
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona la opción de ¿Olvidaste tu contraseña?
     And   el usuario selecciona el tipo de documento "<tipoDocumento>"
     And   el usuario ingresa el nombre de usuario "<usuario>"
-    Then  el usuario debería ver el mensaje de correo no registrado
-##CONSULTAR A HEBER
+    And   el usuario hace clic en el siguiente botón
+    Then  el usuario deberia ver el mensaje de actualizar tus datos
+
     Examples:
       | Caso de prueba | tipoDocumento | usuario  |
-      | CP13           | DNI           | 07701658 |
+      | CP13           | DNI           | 01700842 |
 
-
+#falta el escenario 5 implemetar
   @Escenario5 @BloqueoUsuarioTercer @UnHappy  ##(revisar)
   Scenario Outline: "<Caso de prueba>" El usuario se bloquea al 3er intento por ingresar usuario incorrecto y debe cambiar contraseña
     Given que el usuario está en la página de inicio de sesión
@@ -110,7 +111,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
 
     Examples:
       | Caso de prueba | Tipo de Documento | Usuario  | Nueva Contraseña |
-      | CP13           | DNI               | 21535926 | Cercania2024     |
+      | CP14           | DNI               | 21535926 | Cercania2024     |
      # | CP13           | DNI               | 06197878 | Cercania2024     |
      # | CP13           | DNI               | 04413667  | Cercania2024 |
      # | CP13           | DNI               | 72159283 | Cercania2024     |

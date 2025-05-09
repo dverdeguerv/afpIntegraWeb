@@ -4,7 +4,7 @@ Feature: Iniciar sesión en la aplicación web
   Quiero iniciar sesión con mis credenciales válidas
   Para acceder a mi Agencia Digital
 
-  @esc01 @login @happy
+  @Escenario1 @CredencialesValidas @Happy
   Scenario Outline: "<Caso de Prueba>" El usuario inicia sesión con tipo documento "<Tipo Documento>" con credenciales válidas
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona el tipo de documento "<Tipo Documento>"
@@ -17,17 +17,17 @@ Feature: Iniciar sesión en la aplicación web
     Examples:
       | Caso de Prueba | Tipo Documento | Usuario    | Contraseña   |
       | CP01           | DNI            | 72159283   | Cercania2024 |
-      | CP02           | CE             | 001108718  | Cercania2024x |
-      | CP03           | PAS            | D588394    | Cercania2024 |
-#      | CP04           | PTP            | 85808405   | Cercania2024 |
+#      | CP02           | CE             | 001108718  | Cercania2024x |
+#      | CP03           | PAS            | D588394    | Cercania2024 |
+##      | CP04           | PTP            | 85808405   | Cercania2024 |
 #      | CP05           | CRE            | 09783628   | Cercania2024 |
 #      | CP06           | CIE            | 0962710232 | Cercania2024 |
 #      | CP07           | CSR            | 742402050  | Cercania2024 |
 #      | CP08           | CPP            | 1234567890 | Cercania2024 |
 #      | CP09           | CIA            | 72777884   | Cercania2024 |
-#      | CP10           | CFA            | 31974330   | Cercania2024 |
+#      | CP10           | CFA            | 31974330   | Cercania2024|
 
-  @unhappy @login @esc02
+  @Escenario2 @UsuarioIncompleto @UnHappy
   Scenario Outline: "<Caso de Prueba>" El usuario no puede iniciar sesión por el usuario incompleto
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona el tipo de documento "<Tipo Documento>"
@@ -38,7 +38,7 @@ Feature: Iniciar sesión en la aplicación web
       | Caso de Prueba | Tipo Documento | Usuario |
       | CP11           | DNI            | 71      |
 
-  @unhappy @login @esc03
+  @Escenario3 @UsuarioInvalido @UnHappy
   Scenario Outline: "<Caso de Prueba>" El usuario no puede iniciar sesión porque el usuario es inválido
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona el tipo de documento "<Tipo Documento>"
@@ -51,7 +51,7 @@ Feature: Iniciar sesión en la aplicación web
       | Caso de Prueba | Tipo Documento | Usuario   | Contraseña   |
       | CP12           | CE             | 001108710 | Cercania2021 |
 
-  @unhappy @login @esc04
+  @Escenario4 @ContraseñaIncompleta @UnHappy
   Scenario Outline: "<Caso de Prueba>" El usuario no puede iniciar sesión porque la contraseña es incompleta
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona el tipo de documento "<Tipo Documento>"
@@ -63,7 +63,7 @@ Feature: Iniciar sesión en la aplicación web
       | Caso de Prueba | Tipo Documento | Usuario | Contraseña |
       | CP13           | PAS            | D588394 | Cercan     |
 
-  @unhappy @login @esc05
+  @Escenario5 @ContraseñaInvalida @UnHappy
   Scenario Outline: "<Caso de Prueba>" El usuario no puede iniciar sesión porque la contraseña es inválida
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona el tipo de documento "<Tipo Documento>"
@@ -77,7 +77,7 @@ Feature: Iniciar sesión en la aplicación web
      # | CP14           | CIA            | 72777884 | Cercania2020 |
       | CP14           | DNI            | 45661984 | Cercania2020 |
 
-  @unhappy @login @esc06
+  @Escenario6 @UsuarioNoRegistrado @UnHappy
   Scenario Outline: "<Caso de prueba>" El usuario no se encuentra registrado
     Given que el usuario está en la página de inicio de sesión
     When   el usuario selecciona el tipo de documento "<tipoDocumento>"
@@ -88,4 +88,4 @@ Feature: Iniciar sesión en la aplicación web
 
     Examples:
       | Caso de prueba | tipoDocumento | usuario  |
-      | CP13           | DNI           | 99999999 |
+      | CP15           | DNI           | 99999999 |

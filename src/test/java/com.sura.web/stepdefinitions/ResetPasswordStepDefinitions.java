@@ -123,4 +123,10 @@ public class ResetPasswordStepDefinitions {
         // theActorInTheSpotlight().attemptsTo(WaitFor.seconds(3));
         theActorInTheSpotlight().attemptsTo(ClickElementJs.on(HomePage.BUTTON_CAMBIAR_CONTRASENA));
     }
+
+    @Then("el usuario deberia ver el mensaje de actualizar tus datos")
+    public void elUsuarioDeberiaVerElMensajeDeActualizarTusDatos() {
+        theActorInTheSpotlight().should(seeThat(ElementVisible.isVisible(
+                ResetPasswordPage.MESSAGE_UPDATE_DATA), is(true)));
+    }
 }

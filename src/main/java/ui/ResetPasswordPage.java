@@ -44,5 +44,10 @@ public class ResetPasswordPage {
 
     public static final Target LABEL_GREAT = Target.the("great message")
             .locatedBy("//span[text()='¡Estupendo!']");
+
+    public static final Target MESSAGE_UPDATE_DATA = Target.the("validar mensaje actualizar datos")
+            .locatedBy("//h5[contains(text(),'Para actualizar tus datos validaremos tu identidad')]");
+
+
 }
 
