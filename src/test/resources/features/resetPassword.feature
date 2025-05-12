@@ -1,4 +1,4 @@
-@CambiarContraseña
+@CambiarContraseña @all
 Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
   Como usuario de la aplicación web
   Quiero cambiar mi contraseña y validar el inicio de sesión

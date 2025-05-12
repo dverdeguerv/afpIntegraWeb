@@ -1,4 +1,4 @@
-@AportesVoluntarios
+@AportesVoluntarios @all
 Feature: Aportes Voluntarios
   Como un usuario registrado
   Quiero abrir una cuenta de aportes voluntarios y realizar depósitos

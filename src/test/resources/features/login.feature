@@ -1,4 +1,4 @@
-@inicioSesion @web
+@inicioSesion @all
 Feature: Iniciar sesión en la aplicación web
   Como usuario de la aplicación web
   Quiero iniciar sesión con mis credenciales válidas

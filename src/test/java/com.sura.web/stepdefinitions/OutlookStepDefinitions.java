@@ -19,6 +19,7 @@ public class OutlookStepDefinitions {
 
     @And("el usuario cierra va ventana modal informativa")
     public void el_usuario_cierra_va_ventana_modal_informativa() {
+        theActorInTheSpotlight().attemptsTo(WaitFor.seconds(10));
         theActorInTheSpotlight().attemptsTo(CloseModalPresent.close());
     }
 
@@ -49,8 +50,9 @@ public class OutlookStepDefinitions {
     @And("el usuario búsca el último correo con el asunto {string}")
     public void elUsuarioBúscaElÚltimoCorreoConElAsunto(String asunto) {
         theActorInTheSpotlight().attemptsTo(
-                WaitFor.seconds(15),
+                WaitFor.seconds(10),
                 ClickElement.on(OutlookPage.TXT_SEARCH,false),
+                WaitFor.seconds(10),
                 EnterText.into(OutlookPage.TXT_SEARCH,asunto),
                 ClickElement.on(OutlookPage.BTN_SEARCH,false),
                 WaitFor.seconds(2),

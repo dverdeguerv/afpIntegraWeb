@@ -1,4 +1,4 @@
-@TraspasoIntegra
+@TraspasoIntegra @all
 Feature: Traspaso a AFP Integra
   Como usuario de un fondo de pensión
   Quiero realizar el traspaso a AFP Integra
