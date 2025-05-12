@@ -88,7 +88,7 @@ Feature: Retiro de Aportes Voluntarios
       | CP22           | DNI            | 32814303 | Cercania2024 | INTERBANK  | Cuenta Corriente Soles | 100-0000137229           |                         |
       | CP23           | DNI            | 40337251 | Cercania2024 | SCOTIABANK | Ahorro Soles           | 010-0160000              |                         |
       | CP24           | DNI            | 42821897 | Cercania2024 | SCOTIABANK | Cuenta Corriente Soles | 010-0160000              |                         |
-
+  #Ejecución exitosa en Azure - Irvin
   @Escenario3 @MontoMayor @Unhappy
   Scenario Outline: "<Caso de Prueba>" El usuario intenta retirar un monto mayor a lo permitido
     Given que el usuario está en la página de inicio de sesión
@@ -108,7 +108,7 @@ Feature: Retiro de Aportes Voluntarios
     Examples:
       | Caso de Prueba | tipo documento | usuario  | contraseña   | monto    |
       | CP25           | DNI            | 06540138 | Cercania2024 | 99999999 |
-
+  #Ejecución exitosa en Azure - Irvin
   @Escenario4 @MontoMenor @UnHappy
   Scenario Outline: "<Caso de Prueba>" El usuario intenta retirar un monto menor a lo permitido
     Given que el usuario está en la página de inicio de sesión
