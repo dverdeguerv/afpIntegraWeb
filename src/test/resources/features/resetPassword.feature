@@ -40,7 +40,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
 #      | CP09           | CIA               | 72777884   | Cercania2024     |
 #      | CP10           | CFA               | 31974330   | Cercania2024     |
 #repite en login
-  @Escenario2 @UsuarioIncompleto @UnHappy
+  @Escenario2 @NumeroIncompletoCambioContraseña @UnHappy
   Scenario Outline: "<Caso de prueba>" El usuario no puede cambiar la contraseña por usuario incompleto
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona la opción de ¿Olvidaste tu contraseña?
