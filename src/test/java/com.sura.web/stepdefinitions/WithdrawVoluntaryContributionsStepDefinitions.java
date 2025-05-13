@@ -33,7 +33,7 @@ public class WithdrawVoluntaryContributionsStepDefinitions {
 
     @And("el usuario selecciona el tipo de retiro {string}")
     public void elUsuarioSeleccionaElTipoDeRetiro(String tipo_retiro) {
-        theActorInTheSpotlight().attemptsTo(WaitFor.seconds(50));
+       // theActorInTheSpotlight().attemptsTo(WaitFor.seconds(3));
         theActorInTheSpotlight().attemptsTo(SelectWithdrawType.click(tipo_retiro));
     }
 

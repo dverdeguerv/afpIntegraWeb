@@ -19,7 +19,7 @@ public class OutlookStepDefinitions {
 
     @And("el usuario cierra va ventana modal informativa")
     public void el_usuario_cierra_va_ventana_modal_informativa() {
-        theActorInTheSpotlight().attemptsTo(WaitFor.seconds(10));
+       // theActorInTheSpotlight().attemptsTo(WaitFor.seconds(5));
         theActorInTheSpotlight().attemptsTo(CloseModalPresent.close());
     }
 
@@ -40,9 +40,9 @@ public class OutlookStepDefinitions {
                 EnterText.into(LoginOutlookPage.INP_PASSWORD_USER,clave),
                 ClickElement.on(LoginOutlookPage.NEXT_BUTTON,false),
                 ClickElement.on(LoginOutlookPage.BTN_YES_NOT_OPTION,false, "Sí"),
-                WaitForPageToLoad.withTimeout(10),
-                ClickElement.on(OutlookPage.ACCOUNT_1, false),
-                WaitForPageToLoad.withTimeout(10)
+              //  WaitForPageToLoad.withTimeout(10),
+                ClickElement.on(OutlookPage.ACCOUNT_1, false)
+             //   WaitForPageToLoad.withTimeout(10)
         );
     }
 
@@ -52,10 +52,11 @@ public class OutlookStepDefinitions {
         theActorInTheSpotlight().attemptsTo(
                 WaitFor.seconds(10),
                 ClickElement.on(OutlookPage.TXT_SEARCH,false),
-                WaitFor.seconds(10),
+                WaitFor.seconds(5),
                 EnterText.into(OutlookPage.TXT_SEARCH,asunto),
+                WaitFor.seconds(10),
                 ClickElement.on(OutlookPage.BTN_SEARCH,false),
-                WaitFor.seconds(2),
+                WaitFor.seconds(5),
                 SelectFirstEmail.now()
         );
     }
