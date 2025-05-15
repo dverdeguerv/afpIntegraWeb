@@ -6,8 +6,11 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import questions.ElementVisible;
 import questions.LoginQuestions;
+import tasks.common.ClickElement;
+import tasks.common.EnterText;
 import tasks.login.*;
 import ui.LoginPage;
+import ui.WithdrawVoluntaryContributionsPage;
 
 import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
 import static net.serenitybdd.screenplay.actors.OnStage.theActorCalled;
@@ -26,7 +29,10 @@ public class LoginStepDefinitions {
 
     @And("el usuario selecciona el tipo de documento {string}")
     public void elUsuarioSeleccionaElTipoDeDocumento(String typeDocument) {
-        theActorInTheSpotlight().attemptsTo(SelectDocumentType.withData(typeDocument));
+        theActorInTheSpotlight().attemptsTo(
+                ClickElement.on(LoginPage.DOCUMENT_TYPE_DROPDOWN,false),
+                ClickElement.on(LoginPage.CLICK_OPTION_TYPE_DROPDOWN,false, typeDocument)
+        );
     }
 
     @And("el usuario ingresa el nombre de usuario {string}")
@@ -41,7 +47,9 @@ public class LoginStepDefinitions {
 
     @And("el usuario hace clic en el botón de inicio de sesión")
     public void elUsuarioHaceClicEnElBotónDeInicioDeSesión() {
-        theActorInTheSpotlight().attemptsTo(new ButtonEnter());
+        theActorInTheSpotlight().attemptsTo(
+                ClickElement.on(LoginPage.LOGIN_BUTTON,false)
+        );
     }
 
     @Then("el usuario debería ver el mensaje de error {string}")
@@ -102,4 +110,11 @@ public class LoginStepDefinitions {
                 LoginPage.VALIDAR_MENSAJE_DATOSINCORRECT), is(true)));
     }
 
+    @And("el usuario ingresa el número de documento {string} y contraseña {string}")
+    public void elUsuarioIngresaElNúmeroDeDocumentoYLaContraseña(String num_doc, String pass) {
+        theActorInTheSpotlight().attemptsTo(
+                EnterText.into(LoginPage.USERNAME_FIELD,num_doc.trim()),
+                EnterText.into(LoginPage.PASSWORD_FIELD,pass.trim())
+        );
+    }
 }
