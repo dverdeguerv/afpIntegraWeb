@@ -2,13 +2,6 @@ trigger:
   - develop
 
 parameters:
-
-  # Simular checkboxes con una lista separada por comas
-  - name: distritos
-    displayName: "Selecciona los Distritos (separados por comas)"
-    type: string
-    default: "Jesús María, Lince, San Isidro"
-
   - name: tags
     displayName: 'Tags'
     type: string
