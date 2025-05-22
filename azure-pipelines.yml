@@ -18,7 +18,7 @@ parameters:
     values:
       # Este valor será dinámico según el entorno seleccionado
       - default-option
-      -
+
   - name: tags
     displayName: 'Tags'
     type: string
