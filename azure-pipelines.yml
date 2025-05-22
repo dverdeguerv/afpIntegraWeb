@@ -2,6 +2,23 @@ trigger:
   - develop
 
 parameters:
+  - name: environment
+    displayName: "Select Environment"
+    type: string
+    default: dev
+    values:
+      - dev
+      - staging
+      - prod
+
+  - name: option
+    displayName: "Select Option"
+    type: string
+    default: default-option
+    values:
+      # Este valor será dinámico según el entorno seleccionado
+      - default-option
+      -
   - name: tags
     displayName: 'Tags'
     type: string
