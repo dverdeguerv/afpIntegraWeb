@@ -2,20 +2,11 @@ trigger:
   - develop
 
 parameters:
-  - name: environment2
-    displayName: "Select Environment"
-    type: string
-    default: dev
-    values:
-      - dev
-      - staging
-      - prod
 
-  # Checkbox para seleccionar distritos (simulado con un parámetro de tipo object)
   - name: distritos
     displayName: "Selecciona los Distritos"
     type: object
-    default: [ ]
+    default: []
     values:
       - Jesús María
       - Lince
