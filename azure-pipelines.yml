@@ -2,7 +2,7 @@ trigger:
   - develop
 
 parameters:
-  - name: environment
+  - name: environment2
     displayName: "Select Environment"
     type: string
     default: dev
