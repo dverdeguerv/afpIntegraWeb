@@ -11,13 +11,20 @@ parameters:
       - staging
       - prod
 
-  - name: option
-    displayName: "Select Option"
-    type: string
-    default: default-option
+  # Checkbox para seleccionar distritos (simulado con un parámetro de tipo object)
+  - name: distritos
+    displayName: "Selecciona los Distritos"
+    type: object
+    default: [ ]
     values:
-      # Este valor será dinámico según el entorno seleccionado
-      - default-option
+      - Jesús María
+      - Lince
+      - San Isidro
+      - La Esperanza
+      - Trujillo
+      - El Porvenir
+      - Lambayeque
+      - Chiclayo
 
   - name: tags
     displayName: 'Tags'
