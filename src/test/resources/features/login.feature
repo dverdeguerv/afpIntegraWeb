@@ -13,18 +13,55 @@ Feature: Iniciar sesión en la aplicación web
     And   el usuario cierra va ventana modal informativa
     Then  el usuario valida el mensaje de bienvenida
 
+    @example1
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   |
       | CP01           | DNI            | 72159283         | Cercania2024 |
+
+    @example2
+    Examples:
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   |
       | CP02           | CE             | 001108718        | Cercania2024 |
+
+    @example3
+    Examples:
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   |
       | CP03           | PAS            | D588394          | Cercania2024 |
-##      | CP04           | PTP            | 85808405   | Cercania2024 |
-#      | CP05           | CRE            | 09783628   | Cercania2024 |
-#      | CP06           | CIE            | 0962710232 | Cercania2024 |
-#      | CP07           | CSR            | 742402050  | Cercania2024 |
-#      | CP08           | CPP            | 1234567890 | Cercania2024 |
-#      | CP09           | CIA            | 72777884   | Cercania2024 |
-#      | CP10           | CFA            | 31974330   | Cercania2024|
+
+    @example4
+    Examples:
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   |
+      | CP04           | PTP            | 85808405         | Cercania2024 |
+
+    @example5
+    Examples:
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   |
+      | CP05           | CRE            | 09783628         | Cercania2024 |
+
+    @example6
+    Examples:
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   |
+      | CP06           | CIE            | 0962710232       | Cercania2024 |
+
+    @example7
+    Examples:
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   |
+      | CP07           | CSR            | 742402050        | Cercania2024 |
+
+    @example8
+    Examples:
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   |
+      | CP08           | CPP            | 1234567890       | Cercania2024 |
+
+    @example9
+    Examples:
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   |
+      | CP09           | CIA            | 72777884         | Cercania2024 |
+
+    @example10
+    Examples:
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   |
+      | CP10           | CFA            | 31974330         | Cercania2024 |
 
   @Escenario2 @NumeroDocIncompletoIniciarSesion @UnHappy
   Scenario Outline: "<Caso de Prueba>" El usuario no puede iniciar sesión por el usuario incompleto
