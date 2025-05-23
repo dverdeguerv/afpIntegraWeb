@@ -43,20 +43,6 @@ variables:
   EXECUTION_ENV: 'AWS'  # Establece la variable de entorno a AWS
 
 stages:
-  - stage: ValidarSeleccion
-    displayName: "Validar Selección"
-    jobs:
-      - job: MostrarSeleccion
-        steps:
-          - script: |
-              echo "Distritos seleccionados: ${{ parameters.distritos }}"
-              # Dividir la lista en un array (opcional, si necesitas procesar los valores)
-              IFS=',' read -r -a distritosArray <<< "${{ parameters.distritos }}"
-              echo "Distritos procesados:"
-              for distrito in "${distritosArray[@]}"; do
-                echo "- $distrito"
-              done
-
   - stage: 'Build'
     displayName: 'Construcción'
     variables:
