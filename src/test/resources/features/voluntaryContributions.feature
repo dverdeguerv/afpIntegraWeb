@@ -7,9 +7,8 @@ Feature: Aportes Voluntarios
   @Escenario1 @SinFinPrevisional @Happy
   Scenario Outline: "<Caso de Prueba>" El usuario abre una cuenta de aportes voluntarios sin fin previsional de tipo "<tipo fondo>"
     Given que el usuario está en la página de inicio de sesión
-    When el usuario selecciona el tipo de documento "<tipo documento>"
-    And  el usuario ingresa el nombre de usuario "<usuario>"
-    And  el usuario ingresa la contraseña "<contraseña>"
+    When el usuario selecciona el tipo de documento "<Tipo Documento>"
+    And  el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
     And  el usuario hace clic en el botón de inicio de sesión
     Then el usuario valida el mensaje de bienvenida
     And  el usuario cierra va ventana modal informativa
@@ -22,18 +21,27 @@ Feature: Aportes Voluntarios
     When el usuario hace clic en Abrir Cuenta
     Then el usuario valida que la cuenta se haya creado correctamente
 
+    @CP0084_Abrir_Cuenta_Sin_Fin_Prevision_Fondo1
     Examples:
-      | Caso de Prueba | tipo documento | usuario  | contraseña   | tipo fondo |
-      | CP01           | DNI            | 40038791 | Cercania2024 | Fondo 1    |
-      | CP02           | DNI            | 44189028 | Cercania2024 | Fondo 2    |
-      | CP03           | DNI            | 08037123 | Cercania2024 | Fondo 3    |
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | tipo fondo |
+      | CP0084         | DNI            | 40038791         | Cercania2024 | Fondo 1    |
+
+    @CP0085_Abrir_Cuenta_Sin_Fin_Prevision_Fondo2
+    Examples:
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | tipo fondo |
+      | CP0085         | DNI            | 44189028         | Cercania2024 | Fondo 2    |
+
+    @CP0086_Abrir_Cuenta_Sin_Fin_Prevision_Fondo3
+    Examples:
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | tipo fondo |
+      | CP0086         | DNI            | 08037123         | Cercania2024 | Fondo 3    |
+
 #Ejecución exitosa en Azure - Irvin
   @Escenario2 @ConFinPrevisional @Happy
   Scenario Outline: "<Caso de Prueba>" El usuario abre una cuenta de aportes voluntarios con fin previsional de tipo "<tipo fondo>"
     Given que el usuario está en la página de inicio de sesión
-    When el usuario selecciona el tipo de documento "<tipo documento>"
-    And  el usuario ingresa el nombre de usuario "<usuario>"
-    And  el usuario ingresa la contraseña "<contraseña>"
+    When el usuario selecciona el tipo de documento "<Tipo Documento>"
+    And  el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
     And  el usuario hace clic en el botón de inicio de sesión
     Then el usuario valida el mensaje de bienvenida
     And  el usuario cierra va ventana modal informativa
@@ -46,12 +54,20 @@ Feature: Aportes Voluntarios
     When el usuario hace clic en Abrir Cuenta
     Then el usuario valida que la cuenta se haya creado correctamente
 
+    @CP0087_Abrir_Cuenta_Con_Fin_Prevision_Fondo1
     Examples:
-      | Caso de Prueba | tipo documento | usuario  | contraseña   | tipo fondo |
-      | CP04           | CIA            | 72777884 | Cercania2024 | Fondo 1    |
-      | CP05           | DNI            | 47272121 | Cercania2024 | Fondo 2    |
-      | CP06           | DNI            | 32736818 | Cercania2024 | Fondo 3    |
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | tipo fondo |
+      | CP0087         | CIA            | 72777884         | Cercania2024 | Fondo 1    |
 
+    @CP0088_Abrir_Cuenta_Con_Fin_Prevision_Fondo2
+    Examples:
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | tipo fondo |
+      | CP0088         | DNI            | 47272121         | Cercania2024 | Fondo 2    |
+
+    @CP0089_Abrir_Cuenta_Con_Fin_Prevision_Fondo3
+    Examples:
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | tipo fondo |
+      | CP0089         | DNI            | 32736818         | Cercania2024 | Fondo 3    |
 
 #Ejecución exitosa en Azure - Irvin
   @Escenario3 @SinFinPrevisional @Alternativo @Happy
@@ -61,9 +77,8 @@ Feature: Aportes Voluntarios
     When  el usuario hace la búsqueda de Abrir una cuenta de Aportes Aporte Voluntarios
     And  el usuario hace clic en la opción Abrir una cuenta de Aportes Aporte Voluntarios
     And  el usuario hace clic en el botón iniciar trámite
-    When el usuario selecciona el tipo de documento "<tipo documento>"
-    And  el usuario ingresa el nombre de usuario "<usuario>"
-    And  el usuario ingresa la contraseña "<contraseña>"
+    When el usuario selecciona el tipo de documento "<Tipo Documento>"
+    And  el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
     And  el usuario hace clic en el botón de inicio de sesión
     And  el usuario hace clic a Empecemos
     And  el usuario selecciona Abrir Una Cuenta "Con Aportes Voluntarios Sin Fin Previsional"
@@ -72,19 +87,27 @@ Feature: Aportes Voluntarios
     When el usuario hace clic en Abrir Cuenta
     Then el usuario valida que la cuenta se haya creado correctamente
 
+    @CP0090_Abrir_Cuenta_Sin_Fin_Prevision_Alternativo_Fondo1
     Examples:
-      | Caso de Prueba | tipo documento | usuario  | contraseña   | tipo fondo |
-      | CP07           | DNI            | 01770753 | Cercania2024 | Fondo 1    |
-      | CP08           | DNI            | 71122150 | Cercania2024 | Fondo 2    |
-      | CP09           | DNI            | 15862996 | Cercania2024 | Fondo 3    |
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | tipo fondo |
+      | CP0090         | DNI            | 01770753         | Cercania2024 | Fondo 1    |
+
+    @CP0091_Abrir_Cuenta_Sin_Fin_Prevision_Alternativo_Fondo2
+    Examples:
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | tipo fondo |
+      | CP0091         | DNI            | 71122150         | Cercania2024 | Fondo 2    |
+
+    @CP0092_Abrir_Cuenta_Sin_Fin_Prevision_Alternativo_Fondo3
+    Examples:
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | tipo fondo |
+      | CP0092         | DNI            | 15862996         | Cercania2024 | Fondo 3    |
 
   #Ejecución exitosa en Azure - Irvin  #primero pasa el proceso y segunda vez mensaje que ya esta en proceso
   @Escenario4 @SolicitudProceso @Unhappy
   Scenario Outline: "<Caso de Prueba>" El usuario crea solicitud de aportes voluntarios y validar que ya tiene solicitud en proceso
     Given que el usuario está en la página de inicio de sesión
-    When el usuario selecciona el tipo de documento "<tipo documento>"
-    And  el usuario ingresa el nombre de usuario "<usuario>"
-    And  el usuario ingresa la contraseña "<contraseña>"
+    When el usuario selecciona el tipo de documento "<Tipo Documento>"
+    And  el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
     And  el usuario hace clic en el botón de inicio de sesión
     Then el usuario valida el mensaje de bienvenida
     And  el usuario cierra va ventana modal informativa
@@ -105,9 +128,10 @@ Feature: Aportes Voluntarios
     When el usuario hace clic en Abrir Cuenta
     Then el usuario valida que tiene solicitud de aportes voluntarios en proceso
 
+    @CP0093_Solicitud_En_Proceso_Sin_Fin_Prevision
     Examples:
-      | Caso de Prueba | tipo documento | usuario  | contraseña   | tipo fondo |
-      | CP10          | DNI            | 01700842 | Cercania2024 | Fondo 1    |
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | tipo fondo |
+      | CP0093         | DNI            | 01700842         | Cercania2024 | Fondo 1    |
 
     #deposito bloqueado
   @Escenario5 @SinFinPrevisional @Deposito
