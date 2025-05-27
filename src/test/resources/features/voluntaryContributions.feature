@@ -5,7 +5,7 @@ Feature: Aportes Voluntarios
   Para gestión de ahorros
 #Ejecución exitosa en Azure - Irvin
   @Escenario1 @SinFinPrevisional @Happy
-  Scenario Outline: "<Caso de Prueba>" El usuario abre una cuenta de aportes voluntarios sin fin previsional de tipo "<tipo fondo>"
+  Scenario Outline: <Caso de Prueba> - El usuario abre una cuenta de aportes voluntarios sin fin previsional de tipo "<tipo fondo>"
     Given que el usuario está en la página de inicio de sesión
     When el usuario selecciona el tipo de documento "<Tipo Documento>"
     And  el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
@@ -38,7 +38,7 @@ Feature: Aportes Voluntarios
 
 #Ejecución exitosa en Azure - Irvin
   @Escenario2 @ConFinPrevisional @Happy
-  Scenario Outline: "<Caso de Prueba>" El usuario abre una cuenta de aportes voluntarios con fin previsional de tipo "<tipo fondo>"
+  Scenario Outline: <Caso de Prueba> - El usuario abre una cuenta de aportes voluntarios con fin previsional de tipo "<tipo fondo>"
     Given que el usuario está en la página de inicio de sesión
     When el usuario selecciona el tipo de documento "<Tipo Documento>"
     And  el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
@@ -71,7 +71,7 @@ Feature: Aportes Voluntarios
 
 #Ejecución exitosa en Azure - Irvin
   @Escenario3 @SinFinPrevisional @Alternativo @Happy
-  Scenario Outline: "<Caso de Prueba>" El usuario desde la pagina AFP Integra abre una cuenta de aportes voluntarios sin fin previsional de tipo "<tipo fondo>"
+  Scenario Outline: <Caso de Prueba> - El usuario desde la pagina AFP Integra abre una cuenta de aportes voluntarios sin fin previsional de tipo "<tipo fondo>"
     Given que el usuario está en la página principal
     And   el usuario acepta el cookis
     When  el usuario hace la búsqueda de Abrir una cuenta de Aportes Aporte Voluntarios
@@ -104,7 +104,7 @@ Feature: Aportes Voluntarios
 
   #Ejecución exitosa en Azure - Irvin  #primero pasa el proceso y segunda vez mensaje que ya esta en proceso
   @Escenario4 @SolicitudProceso @Unhappy
-  Scenario Outline: "<Caso de Prueba>" El usuario crea solicitud de aportes voluntarios y validar que ya tiene solicitud en proceso
+  Scenario Outline: <Caso de Prueba> - El usuario crea solicitud de aportes voluntarios y validar que ya tiene solicitud en proceso
     Given que el usuario está en la página de inicio de sesión
     When el usuario selecciona el tipo de documento "<Tipo Documento>"
     And  el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
@@ -135,7 +135,7 @@ Feature: Aportes Voluntarios
 
     #deposito bloqueado
   @Escenario5 @SinFinPrevisional @Deposito
-  Scenario Outline: "<Caso de Prueba>" El usuario abre una cuenta de aportes voluntarios SFP de tipo "<tipo fondo>" y realiza un deposito único con la entidad bancaria "<banco>"
+  Scenario Outline: <Caso de Prueba> - El usuario abre una cuenta de aportes voluntarios SFP de tipo "<tipo fondo>" y realiza un deposito único con la entidad bancaria "<banco>"
     Given que el usuario está en la página de inicio de sesión
     When el usuario selecciona el tipo de documento "<tipo documento>"
     And  el usuario ingresa el nombre de usuario "<usuario>"

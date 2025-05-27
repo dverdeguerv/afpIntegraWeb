@@ -5,7 +5,7 @@ Feature: Cambio de Fondos
   Para gestionar mejor mis inversiones y ahorros
 
   @Escenario1 @CambioFondo @Happy
-  Scenario Outline: "<Caso de Prueba>" El usuario realiza un cambio de su fondo de pensiones a "<fondo de pensión>" exitoso
+  Scenario Outline: <Caso de Prueba> - El usuario realiza un cambio de su fondo de pensiones a "<Fondo de Pensión>" exitoso
     Given que el usuario está en la página de inicio de sesión
     When   el usuario selecciona el tipo de documento "<Tipo Documento>"
     And   el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
@@ -60,7 +60,7 @@ Feature: Cambio de Fondos
       | CP0045         | DNI            | 42282317         | Fondo 1          | Fondo 2                    | Fondo 3                    |
 
   @Escenario2 @SolicitudProceso @UnHappy
-  Scenario Outline: "<Caso de Prueba>" El usuario valida mensaje que tiene una solicitud de cambio de fondo en proceso
+  Scenario Outline: <Caso de Prueba> - El usuario valida mensaje que tiene una solicitud de cambio de fondo en proceso
     Given que el usuario está en la página de inicio de sesión
     When   el usuario selecciona el tipo de documento "<Tipo Documento>"
     And   el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
@@ -87,7 +87,7 @@ Feature: Cambio de Fondos
 
 #escenario alternativo falta implementar (cambio tipo de fondo esta bloqueado en boton si empecemos)
   @Escenario3 @CambioAlternativo @Happy
-  Scenario Outline: "<Caso de Prueba>" El usuario realiza un cambio de su fondo de pensiones desde la página principal con exito
+  Scenario Outline: <Caso de Prueba> - El usuario realiza un cambio de su fondo de pensiones desde la página principal con exito
     Given que el usuario está en la página principal
     And   el usuario acepta el cookis
     And   el usuario hace clic en la opción Cambiar tu Tipo de Fondo

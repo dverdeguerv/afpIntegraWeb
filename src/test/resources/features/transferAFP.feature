@@ -6,7 +6,7 @@ Feature: Traspaso a AFP Integra
 
   #Ejecución exitosa en Azure - Irvin
   @Escenario1 @CambiarmeAqui @Happy
-  Scenario Outline: "<Caso de Prueba>" El usuario valida que el botón "<Posición>" redireccione a la Solicitud de Traspaso a AFP Integra
+  Scenario Outline: <Caso de Prueba> - El usuario valida que el botón "<Posición>" redireccione a la Solicitud de Traspaso a AFP Integra
     Given que el usuario está en la página principal
     And   el usuario acepta el cookis
     When  el usuario hace clic en el botón de Hazte cliente
@@ -41,7 +41,7 @@ Feature: Traspaso a AFP Integra
 
 #escenario ejecucion exitosa en producción
   @Escenario2 @MensajeEstado @Happy
-  Scenario Outline: "<Caso de Prueba>" El usuario con DNI "<caracteristicaDNI>" valida el mensaje "<mensaje>"
+  Scenario Outline: <Caso de Prueba> - El usuario con DNI "<caracteristicaDNI>" valida el mensaje "<mensaje>"
     Given que el usuario está en la página principal
     And  el usuario acepta el cookis
     When el usuario hace clic en el botón de Hazte cliente

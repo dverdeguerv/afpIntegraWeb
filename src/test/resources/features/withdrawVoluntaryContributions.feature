@@ -5,7 +5,7 @@ Feature: Retiro de Aportes Voluntarios
   Para poder disponer de mis fondos según lo requiera.
   #Ejecución exitosa en Azure - Irvin
   @Escenario1 @RetiroParcial @Happy
-  Scenario Outline: "<Caso de Prueba>" El usuario realiza un retiro de aportes voluntarios parcial seleccionando banco "<banco>" y tipo "<tipo de cuenta>"
+  Scenario Outline: <Caso de Prueba> - El usuario realiza un retiro de aportes voluntarios parcial seleccionando banco "<banco>" y tipo "<tipo de cuenta>"
     Given que el usuario está en la página de inicio de sesión
     When   el usuario selecciona el tipo de documento "<Tipo Documento>"
     And   el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
@@ -72,7 +72,7 @@ Feature: Retiro de Aportes Voluntarios
       | CP0055         | DNI            | 72159283         | Cercania2024 | 100.87 | BCP   | Cuenta Corriente Soles | 191-0070994-0-09 |     |
 
   @Escenario2 @RetiroTotal @Happy
-  Scenario Outline: "<Caso de Prueba>" El usuario realiza un retiro de aportes voluntarios total seleccionando banco "<banco>" y tipo "<tipo de cuenta>"
+  Scenario Outline: <Caso de Prueba> - El usuario realiza un retiro de aportes voluntarios total seleccionando banco "<banco>" y tipo "<tipo de cuenta>"
     Given que el usuario está en la página de inicio de sesión
     When el usuario selecciona el tipo de documento "<Tipo Documento>"
     And  el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
@@ -139,7 +139,7 @@ Feature: Retiro de Aportes Voluntarios
 
  #Ejecución exitosa en Azure - Irvin
   @Escenario3 @MontoMayor @Unhappy
-  Scenario Outline: "<Caso de Prueba>" El usuario intenta retirar un monto mayor a lo permitido
+  Scenario Outline: <Caso de Prueba> - El usuario intenta retirar un monto mayor a lo permitido
     Given que el usuario está en la página de inicio de sesión
     When el usuario selecciona el tipo de documento "<Tipo Documento>"
     And  el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
@@ -160,7 +160,7 @@ Feature: Retiro de Aportes Voluntarios
 
   #Ejecución exitosa en Azure - Irvin
   @Escenario4 @MontoMenor @UnHappy
-  Scenario Outline: "<Caso de Prueba>" El usuario intenta retirar un monto menor a lo permitido
+  Scenario Outline: <Caso de Prueba> - El usuario intenta retirar un monto menor a lo permitido
     Given que el usuario está en la página de inicio de sesión
     When el usuario selecciona el tipo de documento "<Tipo Documento>"
     And  el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
@@ -180,7 +180,7 @@ Feature: Retiro de Aportes Voluntarios
       | CP0065         | DNI            | 06540138         | Cercania2024 | 9.99  |
 
   @Escenario5 @CuentaInvalida @UnHappy
-  Scenario Outline: "<Caso de Prueba>" El usuario ingresa el banco "<banco>" y tipo "<tipo de cuenta>" con un número de cuenta no válido
+  Scenario Outline: <Caso de Prueba> - El usuario ingresa el banco "<banco>" y tipo "<tipo de cuenta>" con un número de cuenta no válido
     Given que el usuario está en la página de inicio de sesión
     When el usuario selecciona el tipo de documento "<Tipo Documento>"
     And  el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
@@ -238,7 +238,7 @@ Feature: Retiro de Aportes Voluntarios
       | CP0073         | DNI            | 06540138         | Cercania2024 | SCOTIABANK | Cuenta Corriente Soles | 000000000          |                     |
 
   @Escenario6 @CodigoIncorrecto @UnHappy
-  Scenario Outline: "<Caso de Prueba>" El usuario ingresa el banco "<banco>" y tipo "<tipo de cuenta>" con un código de seguridad incorrecto
+  Scenario Outline: <Caso de Prueba> - El usuario ingresa el banco "<banco>" y tipo "<tipo de cuenta>" con un código de seguridad incorrecto
     Given que el usuario está en la página de inicio de sesión
     When el usuario selecciona el tipo de documento "<Tipo Documento>"
     And  el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
@@ -302,7 +302,7 @@ Feature: Retiro de Aportes Voluntarios
       | CP0081         | DNI            | 40770739         | Cercania2024 | 100   | SCOTIABANK | Cuenta Corriente Soles | 010-0160000              |                         |
 
   @Escenario7 @RetiroSinSaldo @UnHappy
-  Scenario Outline: "<Caso de Prueba>" El usuario intenta retirar sin saldo mínimo
+  Scenario Outline: <Caso de Prueba> - El usuario intenta retirar sin saldo mínimo
     Given que el usuario está en la página de inicio de sesión
     When el usuario selecciona el tipo de documento "<Tipo Documento>"
     And  el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
@@ -321,7 +321,7 @@ Feature: Retiro de Aportes Voluntarios
 
 #escenario alternativo ejecución exitosa
   @Escenario8 @RetiroParcial @Alternativo
-  Scenario Outline: "<Caso de Prueba>" El usuario desde la pagina AFP Integra realiza retiro de aportes voluntarios parcial con banco "<banco>" y tipo "<tipo de cuenta>"
+  Scenario Outline: <Caso de Prueba> - El usuario desde la pagina AFP Integra realiza retiro de aportes voluntarios parcial con banco "<banco>" y tipo "<tipo de cuenta>"
     Given que el usuario está en la página principal
     And   el usuario acepta el cookis
     When  el usuario hace la búsqueda de Retirar de tu cuenta de Aportes Voluntarios
