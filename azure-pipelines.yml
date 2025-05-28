@@ -383,11 +383,28 @@ stages:
                 
                       <p><strong>Detalles de la Ejecución:</strong></p>
                       <ul>
-                      <li>Fecha y Hora de Inicio: <strong>$startTimeFormatted</strong></li>
-                      <li>Fecha y Hora de Finalización: <strong>$endTimeFormatted</strong></li>
-                      <li>Total de Casos: <strong>$totalTestCases</strong></li>
-                      <li>Casos Passed: <strong>$totalPassed</strong></li>
-                      <li>Casos Failed: <strong>$totalFailed</strong></li>
+                      <table border="1" cellpadding="4" cellspacing="0" style="border-collapse:collapse;">
+                        <tr>
+                          <td><strong>Fecha y Hora de Inicio</strong></td>
+                          <td>$startTimeFormatted</td>
+                        </tr>
+                        <tr>
+                          <td><strong>Fecha y Hora de Finalización</strong></td>
+                          <td>$endTimeFormatted</td>
+                        </tr>
+                        <tr>
+                          <td><strong>Total de Casos</strong></td>
+                          <td>$totalTestCases</td>
+                        </tr>
+                        <tr>
+                          <td><strong>Casos Passed</strong></td>
+                          <td>$totalPassed</td>
+                        </tr>
+                        <tr>
+                          <td><strong>Casos Failed</strong></td>
+                          <td>$totalFailed</td>
+                        </tr>
+                      </table>
                       </ul>
                       <p>Puede descargar el reporte desde Azure DevOps haciendo clic en el siguiente enlace: <a href="$buildLink">Ver resultados</a></p>
                       <div>
