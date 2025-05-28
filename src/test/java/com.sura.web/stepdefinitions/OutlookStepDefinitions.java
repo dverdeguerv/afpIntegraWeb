@@ -3,6 +3,7 @@ package com.sura.web.stepdefinitions;
 import io.cucumber.java.en.And;
 import net.serenitybdd.model.environment.EnvironmentSpecificConfiguration;
 import net.thucydides.model.environment.SystemEnvironmentVariables;
+import org.openqa.selenium.Keys;
 import tasks.common.*;
 import tasks.dashboard.CloseModalPresent;
 import tasks.outlook.OpenOutlookAndRetrieveCode;
@@ -54,9 +55,10 @@ public class OutlookStepDefinitions {
                 ClickElement.on(OutlookPage.TXT_SEARCH,false),
                 WaitFor.seconds(5),
                 EnterText.into(OutlookPage.TXT_SEARCH,asunto),
-                WaitFor.seconds(10),
-                ClickElement.on(OutlookPage.TXT_SEARCH,false),
-                ClickElement.on(OutlookPage.BTN_SEARCH,false),
+                WaitFor.seconds(5),
+                PressKey.on(OutlookPage.TXT_SEARCH, Keys.ENTER),
+              //  ClickElement.on(OutlookPage.TXT_SEARCH,false),
+                //ClickElement.on(OutlookPage.BTN_SEARCH,false),
                 WaitFor.seconds(5),
                 SelectFirstEmail.now()
         );
