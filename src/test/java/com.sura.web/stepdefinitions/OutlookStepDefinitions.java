@@ -57,8 +57,6 @@ public class OutlookStepDefinitions {
                 EnterText.into(OutlookPage.TXT_SEARCH,asunto),
                 WaitFor.seconds(5),
                 PressKey.on(OutlookPage.TXT_SEARCH, Keys.ENTER),
-              //  ClickElement.on(OutlookPage.TXT_SEARCH,false),
-                //ClickElement.on(OutlookPage.BTN_SEARCH,false),
                 WaitFor.seconds(5),
                 SelectFirstEmail.now()
         );

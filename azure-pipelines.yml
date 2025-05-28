@@ -315,12 +315,14 @@ stages:
                     $totalCucumberDurationSeconds += $scenarioDurationSeconds
                 
                     # Obtener la duración de Serenity para el escenario
-                    if ($serenityDurations.ContainsKey($element.name)) {
-                      $serenityDuration = $serenityDurations[$element.name]
-                      $serenityDurationSeconds = ([timespan]::Parse($serenityDuration)).TotalSeconds
-                      $totalSerenityDurationSeconds += $serenityDurationSeconds
-                    } else {
-                      $serenityDuration = "No disponible"
+                    $serenityDuration = "No disponible"
+                    foreach ($key in $serenityDurations.Keys) {
+                      if ($element.name -and $key -and ($element.name -like "*$key*" -or $key -like "*$($element.name)*")) {
+                        $serenityDuration = $serenityDurations[$key]
+                        $serenityDurationSeconds = ([timespan]::Parse($serenityDuration)).TotalSeconds
+                        $totalSerenityDurationSeconds += $serenityDurationSeconds
+                        break
+                      }
                     }
                 
                     #Obtener el enlace de video correspondiente
