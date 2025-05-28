@@ -316,9 +316,13 @@ stages:
                 
                     # Obtener la duración de Serenity para el escenario
                     $serenityDuration = "No disponible"
-                    foreach ($key in $serenityDurations.Keys) {
-                      if ($element.name -and $key -and ($element.name -like "*$key*" -or $key -like "*$($element.name)*")) {
-                        $serenityDuration = $serenityDurations[$key]
+                    foreach ($scenario in $serenityData.testSteps) {
+                      # Limpiar el nombre del escenario en Serenity
+                      $desc = $scenario.description -replace '^\d+:\s*', '' -replace '\s*\(.*\)$', ''
+                      # Si el nombre de Cucumber está contenido en la descripción de Serenity
+                      if ($desc -and $element.name -and $desc -like "*$($element.name)*") {
+                        $scenarioDuration = [math]::Round($scenario.duration / 1000, 2)
+                        $serenityDuration = "{0:mm\:ss}" -f ([timespan]::fromseconds($scenarioDuration))
                         $serenityDurationSeconds = ([timespan]::Parse($serenityDuration)).TotalSeconds
                         $totalSerenityDurationSeconds += $serenityDurationSeconds
                         break
