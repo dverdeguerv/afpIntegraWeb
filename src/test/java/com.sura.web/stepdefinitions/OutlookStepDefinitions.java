@@ -55,6 +55,7 @@ public class OutlookStepDefinitions {
                 WaitFor.seconds(5),
                 EnterText.into(OutlookPage.TXT_SEARCH,asunto),
                 WaitFor.seconds(10),
+                ClickElement.on(OutlookPage.TXT_SEARCH,false),
                 ClickElement.on(OutlookPage.BTN_SEARCH,false),
                 WaitFor.seconds(5),
                 SelectFirstEmail.now()
