@@ -20,7 +20,10 @@ public class ResetPasswordStepDefinitions {
 
     @When("el usuario selecciona la opción de ¿Olvidaste tu contraseña?")
     public void elUsuarioSeleccionaLaOpciónDe() {
-        theActorInTheSpotlight().attemptsTo(new ButtonResetPassword());
+        theActorInTheSpotlight().attemptsTo(
+                new ButtonResetPassword(),
+                WaitFor.seconds(2)
+        );
     }
 
     @And("el usuario envía el mensaje de verificación al correo electrónico")
