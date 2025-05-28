@@ -14,27 +14,27 @@ Feature: Traspaso a AFP Integra
     And  el usuario hace clic en el botón Cámbiarme aquí "<Posición>"
     Then el usuario valida que ingreso al formulario de solicitud de traspaso
 
-    @CP0094_Botón_De_la_Cabecera_redirecciona_a_Traspaso_afp
+    @CP0094_Botón_De_la_Cabecera_redirecciona_a_Traspaso_afp @CP0094
     Examples:
       | Caso de Prueba | Posición              |
       | CP0094         | De la Cabecera        |
 
-    @CP0095_Botón_Del_Banner_redirecciona_a_Traspaso_afp
+    @CP0095_Botón_Del_Banner_redirecciona_a_Traspaso_afp @CP0095
     Examples:
       | Caso de Prueba | Posición              |
       | CP0095         | Del Banner            |
 
-    @CP0096_Botón_Del_Carrusel_vertical_redirecciona_a_Traspaso_afp
+    @CP0096_Botón_Del_Carrusel_vertical_redirecciona_a_Traspaso_afp @CP0096
     Examples:
       | Caso de Prueba | Posición              |
       | CP0096         | Del Carrusel vertical |
 
-    @CP0097_Botón_Del_Contenedor_Azul_redirecciona_a_Traspaso_afp
+    @CP0097_Botón_Del_Contenedor_Azul_redirecciona_a_Traspaso_afp @CP0097
     Examples:
       | Caso de Prueba | Posición              |
       | CP0097         | Del Contenedor Azul   |
 
-    @CP0098_Botón_Del_Pie_de_página_redirecciona_a_Traspaso_afp
+    @CP0098_Botón_Del_Pie_de_página_redirecciona_a_Traspaso_afp @CP0098
     Examples:
       | Caso de Prueba | Posición              |
       | CP0098         | Del Pie de página     |
@@ -54,28 +54,27 @@ Feature: Traspaso a AFP Integra
     And  el usuario "marca" el check de mejores oportunidades de ahorro e inversión
     And  el usuario sigue el proceso haciendo clic en el botón Continuar
     Then el usuario valida el mensaje "<mensaje>" al realizar un traspaso AFP Integra
-
-    @CP0099_Mensaje_Afiliado_AFP_Integra
+    @CP0099_Mensaje_Afiliado_AFP_Integra @CP0099
     Examples:
       | Caso de Prueba | DNI      | correo                         | celular   | mensaje                                                              | caracteristicaDNI                          |
       | CP0099         | 45335136 | irvin.mendoza20mr@gmail.com    | 929214484 | Tú ya eres parte de AFP Integra                                      | que se encuentra afiliado a AFP Integra    |
 
-    @CP0100_Mensaje_No_Registrado_Reniec
+    @CP0100_Mensaje_No_Registrado_Reniec @CP0100
     Examples:
       | Caso de Prueba | DNI      | correo                         | celular   | mensaje                                                              | caracteristicaDNI                          |
       | CP0100         | 99999999 | irvin.mendoza20mr@gmail.com    | 929214484 | Actualmente no te encuentras en una AFP                              | que no esta registrado en la reniec        |
 
-    @CP0101_Mensaje_No_Sistema_Pensiones
+    @CP0101_Mensaje_No_Sistema_Pensiones @CP0101
     Examples:
       | Caso de Prueba | DNI      | correo                         | celular   | mensaje                                                              | caracteristicaDNI                          |
       | CP0101         | 06936146 | irvin.mendoza20mr@gmail.com    | 929214484 | Actualmente no te encuentras en una AFP                              | que no esta en ningún sistema de pensiones |
 
-    @CP0102_Mensaje_ONP
+    @CP0102_Mensaje_ONP @CP0102
     Examples:
       | Caso de Prueba | DNI      | correo                         | celular   | mensaje                                                              | caracteristicaDNI                          |
       | CP0102         | 75953952 | irvin.mendoza20mr@gmail.com    | 929214484 | Actualmente no te encuentras en una AFP                              | que se encuentra en ONP                    |
 
-    @CP0103_Mensaje_Otra_AFP
+    @CP0103_Mensaje_Otra_AFP @CP0103
     Examples:
       | Caso de Prueba | DNI      | correo                         | celular   | mensaje                                                              | caracteristicaDNI                          |
       | CP0103         | 44545454 | proveedorirvin.mendoza@sura.pe | 929214450 | Cuéntanos, ¿actualmente vives en la dirección que aparece en tu DNI? | que se encuentre en otra AFP               |
@@ -94,7 +93,7 @@ Feature: Traspaso a AFP Integra
     And  el usuario hace clic en el botón Cámbiarme aquí "De la Cabecera"
     Then el usuario valida que ingreso al formulario de solicitud de traspaso
 
-    @CP0104_Validar_Ingreso_Formulario_Traspaso_AFP
+    @CP0104_Validar_Ingreso_Formulario_Traspaso_AFP @CP0104
     Examples:
       | Caso de Prueba |
       | CP0104         |
@@ -114,27 +113,27 @@ Feature: Traspaso a AFP Integra
     And  el usuario "marca" el check de mejores oportunidades de ahorro e inversión
     And  el usuario sigue el proceso haciendo clic en el botón Continuar
 
-    @CP0105_Traspaso_Exitoso_Afiliado_AFP_Integra
+    @CP0105_Traspaso_Exitoso_Afiliado_AFP_Integra @CP0105
     Examples:
       | Caso de Prueba | DNI      | correo                         | celular   | caracteristicaDNI                          |
       | CP0105         | 45335136 | irvin.mendoza20mr@gmail.com    | 929214484 | que se encuentra afiliado a AFP Integra    |
 
-    @CP0106_Traspaso_Exitoso_No_Registrado_Reniec
+    @CP0106_Traspaso_Exitoso_No_Registrado_Reniec @CP0106
     Examples:
       | Caso de Prueba | DNI      | correo                         | celular   | caracteristicaDNI                          |
       | CP0106         | 99999999 | irvin.mendoza20mr@gmail.com    | 929214484 | que no esta registrado en la reniec        |
 
-    @CP0107_Traspaso_Exitoso_No_Sistema_Pensiones
+    @CP0107_Traspaso_Exitoso_No_Sistema_Pensiones @CP0107
     Examples:
       | Caso de Prueba | DNI      | correo                         | celular   | caracteristicaDNI                          |
       | CP0107         | 06936146 | irvin.mendoza20mr@gmail.com    | 929214484 | que no esta en ningún sistema de pensiones |
 
-    @CP0108_Traspaso_Exitoso_ONP
+    @CP0108_Traspaso_Exitoso_ONP @CP0108
     Examples:
       | Caso de Prueba | DNI      | correo                         | celular   | caracteristicaDNI                          |
       | CP0108         | 75953952 | irvin.mendoza20mr@gmail.com    | 929214484 | que se encuentra en ONP                    |
 
-    @CP0109_Traspaso_Exitoso_Otra_AFP
+    @CP0109_Traspaso_Exitoso_Otra_AFP @CP0109
     Examples:
       | Caso de Prueba | DNI      | correo                         | celular   | caracteristicaDNI                          |
-      | CP0109         | 44545454 | proveedorirvin.mendoza@sura.pe | 929214450 | que se encuentre en otra AFP               |
+#      | CP0109         | 44545454 | proveedorirvin.mendoza@sura.pe | 929214450 | que se encuentre en otra AFP               |

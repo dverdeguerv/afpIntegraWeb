@@ -27,55 +27,55 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     And   el usuario hace clic en el botón de inicio de sesión
     Then  el usuario valida el mensaje de bienvenida
 
-    @CP0016_Cambiar_Contraseña_DNI
+    @CP0016_Cambiar_Contraseña_DNI @CP0016
     Examples:
-      | Caso de Prueba | Tipo de Documento | Usuario    | Nueva Contraseña |
-      | CP0016         | DNI               | 00797231   | Cercania2024     |
+      | Caso de Prueba | Tipo de Documento | Usuario  | Nueva Contraseña |
+      | CP0016         | DNI               | 00797231 | Cercania2024     |
 
-    @CP0017_Cambiar_Contraseña_CE
+    @CP0017_Cambiar_Contraseña_CE @CP0017
     Examples:
-      | Caso de Prueba | Tipo de Documento | Usuario    | Nueva Contraseña |
-      | CP0017         | CE                | 001108718  | Cercania2024     |
+      | Caso de Prueba | Tipo de Documento | Usuario   | Nueva Contraseña |
+      | CP0017         | CE                | 001108718 | Cercania2024     |
 
-    @CP0018_Cambiar_Contraseña_PAS
+    @CP0018_Cambiar_Contraseña_PAS @CP0018
     Examples:
-      | Caso de Prueba | Tipo de Documento | Usuario    | Nueva Contraseña |
-      | CP0018         | PAS               | D588394    | Cercania2024     |
+      | Caso de Prueba | Tipo de Documento | Usuario | Nueva Contraseña |
+      | CP0018         | PAS               | D588394 | Cercania2024     |
 
-    @CP0019_Cambiar_Contraseña_PTP
+    @CP0019_Cambiar_Contraseña_PTP @CP0019
     Examples:
-      | Caso de Prueba | Tipo de Documento | Usuario    | Nueva Contraseña |
-      | CP0019         | PTP               | 85808405   | Cercania2024     |
+      | Caso de Prueba | Tipo de Documento | Usuario  | Nueva Contraseña |
+      | CP0019         | PTP               | 85808405 | Cercania2024     |
 
-    @CP0020_Cambiar_Contraseña_CRE
+    @CP0020_Cambiar_Contraseña_CRE @CP0020
     Examples:
-      | Caso de Prueba | Tipo de Documento | Usuario    | Nueva Contraseña |
-      | CP0020         | CRE               | 09783628   | Cercania2024     |
+      | Caso de Prueba | Tipo de Documento | Usuario  | Nueva Contraseña |
+      | CP0020         | CRE               | 09783628 | Cercania2024     |
 
-    @CP0021_Cambiar_Contraseña_CIE
+    @CP0021_Cambiar_Contraseña_CIE @CP0021
     Examples:
       | Caso de Prueba | Tipo de Documento | Usuario    | Nueva Contraseña |
       | CP0021         | CIE               | 0962710232 | Cercania2024     |
 
-    @CP0022_Cambiar_Contraseña_CSR
+    @CP0022_Cambiar_Contraseña_CSR @CP0022
     Examples:
-      | Caso de Prueba | Tipo de Documento | Usuario    | Nueva Contraseña |
-      | CP0022         | CSR               | 742402050  | Cercania2024     |
+      | Caso de Prueba | Tipo de Documento | Usuario   | Nueva Contraseña |
+      | CP0022         | CSR               | 742402050 | Cercania2024     |
 
-    @CP0023_Cambiar_Contraseña_CPP
+    @CP0023_Cambiar_Contraseña_CPP @CP0023
     Examples:
       | Caso de Prueba | Tipo de Documento | Usuario    | Nueva Contraseña |
       | CP0023         | CPP               | 1234567890 | Cercania2024     |
 
-    @CP0024_Cambiar_Contraseña_CIA
+    @CP0024_Cambiar_Contraseña_CIA @CP0024
     Examples:
-      | Caso de Prueba | Tipo de Documento | Usuario    | Nueva Contraseña |
-      | CP0024         | CIA               | 72777884   | Cercania2024     |
+      | Caso de Prueba | Tipo de Documento | Usuario  | Nueva Contraseña |
+      | CP0024         | CIA               | 72777884 | Cercania2024     |
 
-    @CP0025_Cambiar_Contraseña_CFA
+    @CP0025_Cambiar_Contraseña_CFA @CP0025
     Examples:
-      | Caso de Prueba | Tipo de Documento | Usuario    | Nueva Contraseña |
-      | CP0025         | CFA               | 31974330   | Cercania2024     |
+      | Caso de Prueba | Tipo de Documento | Usuario  | Nueva Contraseña |
+      | CP0025         | CFA               | 31974330 | Cercania2024     |
 
 #repite en login
   @Escenario2 @NumeroIncompletoCambioContraseña @UnHappy
@@ -86,7 +86,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     And   el usuario ingresa el nombre de usuario "<usuario>"
     Then  el usuario debería ver el mensaje de campo user incompleto "No es un campo valido"
 
-    @CP0026_Cambiar_Contraseña_Usuario_Incompleto
+    @CP0026_Cambiar_Contraseña_Usuario_Incompleto @CP0026
     Examples:
       | Caso de Prueba | tipoDocumento | usuario |
       | CP0026         | DNI           | 71      |
@@ -100,7 +100,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     And   el usuario hace clic en el siguiente botón
     Then  el usuario debería ver el mensaje de campo user inválido "Puede que no hayas ingresado correctamente tus datos o que no seas cliente de AFP Integra."
 
-    @CP0027_Cambiar_Contraseña_Usuario_Inválido
+    @CP0027_Cambiar_Contraseña_Usuario_Inválido @CP0027
     Examples:
       | Caso de Prueba | tipoDocumento | usuario   |
       | CP0027         | CE            | 001108710 |
@@ -114,7 +114,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     And   el usuario hace clic en el siguiente botón
     Then  el usuario deberia ver el mensaje de actualizar tus datos
 
-    @CP0028_Cambiar_Contraseña_Correo_No_Registrado
+    @CP0028_Cambiar_Contraseña_Correo_No_Registrado @CP0028
     Examples:
       | Caso de Prueba | tipoDocumento | usuario  |
       | CP0028         | DNI           | 01700842 |
@@ -148,7 +148,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     And   el usuario hace clic en el botón de inicio de sesión
     Then  el usuario valida el mensaje de bienvenida
 
-    @CP0029_Cambiar_Contraseña_Bloqueo_Usuario
+    @CP0029_Cambiar_Contraseña_Bloqueo_Usuario @CP0029
     Examples:
       | Caso de Prueba | Tipo de Documento | Usuario  | Nueva Contraseña |
       | CP0029         | DNI               | 21535926 | Cercania2024     |
@@ -178,53 +178,52 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     And   el usuario ingresa la contraseña "<Nueva Contraseña>"
     And   el usuario hace clic en el botón de inicio de sesión
     Then  el usuario valida el mensaje de bienvenida
-
-    @CP0030_Cambiar_Contrasena_DNI_Desde_Pagina_Inicio
+    @CP0030_Cambiar_Contrasena_DNI_Desde_Pagina_Inicio @CP0030
     Examples:
       | Caso de Prueba | Tipo de Documento | Usuario  | Nueva Contraseña |
       | CP0030         | DNI               | 21535926 | Cercania2024     |
 
-    @CP0031_Cambiar_Contrasena_CE_Desde_Pagina_Inicio
+    @CP0031_Cambiar_Contrasena_CE_Desde_Pagina_Inicio @CP0031
     Examples:
-      | Caso de Prueba | Tipo de Documento | Usuario  | Nueva Contraseña |
+      | Caso de Prueba | Tipo de Documento | Usuario   | Nueva Contraseña |
       | CP0031         | CE                | 001108718 | Cercania2024     |
 
-    @CP0032_Cambiar_Contrasena_PAS_Desde_Pagina_Inicio
+    @CP0032_Cambiar_Contrasena_PAS_Desde_Pagina_Inicio @CP0032
     Examples:
-      | Caso de Prueba | Tipo de Documento | Usuario  | Nueva Contraseña |
-      | CP0032         | PAS               | D588394   | Cercania2024     |
+      | Caso de Prueba | Tipo de Documento | Usuario | Nueva Contraseña |
+      | CP0032         | PAS               | D588394 | Cercania2024     |
 
-    @CP0033_Cambiar_Contrasena_PTP_Desde_Pagina_Inicio
+    @CP0033_Cambiar_Contrasena_PTP_Desde_Pagina_Inicio @CP0033
     Examples:
       | Caso de Prueba | Tipo de Documento | Usuario  | Nueva Contraseña |
-      | CP0033         | PTP               | 85808405  | Cercania2024     |
+      | CP0033         | PTP               | 85808405 | Cercania2024     |
 
-    @CP0034_Cambiar_Contrasena_CRE_Desde_Pagina_Inicio
+    @CP0034_Cambiar_Contrasena_CRE_Desde_Pagina_Inicio @CP0034
     Examples:
       | Caso de Prueba | Tipo de Documento | Usuario  | Nueva Contraseña |
-      | CP0034         | CRE               | 09783628  | Cercania2024     |
+      | CP0034         | CRE               | 09783628 | Cercania2024     |
 
-    @CP0035_Cambiar_Contrasena_CIE_Desde_Pagina_Inicio
+    @CP0035_Cambiar_Contrasena_CIE_Desde_Pagina_Inicio @CP0035
     Examples:
-      | Caso de Prueba | Tipo de Documento | Usuario  | Nueva Contraseña |
+      | Caso de Prueba | Tipo de Documento | Usuario    | Nueva Contraseña |
       | CP0035         | CIE               | 0962710232 | Cercania2024     |
 
-    @CP0036_Cambiar_Contrasena_CSR_Desde_Pagina_Inicio
+    @CP0036_Cambiar_Contrasena_CSR_Desde_Pagina_Inicio @CP0036
     Examples:
-      | Caso de Prueba | Tipo de Documento | Usuario  | Nueva Contraseña |
+      | Caso de Prueba | Tipo de Documento | Usuario   | Nueva Contraseña |
       | CP0036         | CSR               | 742402050 | Cercania2024     |
 
-    @CP0037_Cambiar_Contrasena_CPP_Desde_Pagina_Inicio
+    @CP0037_Cambiar_Contrasena_CPP_Desde_Pagina_Inicio @CP0037
     Examples:
-      | Caso de Prueba | Tipo de Documento | Usuario  | Nueva Contraseña |
+      | Caso de Prueba | Tipo de Documento | Usuario    | Nueva Contraseña |
       | CP0037         | CPP               | 1234567890 | Cercania2024     |
 
-    @CP0038_Cambiar_Contrasena_CIA_Desde_Pagina_Inicio
+    @CP0038_Cambiar_Contrasena_CIA_Desde_Pagina_Inicio @CP0038
     Examples:
       | Caso de Prueba | Tipo de Documento | Usuario  | Nueva Contraseña |
-      | CP0038         | CIA               | 72777884  | Cercania2024     |
+      | CP0038         | CIA               | 72777884 | Cercania2024     |
 
-    @CP0039_Cambiar_Contrasena_CFA_Desde_Pagina_Inicio
+    @CP0039_Cambiar_Contrasena_CFA_Desde_Pagina_Inicio @CP0039
     Examples:
       | Caso de Prueba | Tipo de Documento | Usuario  | Nueva Contraseña |
-      | CP0039         | CFA               | 31974330  | Cercania2024     |
+      | CP0039         | CFA               | 31974330 | Cercania2024     |

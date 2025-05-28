@@ -21,17 +21,17 @@ Feature: Aportes Voluntarios
     When el usuario hace clic en Abrir Cuenta
     Then el usuario valida que la cuenta se haya creado correctamente
 
-    @CP0084_Abrir_Cuenta_Sin_Fin_Prevision_Fondo1
+    @CP0084_Abrir_Cuenta_Sin_Fin_Prevision_Fondo1 @CP0084
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | tipo fondo |
       | CP0084         | DNI            | 40038791         | Cercania2024 | Fondo 1    |
 
-    @CP0085_Abrir_Cuenta_Sin_Fin_Prevision_Fondo2
+    @CP0085_Abrir_Cuenta_Sin_Fin_Prevision_Fondo2 @CP0085
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | tipo fondo |
       | CP0085         | DNI            | 44189028         | Cercania2024 | Fondo 2    |
 
-    @CP0086_Abrir_Cuenta_Sin_Fin_Prevision_Fondo3
+    @CP0086_Abrir_Cuenta_Sin_Fin_Prevision_Fondo3 @CP0086
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | tipo fondo |
       | CP0086         | DNI            | 08037123         | Cercania2024 | Fondo 3    |
@@ -54,17 +54,17 @@ Feature: Aportes Voluntarios
     When el usuario hace clic en Abrir Cuenta
     Then el usuario valida que la cuenta se haya creado correctamente
 
-    @CP0087_Abrir_Cuenta_Con_Fin_Prevision_Fondo1
+    @CP0087_Abrir_Cuenta_Con_Fin_Prevision_Fondo1 @CP0087
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | tipo fondo |
       | CP0087         | CIA            | 72777884         | Cercania2024 | Fondo 1    |
 
-    @CP0088_Abrir_Cuenta_Con_Fin_Prevision_Fondo2
+    @CP0088_Abrir_Cuenta_Con_Fin_Prevision_Fondo2 @CP0088
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | tipo fondo |
       | CP0088         | DNI            | 47272121         | Cercania2024 | Fondo 2    |
 
-    @CP0089_Abrir_Cuenta_Con_Fin_Prevision_Fondo3
+    @CP0089_Abrir_Cuenta_Con_Fin_Prevision_Fondo3 @CP0089
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | tipo fondo |
       | CP0089         | DNI            | 32736818         | Cercania2024 | Fondo 3    |
@@ -87,17 +87,17 @@ Feature: Aportes Voluntarios
     When el usuario hace clic en Abrir Cuenta
     Then el usuario valida que la cuenta se haya creado correctamente
 
-    @CP0090_Abrir_Cuenta_Sin_Fin_Prevision_Alternativo_Fondo1
+    @CP0090_Abrir_Cuenta_Sin_Fin_Prevision_Alternativo_Fondo1 @CP0090
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | tipo fondo |
       | CP0090         | DNI            | 01770753         | Cercania2024 | Fondo 1    |
 
-    @CP0091_Abrir_Cuenta_Sin_Fin_Prevision_Alternativo_Fondo2
+    @CP0091_Abrir_Cuenta_Sin_Fin_Prevision_Alternativo_Fondo2 @CP0091
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | tipo fondo |
       | CP0091         | DNI            | 71122150         | Cercania2024 | Fondo 2    |
 
-    @CP0092_Abrir_Cuenta_Sin_Fin_Prevision_Alternativo_Fondo3
+    @CP0092_Abrir_Cuenta_Sin_Fin_Prevision_Alternativo_Fondo3 @CP0092
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | tipo fondo |
       | CP0092         | DNI            | 15862996         | Cercania2024 | Fondo 3    |
@@ -128,7 +128,7 @@ Feature: Aportes Voluntarios
     When el usuario hace clic en Abrir Cuenta
     Then el usuario valida que tiene solicitud de aportes voluntarios en proceso
 
-    @CP0093_Solicitud_En_Proceso_Sin_Fin_Prevision
+    @CP0093_Solicitud_En_Proceso_Sin_Fin_Prevision @CP0093
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | tipo fondo |
       | CP0093         | DNI            | 01700842         | Cercania2024 | Fondo 1    |

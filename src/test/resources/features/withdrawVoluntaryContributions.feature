@@ -31,42 +31,42 @@ Feature: Retiro de Aportes Voluntarios
     When  el usuario hace clic en Confirmar Retiro
     Then  el usuario valida mensaje de retiro de aportes voluntario exitoso
 
-    @CP0048_Retiro_Parcial_BBVA_Ahorro_Soles
+    @CP0048_Retiro_Parcial_BBVA_Ahorro_Soles @CP0048
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | monto | banco | tipo de cuenta | cuenta                   | cci                     |
       | CP0048         | DNI            | 04413667         | Cercania2024 | 10.1  | BBVA  | Ahorro Soles   | 0011 - 1234 - 0212345678 | 123-123-123123123213-21 |
 
-    @CP0049_Retiro_Parcial_BBVA_Ahorro_Soles
+    @CP0049_Retiro_Parcial_BBVA_Ahorro_Soles @CP0049
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | monto  | banco | tipo de cuenta | cuenta                   | cci                     |
       | CP0049         | DNI            | 04413667         | Cercania2024 | 100.87 | BBVA  | Ahorro Soles   | 0011 - 1234 - 0212345678 | 123-123-123123123213-21 |
 
-    @CP0050_Retiro_Parcial_BBVA_Cuenta_Corriente_Soles
+    @CP0050_Retiro_Parcial_BBVA_Cuenta_Corriente_Soles @CP0050
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | monto | banco | tipo de cuenta         | cuenta               | cci                     |
       | CP0050         | DNI            | 04413667         | Cercania2024 | 10.1  | BBVA  | Cuenta Corriente Soles | 0011-0661-0100004571 | 123-123-123123123213-21 |
 
-    @CP0051_Retiro_Parcial_BBVA_Cuenta_Corriente_Soles
+    @CP0051_Retiro_Parcial_BBVA_Cuenta_Corriente_Soles @CP0051
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | monto  | banco | tipo de cuenta         | cuenta               | cci                     |
       | CP0051         | DNI            | 21535926         | Cercania2024 | 100.87 | BBVA  | Cuenta Corriente Soles | 0011-0661-0100004571 | 123-123-123123123213-21 |
 
-    @CP0052_Retiro_Parcial_BCP_Ahorro_Soles
+    @CP0052_Retiro_Parcial_BCP_Ahorro_Soles @CP0052
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | monto | banco | tipo de cuenta | cuenta            | cci |
       | CP0052         | DNI            | 21535926         | Cercania2024 | 10.1  | BCP   | Ahorro Soles   | 191-00709940-0-95 |     |
 
-    @CP0053_Retiro_Parcial_BCP_Ahorro_Soles
+    @CP0053_Retiro_Parcial_BCP_Ahorro_Soles @CP0053
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | monto  | banco | tipo de cuenta | cuenta            | cci |
       | CP0053         | DNI            | 21535926         | Cercania2024 | 100.87 | BCP   | Ahorro Soles   | 191-00709940-0-95 |     |
 
-    @CP0054_Retiro_Parcial_BCP_Cuenta_Corriente_Soles
+    @CP0054_Retiro_Parcial_BCP_Cuenta_Corriente_Soles @CP0054
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | monto | banco | tipo de cuenta         | cuenta           | cci |
       | CP0054         | DNI            | 72159283         | Cercania2024 | 10.1  | BCP   | Cuenta Corriente Soles | 191-0070994-0-09 |     |
 
-    @CP0055_Retiro_Parcial_BCP_Cuenta_Corriente_Soles
+    @CP0055_Retiro_Parcial_BCP_Cuenta_Corriente_Soles @CP0055
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | monto  | banco | tipo de cuenta         | cuenta           | cci |
       | CP0055         | DNI            | 72159283         | Cercania2024 | 100.87 | BCP   | Cuenta Corriente Soles | 191-0070994-0-09 |     |
@@ -97,42 +97,42 @@ Feature: Retiro de Aportes Voluntarios
     When el usuario hace clic en Confirmar Retiro
     Then el usuario valida mensaje de retiro de aportes voluntario exitoso
 
-    @CP0056_Retiro_Total_BBVA_Ahorro_Soles
+    @CP0056_Retiro_Total_BBVA_Ahorro_Soles @CP0056
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | banco | tipo de cuenta | cuenta                   | cci                     |
       | CP0056         | DNI            | 42694046         | Cercania2024 | BBVA  | Ahorro Soles   | 0011 - 1234 - 0212345678 | 123-123-123123123213-21 |
 
-    @CP0057_Retiro_Total_BBVA_Cuenta_Corriente_Soles
+    @CP0057_Retiro_Total_BBVA_Cuenta_Corriente_Soles @CP0057
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | banco | tipo de cuenta         | cuenta               | cci                     |
       | CP0057         | DNI            | 41217929         | Cercania2024 | BBVA  | Cuenta Corriente Soles | 0011-0661-0100004571 | 123-123-123123123213-21 |
 
-    @CP0058_Retiro_Total_BCP_Ahorro_Soles
+    @CP0058_Retiro_Total_BCP_Ahorro_Soles @CP0058
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | banco | tipo de cuenta | cuenta            | cci |
       | CP0058         | DNI            | 21434393         | Cercania2024 | BCP   | Ahorro Soles   | 191-00709940-0-95 |     |
 
-    @CP0059_Retiro_Total_BCP_Cuenta_Corriente_Soles
+    @CP0059_Retiro_Total_BCP_Cuenta_Corriente_Soles @CP0059
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | banco | tipo de cuenta         | cuenta           | cci |
       | CP0059         | DNI            | 80253182         | Cercania2024 | BCP   | Cuenta Corriente Soles | 191-0070994-0-09 |     |
 
-    @CP0060_Retiro_Total_INTERBANK_Ahorro_Soles
+    @CP0060_Retiro_Total_INTERBANK_Ahorro_Soles @CP0060
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | banco     | tipo de cuenta | cuenta         | cci |
       | CP0060         | DNI            | 41244783         | Cercania2024 | INTERBANK | Ahorro Soles   | 100-0000137229 |     |
 
-    @CP0061_Retiro_Total_INTERBANK_Cuenta_Corriente_Soles
+    @CP0061_Retiro_Total_INTERBANK_Cuenta_Corriente_Soles @CP0061
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | banco     | tipo de cuenta         | cuenta         | cci |
       | CP0061         | DNI            | 32814303         | Cercania2024 | INTERBANK | Cuenta Corriente Soles | 100-0000137229 |     |
 
-    @CP0062_Retiro_Total_SCOTIABANK_Ahorro_Soles
+    @CP0062_Retiro_Total_SCOTIABANK_Ahorro_Soles @CP0062
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | banco      | tipo de cuenta | cuenta      | cci |
       | CP0062         | DNI            | 40337251         | Cercania2024 | SCOTIABANK | Ahorro Soles   | 010-0160000 |     |
 
-    @CP0063_Retiro_Total_SCOTIABANK_Cuenta_Corriente_Soles
+    @CP0063_Retiro_Total_SCOTIABANK_Cuenta_Corriente_Soles @CP0063
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | banco      | tipo de cuenta         | cuenta      | cci |
       | CP0063         | DNI            | 42821897         | Cercania2024 | SCOTIABANK | Cuenta Corriente Soles | 010-0160000 |     |
@@ -153,7 +153,7 @@ Feature: Retiro de Aportes Voluntarios
     And   el usuario ingresa el monto de "<monto>" soles
     Then  el usuario visualizará el mensaje "El monto de retiro excede al fondo actual"
 
-    @CP0064_Retiro_Monto_Mayor
+    @CP0064_Retiro_Monto_Mayor @CP0064
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | monto    |
       | CP0064         | DNI            | 06540138         | Cercania2024 | 99999999 |
@@ -174,7 +174,7 @@ Feature: Retiro de Aportes Voluntarios
     And   el usuario ingresa el monto de "<monto>" soles
     Then  el usuario visualizará el mensaje "El monto mínimo de retiro es de 10.00"
 
-    @CP0065_Retiro_Monto_Menor
+    @CP0065_Retiro_Monto_Menor @CP0065
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | monto |
       | CP0065         | DNI            | 06540138         | Cercania2024 | 9.99  |
@@ -197,45 +197,45 @@ Feature: Retiro de Aportes Voluntarios
     And   el usuario ingresa "<cci>" en CCI
     Then  el usuario visualizará el mensaje "Número de cuenta incorrecto"
 
-    @CP0066_Cuenta_Invalida_BBVA_Ahorro_Soles
+    @CP0066_Cuenta_Invalida_BBVA_Ahorro_Soles @CP0066
     Examples:
-      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | banco      | tipo de cuenta         | cuenta             | cci                 |
-      | CP0066         | DNI            | 06540138         | Cercania2024 | BBVA       | Ahorro Soles           | 000000000000000000 | 0000000000000000000 |
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | banco | tipo de cuenta | cuenta             | cci                 |
+      | CP0066         | DNI            | 06540138         | Cercania2024 | BBVA  | Ahorro Soles   | 000000000000000000 | 0000000000000000000 |
 
-    @CP0067_Cuenta_Invalida_BBVA_Cuenta_Corriente_Soles
+    @CP0067_Cuenta_Invalida_BBVA_Cuenta_Corriente_Soles @CP0067
     Examples:
-      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | banco      | tipo de cuenta         | cuenta             | cci                 |
-      | CP0067         | DNI            | 06540138         | Cercania2024 | BBVA       | Cuenta Corriente Soles | 000000000000000001 | 0000000000000000000 |
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | banco | tipo de cuenta         | cuenta             | cci                 |
+      | CP0067         | DNI            | 06540138         | Cercania2024 | BBVA  | Cuenta Corriente Soles | 000000000000000001 | 0000000000000000000 |
 
-    @CP0068_Cuenta_Invalida_INTERBANK_Ahorro_Soles
+    @CP0068_Cuenta_Invalida_INTERBANK_Ahorro_Soles @CP0068
     Examples:
-      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | banco      | tipo de cuenta         | cuenta             | cci                 |
-      | CP0068         | DNI            | 06540138         | Cercania2024 | INTERBANK  | Ahorro Soles           | 000000000000       |                     |
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | banco     | tipo de cuenta | cuenta       | cci |
+      | CP0068         | DNI            | 06540138         | Cercania2024 | INTERBANK | Ahorro Soles   | 000000000000 |     |
 
-    @CP0069_Cuenta_Invalida_INTERBANK_Cuenta_Corriente_Soles
+    @CP0069_Cuenta_Invalida_INTERBANK_Cuenta_Corriente_Soles @CP0069
     Examples:
-      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | banco      | tipo de cuenta         | cuenta             | cci                 |
-      | CP0069         | DNI            | 06540138         | Cercania2024 | INTERBANK  | Cuenta Corriente Soles | 000000000000       |                     |
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | banco     | tipo de cuenta         | cuenta       | cci |
+      | CP0069         | DNI            | 06540138         | Cercania2024 | INTERBANK | Cuenta Corriente Soles | 000000000000 |     |
 
-    @CP0070_Cuenta_Invalida_BCP_Ahorro_Soles
+    @CP0070_Cuenta_Invalida_BCP_Ahorro_Soles @CP0070
     Examples:
-      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | banco      | tipo de cuenta         | cuenta             | cci                 |
-      | CP0070         | DNI            | 06540138         | Cercania2024 | BCP        | Ahorro Soles           | 0000000000000      |                     |
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | banco | tipo de cuenta | cuenta        | cci |
+      | CP0070         | DNI            | 06540138         | Cercania2024 | BCP   | Ahorro Soles   | 0000000000000 |     |
 
-    @CP0071_Cuenta_Invalida_BCP_Cuenta_Corriente_Soles
+    @CP0071_Cuenta_Invalida_BCP_Cuenta_Corriente_Soles @CP0071
     Examples:
-      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | banco      | tipo de cuenta         | cuenta             | cci                 |
-      | CP0071         | DNI            | 06540138         | Cercania2024 | BCP        | Cuenta Corriente Soles | 000000000000       |                     |
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | banco | tipo de cuenta         | cuenta       | cci |
+      | CP0071         | DNI            | 06540138         | Cercania2024 | BCP   | Cuenta Corriente Soles | 000000000000 |     |
 
-    @CP0072_Cuenta_Invalida_SCOTIABANK_Ahorro_Soles
+    @CP0072_Cuenta_Invalida_SCOTIABANK_Ahorro_Soles @CP0072
     Examples:
-      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | banco      | tipo de cuenta         | cuenta             | cci                 |
-      | CP0072         | DNI            | 06540138         | Cercania2024 | SCOTIABANK | Ahorro Soles           | 000000000          |                     |
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | banco      | tipo de cuenta | cuenta    | cci |
+      | CP0072         | DNI            | 06540138         | Cercania2024 | SCOTIABANK | Ahorro Soles   | 000000000 |     |
 
-    @CP0073_Cuenta_Invalida_SCOTIABANK_Cuenta_Corriente_Soles
+    @CP0073_Cuenta_Invalida_SCOTIABANK_Cuenta_Corriente_Soles @CP0073
     Examples:
-      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | banco      | tipo de cuenta         | cuenta             | cci                 |
-      | CP0073         | DNI            | 06540138         | Cercania2024 | SCOTIABANK | Cuenta Corriente Soles | 000000000          |                     |
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | banco      | tipo de cuenta         | cuenta    | cci |
+      | CP0073         | DNI            | 06540138         | Cercania2024 | SCOTIABANK | Cuenta Corriente Soles | 000000000 |     |
 
   @Escenario6 @CodigoIncorrecto @UnHappy
   Scenario Outline: <Caso de Prueba> - El usuario ingresa el banco "<banco>" y tipo "<tipo de cuenta>" con un código de seguridad incorrecto
@@ -261,45 +261,45 @@ Feature: Retiro de Aportes Voluntarios
     When  el usuario hace clic en Confirmar Retiro
     Then  el usuario visualiza el mensaje de error: "Es posible que no estés ingresando el código correctamente"
 
-    @CP0074_Codigo_Incorrecto_BCP_Ahorro_Soles
+    @CP0074_Codigo_Incorrecto_BCP_Ahorro_Soles @CP0074
     Examples:
-      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | monto | banco      | tipo de cuenta         | cuenta                   | cci                     |
-      | CP0074         | DNI            | 42247066         | Cercania2024 | 100   | BCP        | Ahorro Soles           | 57997499829034           |                         |
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | monto | banco | tipo de cuenta | cuenta         | cci |
+      | CP0074         | DNI            | 42247066         | Cercania2024 | 100   | BCP   | Ahorro Soles   | 57997499829034 |     |
 
-    @CP0075_Codigo_Incorrecto_BCP_Cuenta_Corriente_Soles
+    @CP0075_Codigo_Incorrecto_BCP_Cuenta_Corriente_Soles @CP0075
     Examples:
-      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | monto | banco      | tipo de cuenta         | cuenta                   | cci                     |
-      | CP0075         | DNI            | 42247066         | Cercania2024 | 100   | BCP        | Cuenta Corriente Soles | 191-0070994-0-09         |                         |
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | monto | banco | tipo de cuenta         | cuenta           | cci |
+      | CP0075         | DNI            | 42247066         | Cercania2024 | 100   | BCP   | Cuenta Corriente Soles | 191-0070994-0-09 |     |
 
-    @CP0076_Codigo_Incorrecto_BBVA_Ahorro_Soles
+    @CP0076_Codigo_Incorrecto_BBVA_Ahorro_Soles @CP0076
     Examples:
-      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | monto | banco      | tipo de cuenta         | cuenta                   | cci                     |
-      | CP0076         | DNI            | 42247066         | Cercania2024 | 100   | BBVA       | Ahorro Soles           | 0011 - 1234 - 0212345678 | 123-123-123123123213-21 |
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | monto | banco | tipo de cuenta | cuenta                   | cci                     |
+      | CP0076         | DNI            | 42247066         | Cercania2024 | 100   | BBVA  | Ahorro Soles   | 0011 - 1234 - 0212345678 | 123-123-123123123213-21 |
 
-    @CP0077_Codigo_Incorrecto_BBVA_Cuenta_Corriente_Soles
+    @CP0077_Codigo_Incorrecto_BBVA_Cuenta_Corriente_Soles @CP0077
     Examples:
-      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | monto | banco      | tipo de cuenta         | cuenta                   | cci                     |
-      | CP0077         | DNI            | 25731851         | Cercania2024 | 100   | BBVA       | Cuenta Corriente Soles | 0011-0661-0100004571     | 123-123-123123123213-21 |
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | monto | banco | tipo de cuenta         | cuenta               | cci                     |
+      | CP0077         | DNI            | 25731851         | Cercania2024 | 100   | BBVA  | Cuenta Corriente Soles | 0011-0661-0100004571 | 123-123-123123123213-21 |
 
-    @CP0078_Codigo_Incorrecto_INTERBANK_Ahorro_Soles
+    @CP0078_Codigo_Incorrecto_INTERBANK_Ahorro_Soles @CP0078
     Examples:
-      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | monto | banco      | tipo de cuenta         | cuenta                   | cci                     |
-      | CP0078         | DNI            | 25731851         | Cercania2024 | 100   | INTERBANK  | Ahorro Soles           | 100-0000137229           |                         |
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | monto | banco     | tipo de cuenta | cuenta         | cci |
+      | CP0078         | DNI            | 25731851         | Cercania2024 | 100   | INTERBANK | Ahorro Soles   | 100-0000137229 |     |
 
-    @CP0079_Codigo_Incorrecto_INTERBANK_Cuenta_Corriente_Soles
+    @CP0079_Codigo_Incorrecto_INTERBANK_Cuenta_Corriente_Soles @CP0079
     Examples:
-      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | monto | banco      | tipo de cuenta         | cuenta                   | cci                     |
-      | CP0079         | DNI            | 25731851         | Cercania2024 | 100   | INTERBANK  | Cuenta Corriente Soles | 100-0000137229           |                         |
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | monto | banco     | tipo de cuenta         | cuenta         | cci |
+      | CP0079         | DNI            | 25731851         | Cercania2024 | 100   | INTERBANK | Cuenta Corriente Soles | 100-0000137229 |     |
 
-    @CP0080_Codigo_Incorrecto_SCOTIABANK_Ahorro_Soles
+    @CP0080_Codigo_Incorrecto_SCOTIABANK_Ahorro_Soles @CP0080
     Examples:
-      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | monto | banco      | tipo de cuenta         | cuenta                   | cci                     |
-      | CP0080         | DNI            | 40770739         | Cercania2024 | 100   | SCOTIABANK | Ahorro Soles           | 010-0160000              |                         |
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | monto | banco      | tipo de cuenta | cuenta      | cci |
+      | CP0080         | DNI            | 40770739         | Cercania2024 | 100   | SCOTIABANK | Ahorro Soles   | 010-0160000 |     |
 
-    @CP0081_Codigo_Incorrecto_SCOTIABANK_Cuenta_Corriente_Soles
+    @CP0081_Codigo_Incorrecto_SCOTIABANK_Cuenta_Corriente_Soles @CP0081
     Examples:
-      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | monto | banco      | tipo de cuenta         | cuenta                   | cci                     |
-      | CP0081         | DNI            | 40770739         | Cercania2024 | 100   | SCOTIABANK | Cuenta Corriente Soles | 010-0160000              |                         |
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | monto | banco      | tipo de cuenta         | cuenta      | cci |
+      | CP0081         | DNI            | 40770739         | Cercania2024 | 100   | SCOTIABANK | Cuenta Corriente Soles | 010-0160000 |     |
 
   @Escenario7 @RetiroSinSaldo @UnHappy
   Scenario Outline: <Caso de Prueba> - El usuario intenta retirar sin saldo mínimo
@@ -314,10 +314,10 @@ Feature: Retiro de Aportes Voluntarios
     Then  el usuario visualizará el mensaje informativo "Para realizar un retiro, debes tener un saldo mínimo de S/10.00 en tu cuenta"
     And   el usuario hace clic en el boton Entendido
 
-    @CP0082_Retiro_Sin_Saldo_Minimo
+    @CP0082_Retiro_Sin_Saldo_Minimo @CP0082
     Examples:
-      | Caso de Prueba | Tipo Documento | Número Documento  | Contraseña   |
-      | CP0082         | DNI            | 23253853 | Cercania2024 |
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   |
+      | CP0082         | DNI            | 23253853         | Cercania2024 |
 
 #escenario alternativo ejecución exitosa
   @Escenario8 @RetiroParcial @Alternativo
@@ -346,7 +346,7 @@ Feature: Retiro de Aportes Voluntarios
     When  el usuario hace clic en Confirmar Retiro
     Then  el usuario valida mensaje de retiro de aportes voluntario exitoso
 
-    @CP0083_Retiro_Parcial_Alternativo_INTERBANK_Ahorro_Soles
+    @CP0083_Retiro_Parcial_Alternativo_INTERBANK_Ahorro_Soles @CP0083
     Examples:
-      | Caso de Prueba | Tipo Documento | Número Documento  | Contraseña   | monto | banco     | tipo de cuenta | cuenta         | cci |
-      | CP0083         | DNI            | 72159283 | Cercania2024 | 10.1  | INTERBANK | Ahorro Soles   | 100-0000137229 |     |
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | monto | banco     | tipo de cuenta | cuenta         | cci |
+      | CP0083         | DNI            | 72159283         | Cercania2024 | 10.1  | INTERBANK | Ahorro Soles   | 100-0000137229 |     |
