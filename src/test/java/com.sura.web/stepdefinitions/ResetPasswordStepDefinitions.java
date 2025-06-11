@@ -21,14 +21,19 @@ public class ResetPasswordStepDefinitions {
     @When("el usuario selecciona la opción de ¿Olvidaste tu contraseña?")
     public void elUsuarioSeleccionaLaOpciónDe() {
         theActorInTheSpotlight().attemptsTo(
-                new ButtonResetPassword(),
-                WaitFor.seconds(2)
+                WaitForPageToLoad.withTimeout(10),
+                ClickElement.on(ResetPasswordPage.BTN_RECOVER_PASSWORD,false)
         );
     }
 
     @And("el usuario envía el mensaje de verificación al correo electrónico")
     public void elUsuarioHaceClicEnElBotónDeContinuar() {
-        theActorInTheSpotlight().attemptsTo(new ButtonNext());
+
+        theActorInTheSpotlight().attemptsTo(
+                ClickElement.on(ResetPasswordPage.NEXT_BUTTON,false)
+        );
+
+       // theActorInTheSpotlight().attemptsTo(new ButtonNext());
     }
 
     @And("el usuario hace click en el boton {string}")
@@ -43,7 +48,15 @@ public class ResetPasswordStepDefinitions {
 
     @And("el usuario hace clic en el siguiente botón")
     public void elUsuarioHaceClicEnElSiguienteBotón() {
-        theActorInTheSpotlight().attemptsTo(new ButtonNext());
+
+        theActorInTheSpotlight().attemptsTo(
+                ClickElement.on(ResetPasswordPage.NEXT_BUTTON,false)
+        );
+
+
+     //   theActorInTheSpotlight().attemptsTo(new ButtonNext());
+
+
     }
 
     @And("el usuario ingresa una nueva contraseña {string}")
@@ -56,17 +69,6 @@ public class ResetPasswordStepDefinitions {
 
         theActorInTheSpotlight().should(seeThat(ElementVisible.isVisible(
                 ResetPasswordPage.LABEL_GREAT), is(true)));
-
-        // Get the message
-      //  String message = ResetPasswordQuestions.ValidateMessageConfirmationEmail().answeredBy(theActorInTheSpotlight());
-
-        // Print the message to the console
-    //    System.out.println("Confirmation Email Message: " + message);
-
-        // Store the message in a variable
-     //   String confirmationMessage = message;
-     //   theActorInTheSpotlight().should(seeThat(ResetPasswordQuestions.ValidateMessageConfirmationEmail(), containsString(messageVerificationEmail)));
-    //    theActorInTheSpotlight().attemptsTo(new ButtonUnderStood());
     }
 
     @And("el usuario hace clic en el siguiente")
@@ -131,5 +133,25 @@ public class ResetPasswordStepDefinitions {
     public void elUsuarioDeberiaVerElMensajeDeActualizarTusDatos() {
         theActorInTheSpotlight().should(seeThat(ElementVisible.isVisible(
                 ResetPasswordPage.MESSAGE_UPDATE_DATA), is(true)));
+    }
+
+    @And("el usuario selecciona tipo documento {string} e ingresa número documento {string}")
+    public void elUsuarioSeleccionaTipoDocumentoEIngresaNúmeroDocumento(String tipoDoc, String numDoc) {
+
+        theActorInTheSpotlight().attemptsTo(
+                WaitForPageToLoad.withTimeout(10),
+                WaitFor.seconds(2)
+        );
+
+        theActorInTheSpotlight().attemptsTo(
+                ClickElement.on(ResetPasswordPage.CBO_TYPE_DOCUMENT,false),
+                WaitFor.seconds(1),
+                ClickElement.on(ResetPasswordPage.CBO_ITEM_TYPE_DOCUMENT,false,tipoDoc)
+        );
+
+        theActorInTheSpotlight().attemptsTo(
+                EnterText.into(ResetPasswordPage.TXT_NUM_DOCUMENT,numDoc)
+        );
+
     }
 }

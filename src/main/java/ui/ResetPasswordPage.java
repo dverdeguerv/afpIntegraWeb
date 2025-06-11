@@ -6,7 +6,7 @@ import net.serenitybdd.screenplay.targets.Target;
 public class ResetPasswordPage {
 
     public static final Target BTN_RECOVER_PASSWORD = Target.the("Hacer el click en el Botón ¿Olvidé mi Contraseña?")
-            .located(By.xpath("(//*[@class='i-text-aqua i-cursor-pointer i-small-medium'])[1]"));
+            .locatedBy("//span[text()='Olvidé mi contraseña']");
     public static final Target MESSAGE_EMAIL_VERIFICATION = Target.the("Mensaje de Verificación del Correo de Electrónico")
             .located(By.xpath("//div[@class='ContainerWithPersonsComponents_c_container_with_persons__gGqAd i-text-center i-text-white']//div[@class='i-spacing-4x i-body i-text-white']"));
     public static final Target BTN_SEARCH = Target.the("Hacer click en el boton buscar")
@@ -28,11 +28,6 @@ public class ResetPasswordPage {
     public static final Target CONTINUE_BUTTON = Target.the("Click al botón Entendido")
             .locatedBy("(//div[text()='Continuar']/..)");
 
-    public static final Target DOCUMENT_TYPE_DROPDOWN = Target.the("Desplegable tipo de documento")
-            .located(By.id("sltDocumentType"));
-    public static final Target CLICK_OPTION_TYPE_DROPDOWN = Target.the("Clic en la opción {0}")
-            .located(By.xpath("//div[@id='dropdown_options_sltDocumentType']//li[@data-keyprop='{0}']"));
-
     public static final Target MENSAJE_SUPERASTESINTENTOS = Target.the("Mensaje por usuario incorrecto")
             .locatedBy("//p[contains(text(),'Superaste el número de intentos.')]");
 
@@ -49,5 +44,16 @@ public class ResetPasswordPage {
             .locatedBy("//h5[contains(text(),'Para actualizar tus datos validaremos tu identidad')]");
 
 
+    public static Target CBO_TYPE_DOCUMENT = Target.the("Desplegable tipo de documento")
+            .located(By.id("sltDocumentType"));
+
+    public static Target CBO_ITEM_TYPE_DOCUMENT = Target.the("Selecciona el tipo de documento {0}")
+            .locatedBy("//div[@id='dropdown_options_sltDocumentType']//li[@data-keyprop='{0}']");
+
+    public static Target TXT_NUM_DOCUMENT = Target.the("Número de documento")
+            .located(By.id("inpDocumentNumber"));
+
+    public static final Target NEXT_BUTTON = Target.the("Botón siguiente")
+            .located(By.xpath("//button[@type='submit']"));
 }
 

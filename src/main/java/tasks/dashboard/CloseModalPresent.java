@@ -12,7 +12,6 @@ public class CloseModalPresent implements Task {
     @Override
     public <T extends Actor> void performAs(T actor) {
         actor.attemptsTo(
-                WaitFor.seconds(2),
                 Check.whether(DashboardPage.MODAL_BUTTON.resolveFor(actor).isVisible())
                         .andIfSo(
                                 Scroll.to(DashboardPage.MODAL_BUTTON),
