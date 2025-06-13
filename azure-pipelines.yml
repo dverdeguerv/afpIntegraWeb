@@ -195,24 +195,29 @@ stages:
                 $sessionIndex = 0
                 $totalSerenityDurationSeconds = 0
                 $totalCucumberDurationSeconds = 0
+                $totalPassed = 0
+                $totalFailed = 0
                 
                 $featuresTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th><th>Duración (Serenity)</th><th>Duración (cucumber)</th><th>Video</th></tr>"
                 
                 foreach ($feature in $cucumberReport) {
                   foreach ($element in $feature.elements) {
                     
-                    
-                    $scenarioStatus = "passed"
+                    $scenarioStatus = "Passed"
                     $totalScenarioDuration = 0
                     $serenityDuration = 0
-                    
-                    foreach ($step in $element.steps) {
-                       
-                        $totalScenarioDuration += $step.result.duration
                 
+                    foreach ($step in $element.steps) {
+                        $totalScenarioDuration += $step.result.duration
                         if ($step.result.status -eq "failed") {
-                          $scenarioStatus = "failed"
+                          $scenarioStatus = "Failed"
                         }
+                    }
+                    
+                    if ($scenarioStatus -eq "Passed") {
+                      $totalPassed++
+                    } else {
+                      $totalFailed++
                     }
                 
                     $scenarioDurationSeconds = [math]::Round($totalScenarioDuration / 1000000000, 2)
@@ -272,6 +277,24 @@ stages:
                 
                 Write-Host "-------------------------------------------------------------------------------------------"
                 
+                # Obtener el start time desde el reporte de Cucumber
+                $startTime = [DateTime]::Parse($cucumberReport[0].elements[0].start_timestamp)
+                
+                # Calcular el end time sumando la duración total en segundos
+                $endTime = $startTime.AddSeconds($totalDurationSeconds)
+                
+                # Obtener la zona horaria de Perú
+                $peruTimeZone = [System.TimeZoneInfo]::FindSystemTimeZoneById('SA Pacific Standard Time')
+                
+                # Convertir las fechas a hora de Perú
+                $startTimePeru = [System.TimeZoneInfo]::ConvertTimeFromUtc($startTime.ToUniversalTime(), $peruTimeZone)
+                $endTimePeru = [System.TimeZoneInfo]::ConvertTimeFromUtc($endTime.ToUniversalTime(), $peruTimeZone)
+                
+                # Formatear las fechas en hora de Perú
+                $startTimeFormatted = $startTimePeru.ToString("MMM dd, yyyy HH:mm:ss")
+                $endTimeFormatted = $endTimePeru.ToString("MMM dd, yyyy HH:mm:ss")
+                
+                Write-Host "-------------------------------------------------------------------------------------------"
                 $body = @"
                       <p>$greeting estimados,</p>
                       <p>Le informamos que se han completado las pruebas automatizadas para el siguiente flujo:</p>
