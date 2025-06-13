@@ -262,7 +262,12 @@ stages:
                 Write-Host "Obtener la hora local de PE y el saludo correspondiente -----------------------------------"
                 
                 $peTime = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([datetime]::UtcNow, 'SA Pacific Standard Time')
-                $greeting = ($peTime.Hour -ge 6 -and $peTime.Hour -lt 12) ? "Buenos días" : (($peTime.Hour -ge 12 -and $peTime.Hour -lt 18) ? "Buenas tardes" : "Buenas noches")
+                $greeting = "Buenas noches"
+                if ($peTime.Hour -ge 6 -and $peTime.Hour -lt 12) {
+                  $greeting = "Buenos días"
+                } elseif ($peTime.Hour -ge 12 -and $peTime.Hour -lt 18) {
+                  $greeting = "Buenas tardes"
+                }
                 Write-Host "- OK: " $greeting
                 
                 Write-Host "-------------------------------------------------------------------------------------------"
