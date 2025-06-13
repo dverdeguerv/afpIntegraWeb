@@ -1,11 +1,14 @@
 trigger:
+
   - develop
 
 parameters:
+
   - name: tags
     displayName: 'Tags'
     type: string
-    default: '@esc01resetPassword'
+    default: '@CP0001'
+
   - name: environment
     displayName: 'Environment'
     type: string
@@ -13,6 +16,7 @@ parameters:
     values:
       - 'dev'
       - 'uat'
+
   - name: browser
     displayName: 'Browser'
     type: string
@@ -21,6 +25,7 @@ parameters:
       - 'chrome'
       - 'firefox'
       - 'edge'
+
   - name: machine
     displayName: 'Machine'
     type: string
@@ -28,35 +33,41 @@ parameters:
     values:
       - 'windows-latest'
       - 'ubuntu-latest'
+
   - name: parallelExecutions
     displayName: 'Parallel Executions'
     type: number
-    default: 1
+    default: '1'
+
   - name: sendEmail
     displayName: 'Send email'
     type: boolean
-    default: true
+    default: 'true'
 
 variables:
+
   SERENITY_REPORTS: '$(Build.ArtifactStagingDirectory)/serenity-reports.zip'
   CUCUMBER_REPORTS: '$(Build.ArtifactStagingDirectory)/cucumber-reports.zip'
   EXECUTION_ENV: 'AWS'  # Establece la variable de entorno a AWS
 
 stages:
+
   - stage: 'Build'
     displayName: 'Construcción'
     variables:
       - group: TestBase
       - group: Email_Settings
       - group: Email_Recipients
+
     jobs:
       - job: 'Build'
         displayName: 'Construcción del artefacto'
         pool:
-          vmImage: ${{ parameters.machine }}
+            vmImage: ${{ parameters.machine }}
         strategy:
           parallel: ${{ parameters.parallelExecutions }}
         steps:
+
           - task: Maven@4
             env:
               AWS_ACCESS_KEY_ID: $(AWS_ACCESS_KEY_ID)
@@ -104,202 +115,99 @@ stages:
             inputs:
               targetType: 'inline'
               script: |
+                
+                Write-Host "Configuración de parámetros para el envío de correo con los resultados del pipeline -------"
+                
                 $smtpServer = "smtp.office365.com"
                 $smtpPort = 587
-                $smtpUser = "$(smtpUser)" # Usamos las variables del grupo aquí
-                $smtpPassword = "$(smtpPassword)" # Usamos las variables del grupo aquí
-                $recipients = "$(smtpRecipients)" # Usamos las variables del grupo aquí
-                # $subject = "Resultados de Pruebas Automatizadas"
+                $smtpUser = "$(smtpUser)"
+                $smtpPassword = "$(smtpPassword)"
+                $recipients = "$(smtpRecipients)"
                 $buildLink = "$(System.TeamFoundationCollectionUri)$(System.TeamProject)/_build/results?buildId=$(Build.BuildId)&view=results"
+                Write-Host "- OK"
                 
-                # Obtener la hora local de PE 
-                $timeZone = [System.TimeZoneInfo]::FindSystemTimeZoneById('SA Pacific Standard Time')
-                $peTime = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([System.DateTime]::UtcNow, $timeZone.Id)
-
-                # Determinar el saludo según la hora del día en PE
-                $hour = $peTime.Hour
-                if ($hour -ge 6 -and $hour -lt 12) {
-                  $greeting = "Buenos días"
-                } elseif ($hour -ge 12 -and $hour -lt 18) {
-                  $greeting = "Buenas tardes"
-                } else {
-                  $greeting = "Buenas noches"
-                }
+                Write-Host "Leer el reporte cucumber.json -------------------------------------------------------------"
                 
-                ##########################################################################################
-                # Leer el archivo cucumber.json
                 $cucumberReportPath = "target/cucumber-reports/cucumber.json"
                 $cucumberReport = Get-Content $cucumberReportPath -Raw -Encoding UTF8 | ConvertFrom-Json
-                ##########################################################################################
+                Write-Host "- OK: " $cucumberReportPath
                 
-                #Inicializar variables para la hora de inicio y duración total
-                $startTime = [DateTime]::Parse($cucumberReport[0].elements[0].start_timestamp)
-                $totalDurationNanoseconds = 0
+                Write-Host "Leer el reporte serenity.json (Busca primer .json en la carpeta serenity) -----------------"
+                
+                $serenityJsonDirectory = "$(System.DefaultWorkingDirectory)/target/site/serenity"
+                $serenityJsonFile = Get-ChildItem -Path $serenityJsonDirectory -Filter *.json | Select-Object -First 1
+                $serenityData = Get-Content -Path $serenityJsonFile.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
+                Write-Host "- OK: " $serenityJsonFile
+                
+                Write-Host "Leer el archivo serenity.conf -------------------------------------------------------------"
+                
+                $serenityConfigPath = "src/test/resources/serenity.conf"
+                $serenityConfig = Get-Content $serenityConfigPath -Raw
+                Write-Host "- OK: " $serenityConfigPath
+                
+                Write-Host "Extraer los id (sessiones) de los videos de aws df ----------------------------------------"
+                
                 $totalTestCases = 0
-                $totalPassed = 0
-                $totalFailed = 0
-                
-                # Sumar las duraciones de todos los pasos en todos los escenarios
                 foreach ($feature in $cucumberReport) {
-                  foreach ($scenario in $feature.elements) {
-                    $scenarioDurationNanoseconds = 0
-                    $scenarioStatus = "passed"
-                    #Sumar las duraciones de todos los pasos del escenario
-                    foreach ($step in $scenario.steps) {
-                      $scenarioDurationNanoseconds += $step.result.duration
-                      if ($step.result.status -eq "failed") {
-                        $scenarioStatus = "failed"
-                      }                                 
-                    }
-                
-                    # Contar el escenario según su estado
-                    $totalTestCases++
-                    if ($scenarioStatus -eq "passed") {
-                      $totalPassed++
-                    } elseif ($scenarioStatus -eq "failed") {
-                      $totalFailed++
-                    }
-                
-                    #Agregar la duración del escenario a la duración total
-                    $totalDurationNanoseconds += $scenarioDurationNanoseconds
-                  }
-                }
-
-                # Convertir la duración total de nanosegundos a un formato legible (hh:mm:ss)
-                $totalDurationSeconds = [math]::Round($totalDurationNanoseconds / 1000000000, 2)
-                $totalDurationFormatted = [TimeSpan]::FromSeconds($totalDurationSeconds).ToString("hh\:mm\:ss")
-                
-                # Calcular la hora de finalización
-                $endTime = $startTime.AddSeconds($totalDurationSeconds)
-                
-                # Formatear las fechas y la duración
-                $startTimeFormatted = $startTime.ToString("MMM dd, yyyy HH:mm:ss")
-                $endTimeFormatted = $endTime.ToString("MMM dd, yyyy HH:mm:ss")
-                
-                #########################################################################
-                #########################################################################
-                
-                $totalTestCases = 0
-                  foreach ($feature in $cucumberReport) {
                   $totalTestCases += $feature.elements.Count
                 }
                 
-                Write-Output "Número total de casos ejecutados: $totalTestCases"
-                
-                # Configurar las credenciales de AWS como variables de entorno
                 $env:AWS_ACCESS_KEY_ID = "$(AWS_ACCESS_KEY_ID)"
                 $env:AWS_SECRET_ACCESS_KEY = "$(AWS_SECRET_ACCESS_KEY)"
-                $env:AWS_DEFAULT_REGION = "us-west-2" # Cambia la región si es necesario
+                $env:AWS_DEFAULT_REGION = "us-west-2"
                 
-                # Validar las credenciales de AWS
-                Write-Host "Validando credenciales de AWS..."
+                Write-Host "- Validando credenciales de AWS..."
                 aws sts get-caller-identity
+                Write-Host "  Credenciales AWS Validadas"
                 
-                # Ruta al archivo serenity.conf
-                $serenityConfigPath = "src/test/resources/serenity.conf"
-                
-                # Leer el archivo serenity.conf
-                $serenityConfig = Get-Content $serenityConfigPath -Raw
-                
-                # Extraer el ARN de Device Farm
                 $deviceFarmArn = ($serenityConfig -match 'deviceFarm\s*=\s*"([^"]+)"') | Out-Null
                 $deviceFarmArn = $matches[1]
-                
-                # Validar que se haya encontrado el ARN
                 if (-not $deviceFarmArn) {
-                  Write-Error "No se pudo encontrar el ARN de TestGrid en serenity.conf"
+                  Write-Error "- No se pudo encontrar el ARN de TestGrid en serenity.conf"
                   exit 1
                 }
+                Write-Host "- ARN de TestGrid encontrado"
                 
-                Write-Host "ARN de TestGrid encontrado: $deviceFarmArn"
-                
-                # Obtener las últimas sesiones del proyecto de TestGrid basadas en el número de casos ejecutados
+                Write-Host "- Obteniendo las últimas " $totalTestCases " sesiones"
                 $sessions = aws devicefarm list-test-grid-sessions `
                 --project-arn $deviceFarmArn `
                 --query "testGridSessions | sort_by(@, &created) | reverse(@)[:$totalTestCases]" `
                 --output json | ConvertFrom-Json
                 
-                # Validar que se hayan encontrado sesiones
+                Write-Host "- Validar que se hayan encontrado sesiones..."
                 if (-not $sessions) {
-                  Write-Error "No se encontraron sesiones en el proyecto de TestGrid."
+                  Write-Error "  No se encontraron sesiones en el proyecto de TestGrid."
                   exit 1
                 }
+                Write-Host "  Sesiones encontradas: " $totalTestCases
                 
-                # Invertir el orden de las sesiones para que el más reciente esté al final
+                Write-Host "- Ordenando sesiones"
                 $sessions = [System.Collections.ArrayList]@($sessions)
                 $sessions.Reverse()
                 
-                Write-Host "Sesiones encontradas:"
-                Write-Host $sessions
-                
-                # Extraer el ID del proyecto del ARN
+                Write-Host "- Obteniendo el proyectID"
                 $projectId = ($deviceFarmArn -split ':')[-1] -replace 'testgrid-project:', ''
                 
-                # Generar enlaces de la consola de AWS
-                $videoLinksHtml = ""
-                foreach ($session in $sessions) {
-                  $sessionArn = $session.arn
-                  $sessionId = ($sessionArn -split '/')[-1] # Extraer el ID de la sesión del ARN
-                  $region = "us-west-2" # Cambia esto si estás usando otra región
+                Write-Host "- OK"
                 
-                  # Construir el enlace de la consola de AWS
-                  $consoleLink = "https://$region.console.aws.amazon.com/devicefarm/home#/browser/projects/$projectId/runsselenium/logs/$sessionId"
-                
-                  # Agregar el enlace al HTML
-                  $videoLinksHtml += "<li><a href='$consoleLink'>Video de prueba ($sessionId)</a></li>"
-                }
-
-                Write-Host "Enlaces de los videos generados:"
-                Write-Host $videoLinksHtml
-                
-                ##############################################################################
-                ##############################################################################
+                Write-Host "-------------------------------------------------------------------------------------------"
                 
                 $sessionIndex = 0
-                
-                # Inicializar acumuladores para los totales
                 $totalSerenityDurationSeconds = 0
                 $totalCucumberDurationSeconds = 0
                 
                 $featuresTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th><th>Duración (Serenity)</th><th>Duración (cucumber)</th><th>Video</th></tr>"
-
-                # Leer el primer archivo JSON de Serenity en el directorio
-                $serenityJsonDirectory = "$(System.DefaultWorkingDirectory)/target/site/serenity"
-                $serenityJsonFile = Get-ChildItem -Path $serenityJsonDirectory -Filter *.json | Select-Object -First 1
-                
-                if (-not $serenityJsonFile) {
-                  Write-Error "Error: No se encontró ningún archivo JSON en la ruta: $serenityJsonDirectory"
-                  exit 1
-                }
-                
-                Write-Host "Archivo JSON de Serenity seleccionado: $($serenityJsonFile.FullName)"
-                $serenityData = Get-Content -Path $serenityJsonFile.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
-                
-                # Validar que el archivo contenga datos válidos
-                if (-not $serenityData.testSteps) {
-                  Write-Error "Error: El archivo $($serenityJsonFile.FullName) no contiene datos válidos de testSteps."
-                  exit 1
-                }
-                
-                # Crear un diccionario para mapear escenarios con sus duraciones en Serenity
-                $serenityDurations = @{}
-                foreach ($scenario in $serenityData.testSteps) {
-                  $scenarioName = $scenario.description -replace '^\d+:\s*', '' -replace '\s*\(.*\)$', '' # Limpiar el nombre del escenario
-                  $scenarioDuration = [math]::Round($scenario.duration / 1000, 2) # Convertir duración de milisegundos a segundos
-                  $scenarioDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($scenarioDuration))
-                  $serenityDurations[$scenarioName] = $scenarioDurationFormatted
-                }
                 
                 foreach ($feature in $cucumberReport) {
                   foreach ($element in $feature.elements) {
-                
-                    #Inicializar el estado del escenario como "passed"
+                    
+                    
                     $scenarioStatus = "passed"
-                
                     $totalScenarioDuration = 0
-                
+                    $serenityDuration = 0
+                    
                     foreach ($step in $element.steps) {
-                        #Sumar la duración de cada paso
+                       
                         $totalScenarioDuration += $step.result.duration
                 
                         if ($step.result.status -eq "failed") {
@@ -307,34 +215,11 @@ stages:
                         }
                     }
                 
-                    #Convertir la duración total de nanosegundos a un formato legible (segundos)
                     $scenarioDurationSeconds = [math]::Round($totalScenarioDuration / 1000000000, 2)
                     $scenarioDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($scenarioDurationSeconds))
                 
-                    # Sumar al total de Cucumber
                     $totalCucumberDurationSeconds += $scenarioDurationSeconds
-                
-                    # Obtener la duración de Serenity para el escenario
-                
-                    $serenityDuration = "No disponible"
                     
-                    foreach ($scenario in $serenityData.testSteps) {
-                      # Limpiar la descripción: quitar numeración y parámetros
-                      $desc = $scenario.description -replace '^\d+:\s*', '' -replace '\s*\(.*\)$', ''
-                      # Limpiar comillas y espacios
-                      $desc = $desc.Trim('"').Trim()
-                      $elementName = $element.name.Trim('"').Trim()
-                      
-                      # Comparar usando contains (insensible a mayúsculas/minúsculas)
-                      if ($desc.ToLower().Contains($elementName.ToLower())) {
-                        $scenarioDuration = [math]::Round($scenario.duration / 1000, 2)
-                        $serenityDuration = "{0:mm\:ss}" -f ([timespan]::fromseconds($scenarioDuration))
-                        $serenityDurationSeconds = ([timespan]::Parse($serenityDuration)).TotalSeconds
-                        $totalSerenityDurationSeconds += $serenityDurationSeconds
-                        break
-                      }
-                    }
-                
                     #Obtener el enlace de video correspondiente
                     $videoLink = ""
                     if ($sessionIndex -lt $sessions.Count) {
@@ -347,7 +232,7 @@ stages:
                       Write-Host "Advertencia: No hay más sesiones disponibles para asociar con los escenarios."
                       $videoLink = "No disponible"
                     }
-                    
+                
                     # Determinar el color pastel según el estado
                     if ($scenarioStatus -eq "passed") {
                       $statusColor = "background-color:#b2f2bb;color:#155724;" # Verde pastel
@@ -359,6 +244,8 @@ stages:
                     
                     #Agregar el escenario a la tabla con el enlace de video y duración de Serenity
                     $featuresTable += "<tr><td>$($feature.name)</td><td>$($element.name)</td><td style='$statusColor'>$scenarioStatus</td><td>$serenityDuration</td><td>$scenarioDurationFormatted</td><td><a href='$videoLink'>Ver Video</a></td></tr>"
+                
+                
                   }
                 }
                 
@@ -371,8 +258,14 @@ stages:
                 
                 $featuresTable += "</table>"
                 
-                ##############################################################################
-                ##############################################################################
+                
+                Write-Host "Obtener la hora local de PE y el saludo correspondiente -----------------------------------"
+                
+                $peTime = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([datetime]::UtcNow, 'SA Pacific Standard Time')
+                $greeting = ($peTime.Hour -ge 6 -and $peTime.Hour -lt 12) ? "Buenos días" : (($peTime.Hour -ge 12 -and $peTime.Hour -lt 18) ? "Buenas tardes" : "Buenas noches")
+                Write-Host "- OK: " $greeting
+                
+                Write-Host "-------------------------------------------------------------------------------------------"
                 
                 $body = @"
                       <p>$greeting estimados,</p>
@@ -437,10 +330,8 @@ stages:
                       <p>Saludos,</p>
                 "@
                 
-                # Leer el archivo cucumber.json
-                $cucumberReportPath = "target/cucumber-reports/cucumber.json"
-                $cucumberReport = Get-Content $cucumberReportPath -Raw -Encoding UTF8 | ConvertFrom-Json
-
+                Write-Host "-------------------------------------------------------------------------------------------"
+                
                 # Obtener los nombres de todos los features ejecutados
                 $featureNames = $cucumberReport | ForEach-Object { $_.name }
 
@@ -449,7 +340,9 @@ stages:
 
                 # Definir el asunto del correo con los nombres de los features
                 $subject = "Resultados de Pruebas Automatizadas - Features: $featuresList"
-
+                
+                Write-Host "-------------------------------------------------------------------------------------------"
+                
                 # Convertir la contraseña a un formato seguro
                 $securePassword = ConvertTo-SecureString $smtpPassword -AsPlainText -Force
                 $credential = New-Object System.Management.Automation.PSCredential($smtpUser, $securePassword)
