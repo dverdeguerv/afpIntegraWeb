@@ -280,7 +280,7 @@ stages:
                       $featuresTable
                 
                       <p><strong>Detalles de la Ejecución:</strong></p>
-                      <ul>
+                  
                       <table border="1" cellpadding="4" cellspacing="0" style="border-collapse:collapse;">
                         <tr>
                           <td><strong>Fecha y Hora de Inicio</strong></td>
@@ -303,7 +303,7 @@ stages:
                           <td>$totalFailed</td>
                         </tr>
                       </table>
-                      </ul>
+                
                       <p>Puede descargar el reporte desde Azure DevOps haciendo clic en el siguiente enlace: <a href="$buildLink">Ver resultados</a></p>
                       <div>
                       <p>Por favor, siga estos pasos para acceder y revisar los reportes:</p>
