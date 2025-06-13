@@ -192,11 +192,26 @@ stages:
                 
                 Write-Host "-------------------------------------------------------------------------------------------"
                 
+                $durationsFormatted = @()
+                $totalSecondsSerenity = 0
+                
+                foreach ($test in $serenityData.testSteps) {
+                  $seconds = [math]::Round($test.duration / 1000, 2)
+                  $durationsFormatted += "{0:mm\:ss}" -f ([timespan]::fromseconds($seconds))
+                  $totalSecondsSerenity += $seconds
+                }
+                
+                $totalFormattedSerenity = "{0:mm\:ss}" -f ([timespan]::fromseconds($totalSecondsSerenity))
+                    
+  
+                Write-Host "-------------------------------------------------------------------------------------------"
+                
                 $sessionIndex = 0
                 $totalSerenityDurationSeconds = 0
                 $totalCucumberDurationSeconds = 0
                 $totalPassed = 0
                 $totalFailed = 0
+                $indexSerenity = 0
                 
                 $featuresTable = "<table border='1' cellpadding='5' cellspacing='0'><tr><th>Feature</th><th>Escenario</th><th>Estado</th><th>Duración (Serenity)</th><th>Duración (cucumber)</th><th>Video</th></tr>"
                 
@@ -246,10 +261,12 @@ stages:
                     } else {
                       $statusColor = ""
                     }
-                    
+                
+                    $serenityDuration = $durationsFormatted[$indexSerenity]
+                    $indexSerenity++
+                
                     #Agregar el escenario a la tabla con el enlace de video y duración de Serenity
                     $featuresTable += "<tr><td>$($feature.name)</td><td>$($element.name)</td><td style='$statusColor'>$scenarioStatus</td><td>$serenityDuration</td><td>$scenarioDurationFormatted</td><td><a href='$videoLink'>Ver Video</a></td></tr>"
-                
                 
                   }
                 }
@@ -259,7 +276,7 @@ stages:
                 $totalCucumberDurationFormatted = "{0:mm\:ss}" -f ([timespan]::fromseconds($totalCucumberDurationSeconds))
                 
                 # Agregar la fila de totales al final de la tabla
-                $featuresTable += "<tr><td colspan='3'><b>Totales</b></td><td><b>$totalSerenityDurationFormatted</b></td><td><b>$totalCucumberDurationFormatted</b></td><td></td></tr>"
+                $featuresTable += "<tr><td colspan='3'><b>Totales</b></td><td><b>$totalFormattedSerenity</b></td><td><b>$totalCucumberDurationFormatted</b></td><td></td></tr>"
                 
                 $featuresTable += "</table>"
                 
