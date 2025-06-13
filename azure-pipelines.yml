@@ -277,16 +277,24 @@ stages:
                 
                 Write-Host "-------------------------------------------------------------------------------------------"
                 
+                $totalDurationNanoseconds = 0
+  
+                foreach ($feature in $cucumberReport) {
+                  foreach ($scenario in $feature.elements) {
+                    foreach ($step in $scenario.steps) {
+                      $totalDurationNanoseconds += $step.result.duration
+                    }
+                  }
+                }
+                
+                $totalDurationSeconds = [math]::Round($totalDurationNanoseconds / 1000000000, 2)
+                
                 # Obtener el start time desde el reporte de Cucumber
                 $startTime = [DateTime]::Parse($cucumberReport[0].elements[0].start_timestamp)
                 
                 # Calcular el end time sumando la duración total en segundos
                 $endTime = $startTime.AddSeconds($totalDurationSeconds)
-                
-                Write-Host "START: " $startTime
-                Write-Host "END: " $endTime
-                
-                
+              
                 # Obtener la zona horaria de Perú
                 $peruTimeZone = [System.TimeZoneInfo]::FindSystemTimeZoneById('SA Pacific Standard Time')
                 
