@@ -132,12 +132,16 @@ stages:
                 $cucumberReport = Get-Content $cucumberReportPath -Raw -Encoding UTF8 | ConvertFrom-Json
                 Write-Host "- OK: " $cucumberReportPath
                 
-                Write-Host "Leer el reporte serenity.json (Busca primer .json en la carpeta serenity) -----------------"
+                Write-Host "Leer el reporte serenity (index.html) -----------------------------------------------------"
                 
-                $serenityJsonDirectory = "$(System.DefaultWorkingDirectory)/target/site/serenity"
-                $serenityJsonFile = Get-ChildItem -Path $serenityJsonDirectory -Filter *.json | Select-Object -First 1
-                $serenityData = Get-Content -Path $serenityJsonFile.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
-                Write-Host "- OK: " $serenityJsonFile
+                #$serenityJsonDirectory = "$(System.DefaultWorkingDirectory)/target/site/serenity"
+                #$serenityJsonFile = Get-ChildItem -Path $serenityJsonDirectory -Filter *.json | Select-Object -First 1
+                #$serenityData = Get-Content -Path $serenityJsonFile.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
+                
+                
+                $serenityHtmlPath = "$(System.DefaultWorkingDirectory)/target/site/serenity/index.html"
+                $htmlContent = Get-Content -Path $serenityHtmlPath -Raw -Encoding UTF8
+                Write-Host "- OK: " $serenityHtmlPath
                 
                 Write-Host "Leer el archivo serenity.conf -------------------------------------------------------------"
                 
@@ -192,17 +196,31 @@ stages:
                 
                 Write-Host "-------------------------------------------------------------------------------------------"
                 
+                $tbodyPattern = '<table class="scenario-result-table table"[^>]*id="scenario-results"[^>]*>.*?<tbody>(.*?)</tbody>'
+                $tbody = [regex]::Match($htmlContent, $tbodyPattern, 'Singleline').Groups[1].Value
+                
                 $durationsFormatted = @()
                 $totalSecondsSerenity = 0
                 
-                foreach ($test in $serenityData.testSteps) {
-                  $seconds = [math]::Round($test.duration / 1000, 2)
-                  $durationsFormatted += "{0:mm\:ss}" -f ([timespan]::fromseconds($seconds))
-                  $totalSecondsSerenity += $seconds
+                if ($tbody) {
+                  $durationPattern = '<td>\s*(\d+m\s*)?\d+s\s*</td>'
+                  $matches = [regex]::Matches($tbody, $durationPattern)
+                  foreach ($match in $matches) {
+                    $value = $match.Value -replace '<td>|</td>', ''
+                    $value = $value.Trim()
+                    # Convertir a mm:ss y sumar los segundos
+                    if ($value -match '(?:(\d+)m)?\s*(\d+)s') {
+                      $min = if ($matches[1]) { [int]$matches[1] } else { 0 }
+                      $sec = [int]$matches[2]
+                      $durationsFormatted += "{0:D2}:{1:D2}" -f $min, $sec
+                      $totalSecondsSerenity += ($min * 60) + $sec
+                    }
+                  }
                 }
-                
-                $totalFormattedSerenity = "{0:mm\:ss}" -f ([timespan]::fromseconds($totalSecondsSerenity))
-                    
+              
+                # Aquí obtienes la suma total en formato mm:ss
+                $totalFormattedSerenity = "{0:D2}:{1:D2}" -f ([math]::Floor($totalSecondsSerenity / 60)), ($totalSecondsSerenity % 60)
+  
   
                 Write-Host "-------------------------------------------------------------------------------------------"
                 
