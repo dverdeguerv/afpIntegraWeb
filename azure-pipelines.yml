@@ -219,7 +219,9 @@ stages:
                 }
               
                 # Aquí obtienes la suma total en formato mm:ss
-                $totalFormattedSerenity = "{0:D2}:{1:D2}" -f ([math]::Floor($totalSecondsSerenity / 60)), ($totalSecondsSerenity % 60)
+                $totalMinutes = [int]([math]::Floor($totalSecondsSerenity / 60))
+                $totalSeconds = [int]($totalSecondsSerenity % 60)
+                $totalFormattedSerenity = "{0:D2}:{1:D2}" -f $totalMinutes, $totalSeconds
   
   
                 Write-Host "-------------------------------------------------------------------------------------------"
