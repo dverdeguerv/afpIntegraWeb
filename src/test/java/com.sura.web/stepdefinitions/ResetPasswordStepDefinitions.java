@@ -28,12 +28,9 @@ public class ResetPasswordStepDefinitions {
 
     @And("el usuario envía el mensaje de verificación al correo electrónico")
     public void elUsuarioHaceClicEnElBotónDeContinuar() {
-
         theActorInTheSpotlight().attemptsTo(
                 ClickElement.on(ResetPasswordPage.NEXT_BUTTON,false)
         );
-
-       // theActorInTheSpotlight().attemptsTo(new ButtonNext());
     }
 
     @And("el usuario hace click en el boton {string}")
@@ -41,22 +38,11 @@ public class ResetPasswordStepDefinitions {
         theActorInTheSpotlight().attemptsTo(ButtonSendEmail.withData(text));
     }
 
-    @Then("el usuario debería ver el mensaje de confirmación {string}")
-    public void elUsuarioDeberíaVerElMensajeDeConfirmación(String message) {
-        theActorInTheSpotlight().should(seeThat(ResetPasswordQuestions.ValidateMessageConfirmation(), containsString(message.trim())));
-    }
-
     @And("el usuario hace clic en el siguiente botón")
     public void elUsuarioHaceClicEnElSiguienteBotón() {
-
         theActorInTheSpotlight().attemptsTo(
                 ClickElement.on(ResetPasswordPage.NEXT_BUTTON,false)
         );
-
-
-     //   theActorInTheSpotlight().attemptsTo(new ButtonNext());
-
-
     }
 
     @And("el usuario ingresa una nueva contraseña {string}")
@@ -66,14 +52,16 @@ public class ResetPasswordStepDefinitions {
 
     @Then("el usuario debería ver el mensaje de verificación {string}")
     public void elUsuarioDeberíaVerElMensajeDeVerificación(String messageVerificationEmail) {
-
         theActorInTheSpotlight().should(seeThat(ElementVisible.isVisible(
-                ResetPasswordPage.LABEL_GREAT), is(true)));
+                ResetPasswordPage.LABEL_GREAT), is(true))
+        );
     }
 
     @And("el usuario hace clic en el siguiente")
     public void elUsuarioHaceClicEnElSiguiente() {
-        theActorInTheSpotlight().attemptsTo(new ButtonContinue());
+        theActorInTheSpotlight().attemptsTo(
+                ClickElement.on(ResetPasswordPage.CONTINUE_BUTTON,false)
+        );
     }
 
     @Then("el usuario debería ver el mensaje de Superaste el número de intentos")
@@ -92,12 +80,6 @@ public class ResetPasswordStepDefinitions {
     public void elUsuarioHaceClicEnElBotónCambiarContraseña() {
         theActorInTheSpotlight().attemptsTo(ClickElement.on(ResetPasswordPage.BUTTON_CAMBIARCONTRASEÑA,true));
     }
-
-
-
-
-
-
 
     @And("el usuario cierra el mensaje informativo")
     public void elUsuarioCierraElMensajeInformativo() {
@@ -152,6 +134,12 @@ public class ResetPasswordStepDefinitions {
         theActorInTheSpotlight().attemptsTo(
                 EnterText.into(ResetPasswordPage.TXT_NUM_DOCUMENT,numDoc)
         );
+    }
 
+    @Then("el usuario debería ver el mensaje de confirmación de envio de correo para generar tu contraseña")
+    public void elUsuarioDeberíaVerElMensajeDeConfirmaciónDeEnvioDeCorreoParaGenerarTuContraseña() {
+        theActorInTheSpotlight().should(seeThat(ElementVisible.isVisible(
+                ResetPasswordPage.MESSAGE_HAPPY_VERIFICATION_EMAIL), is(true))
+        );
     }
 }

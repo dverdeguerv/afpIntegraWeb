@@ -72,7 +72,6 @@ public class LoginStepDefinitions {
         theActorInTheSpotlight().should(seeThat(LoginQuestions.ValidateMessageFieldPassword(), equalTo(message)));
     }
 
-
     @Then("el usuario valida el mensaje de bienvenida")
     public void elUsuarioValidaElMensajeDeBienvenida() {
         theActorInTheSpotlight().should(
@@ -99,15 +98,13 @@ public class LoginStepDefinitions {
                         )
                 )
         );
-
-
     }
 
     @Then("el usuario debería ver el mensaje de datos incorrectos o no es cliente de AFP Integra")
     public void elUsuarioDeberíaVerElMensajeDeDatosIncorrectosONoEsClienteDeAFPIntegra() {
-
         theActorInTheSpotlight().should(seeThat(ElementVisible.isVisible(
-                LoginPage.VALIDAR_MENSAJE_DATOSINCORRECT), is(true)));
+                LoginPage.VALIDAR_MENSAJE_DATOSINCORRECT), is(true))
+        );
     }
 
     @And("el usuario ingresa el número de documento {string} y contraseña {string}")
