@@ -309,14 +309,19 @@ stages:
                 
                 Write-Host "-------------------------------------------------------------------------------------------"
                 
-                $startPattern = '<td>\s*<i class="bi bi-flag-fill"></i> Tests Started\s*</td>\s*<td>(.*?)</td>'
-                $startMatch = [regex]::Match($htmlContent, $startPattern, 'Singleline')
-                $startDate = $startMatch.Groups[1].Value.Trim()
+                $start = [regex]::Match($htmlContent, 'Tests Started\s*</td>\s*<td>(.*?)</td>', 'Singleline').Groups[1].Value.Trim()
+                $end   = [regex]::Match($htmlContent, 'Tests\s*Finished\s*</td>\s*<td>(.*?)</td>', 'Singleline').Groups[1].Value.Trim()
                 
-                # Buscar la fecha de fin (Tests Finished)
-                $endPattern = '<td>\s*<i class="bi bi-stop-circle"></i> Tests\s*Finished\s*</td>\s*<td>(.*?)</td>'
-                $endMatch = [regex]::Match($htmlContent, $endPattern, 'Singleline')
-                $endDate = $endMatch.Groups[1].Value.Trim()
+                # Convertir a DateTime y a hora de Perú
+                $tz = [System.TimeZoneInfo]::FindSystemTimeZoneById('SA Pacific Standard Time')
+                $startPeru = [System.TimeZoneInfo]::ConvertTimeFromUtc(([datetime]::ParseExact($start, "MMM dd, yyyy HH:mm:ss", $null)).ToUniversalTime(), $tz)
+                $endPeru   = [System.TimeZoneInfo]::ConvertTimeFromUtc(([datetime]::ParseExact($end,   "MMM dd, yyyy HH:mm:ss", $null)).ToUniversalTime(), $tz)
+                
+                # Formatear
+                $startPeruStr = $startPeru.ToString("MMM dd, yyyy HH:mm:ss")
+                $endPeruStr   = $endPeru.ToString("MMM dd, yyyy HH:mm:ss")
+              
+              
                 
                 Write-Host "-------------------------------------------------------------------------------------------"
                 $body = @"
@@ -330,12 +335,12 @@ stages:
                   
                       <table border="1" cellpadding="4" cellspacing="0" style="border-collapse:collapse;">
                         <tr>
-                          <td><strong>Fecha y Hora de Inicio</strong></td>
-                          <td>$startDate</td>
+                          <td><strong>Fecha y Hora de Inicio (PE)</strong></td>
+                          <td>$startPeruStr</td>
                         </tr>
                         <tr>
-                          <td><strong>Fecha y Hora de Finalización</strong></td>
-                          <td>$endDate</td>
+                          <td><strong>Fecha y Hora de Finalización (PE)</strong></td>
+                          <td>$endPeruStr</td>
                         </tr>
                         <tr>
                           <td><strong>Total de Casos</strong></td>
