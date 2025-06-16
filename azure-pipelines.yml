@@ -133,12 +133,7 @@ stages:
                 Write-Host "- OK: " $cucumberReportPath
                 
                 Write-Host "Leer el reporte serenity (index.html) -----------------------------------------------------"
-                
-                #$serenityJsonDirectory = "$(System.DefaultWorkingDirectory)/target/site/serenity"
-                #$serenityJsonFile = Get-ChildItem -Path $serenityJsonDirectory -Filter *.json | Select-Object -First 1
-                #$serenityData = Get-Content -Path $serenityJsonFile.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
-                
-                
+
                 $serenityHtmlPath = "$(System.DefaultWorkingDirectory)/target/site/serenity/index.html"
                 $htmlContent = Get-Content -Path $serenityHtmlPath -Raw -Encoding UTF8
                 Write-Host "- OK: " $serenityHtmlPath
@@ -314,34 +309,14 @@ stages:
                 
                 Write-Host "-------------------------------------------------------------------------------------------"
                 
-                $totalDurationNanoseconds = 0
-  
-                foreach ($feature in $cucumberReport) {
-                  foreach ($scenario in $feature.elements) {
-                    foreach ($step in $scenario.steps) {
-                      $totalDurationNanoseconds += $step.result.duration
-                    }
-                  }
-                }
+                $startPattern = '<td>\s*<i class="bi bi-flag-fill"></i> Tests Started\s*</td>\s*<td>(.*?)</td>'
+                $startMatch = [regex]::Match($htmlContent, $startPattern, 'Singleline')
+                $startDate = $startMatch.Groups[1].Value.Trim()
                 
-                $totalDurationSeconds = [math]::Round($totalDurationNanoseconds / 1000000000, 2)
-                
-                # Obtener el start time desde el reporte de Cucumber
-                $startTime = [DateTime]::Parse($cucumberReport[0].elements[0].start_timestamp)
-                
-                # Calcular el end time sumando la duración total en segundos
-                $endTime = $startTime.AddSeconds($totalDurationSeconds)
-              
-                # Obtener la zona horaria de Perú
-                $peruTimeZone = [System.TimeZoneInfo]::FindSystemTimeZoneById('SA Pacific Standard Time')
-                
-                # Convertir las fechas a hora de Perú
-                $startTimePeru = [System.TimeZoneInfo]::ConvertTimeFromUtc($startTime.ToUniversalTime(), $peruTimeZone)
-                $endTimePeru = [System.TimeZoneInfo]::ConvertTimeFromUtc($endTime.ToUniversalTime(), $peruTimeZone)
-                
-                # Formatear las fechas en hora de Perú
-                $startTimeFormatted = $startTimePeru.ToString("MMM dd, yyyy HH:mm:ss")
-                $endTimeFormatted = $endTimePeru.ToString("MMM dd, yyyy HH:mm:ss")
+                # Buscar la fecha de fin (Tests Finished)
+                $endPattern = '<td>\s*<i class="bi bi-stop-circle"></i> Tests\s*Finished\s*</td>\s*<td>(.*?)</td>'
+                $endMatch = [regex]::Match($htmlContent, $endPattern, 'Singleline')
+                $endDate = $endMatch.Groups[1].Value.Trim()
                 
                 Write-Host "-------------------------------------------------------------------------------------------"
                 $body = @"
@@ -356,11 +331,11 @@ stages:
                       <table border="1" cellpadding="4" cellspacing="0" style="border-collapse:collapse;">
                         <tr>
                           <td><strong>Fecha y Hora de Inicio</strong></td>
-                          <td>$startTimeFormatted</td>
+                          <td>$startDate</td>
                         </tr>
                         <tr>
                           <td><strong>Fecha y Hora de Finalización</strong></td>
-                          <td>$endTimeFormatted</td>
+                          <td>$endDate</td>
                         </tr>
                         <tr>
                           <td><strong>Total de Casos</strong></td>
