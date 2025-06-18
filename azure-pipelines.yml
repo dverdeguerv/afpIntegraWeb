@@ -138,6 +138,12 @@ stages:
                 $htmlContent = Get-Content -Path $serenityHtmlPath -Raw -Encoding UTF8
                 Write-Host "- OK: " $serenityHtmlPath
                 
+                # Ruta a la carpeta de los reportes Serenity
+                $serenityJsonDirectory = "$(System.DefaultWorkingDirectory)/target/site/serenity"
+                
+                # Obtener todos los archivos JSON de Serenity
+                $jsonFilesSerenity = Get-ChildItem -Path $serenityJsonDirectory -Filter *.json
+                
                 Write-Host "Leer el archivo serenity.conf -------------------------------------------------------------"
                 
                 $serenityConfigPath = "src/test/resources/serenity.conf"
@@ -238,8 +244,24 @@ stages:
                 # Total formateado
                 $totalFormattedSerenity = "{0:D2}:{1:D2}" -f ([int]([math]::Floor($totalSecondsSerenity / 60))), ([int]($totalSecondsSerenity % 60))
 
+                $durationsPerTestCaseSerenity = @()
+                $totalSecondsSerenity = 0
                 
-            
+                foreach ($file in $jsonFilesSerenity) {
+                  $data = Get-Content $file.FullName -Raw | ConvertFrom-Json
+                  foreach ($step in $data.testSteps) {
+                    # Solo los steps de nivel 0 (cada test case principal)
+                    if ($step.level -eq 0 -and $step.duration) {
+                      $seconds = [math]::Round($step.duration / 1000)
+                      $durationsPerTestCaseSerenity += "{0:D2}:{1:D2}" -f ([int]($seconds / 60)), ([int]($seconds % 60))
+                      $totalSecondsSerenity += $seconds
+                    }
+                  }
+                }
+                
+                $totalFormattedSerenity = "{0:D2}:{1:D2}" -f ([int]($totalSecondsSerenity / 60)), ([int]($totalSecondsSerenity % 60))
+  
+  
                 Write-Host "-------------------------------------------------------------------------------------------"
                 
                 $sessionIndex = 0
