@@ -195,7 +195,7 @@ stages:
                 $tbody = [regex]::Match($htmlContent, $tbodyPattern, 'Singleline').Groups[1].Value
                 
                 $durationsPerTestCaseSerenity = @()
-                $totalSeconds = 0
+                $totalSecondsSerenity = 0
                 
                 if ($tbody) {
                   # Buscar cada fila de la tabla
@@ -204,10 +204,16 @@ stages:
                   foreach ($row in $rows) {
                     $rowHtml = $row.Groups[1].Value
                     
-                    # Extraer duración del escenario
-                    $durationPattern = '<td>\s*([\dm\s]+(?:\d+s)?(?:\s*\d+ms)?)\s*</td>\s*</tr>$'
-                    $durationMatch = [regex]::Match($rowHtml, $durationPattern, 'Singleline')
-                    $durationText = $durationMatch.Groups[1].Value.Trim()
+                    # Extraer duración del escenario (columna "Total Duration")
+                    $durationPattern = '<td[^>]*>(\d+m)?\s*(\d+)?s'
+                    $durationMatch = [regex]::Match($rowHtml, $durationPattern)
+                    $min = 0
+                    $sec = 0
+                    if ($durationMatch.Success) {
+                      $min = if ($durationMatch.Groups[1].Value) { [int]($durationMatch.Groups[1].Value -replace 'm','') } else { 0 }
+                      $sec = if ($durationMatch.Groups[2].Value) { [int]$durationMatch.Groups[2].Value } else { 0 }
+                    }
+                    $scenarioSeconds = ($min * 60) + $sec
                     
                     # Extraer cantidad de test cases (ej: "9 passing test cases", "1 broken test case", etc.)
                     $testCasesPattern = '(\d+)\s+(?:passing|broken|failed|error|compromised|skipped|pending|ignored) test case'
@@ -215,27 +221,23 @@ stages:
                     $testCasesCount = 0
                     foreach ($m in $testCasesMatches) { $testCasesCount += [int]$m.Groups[1].Value }
                     
-                    # Convertir duración a segundos
-                    $min = 0; $sec = 0
-                    if ($durationText -match '(?:(\d+)m)?\s*(\d+)s') {
-                      $min = if ($matches[1]) { [int]$matches[1] } else { 0 }
-                      $sec = [int]$matches[2]
-                    }
-                    $scenarioSeconds = ($min * 60) + $sec
+                    # Si no encontró, asume 1 test case
+                    if ($testCasesCount -eq 0) { $testCasesCount = 1 }
                     
                     # Repartir la duración entre los test cases de ese escenario
-                    if ($testCasesCount -gt 0) {
+                    if ($testCasesCount -gt 0 -and $scenarioSeconds -gt 0) {
                       $avgSeconds = [math]::Floor($scenarioSeconds / $testCasesCount)
                       for ($i = 0; $i -lt $testCasesCount; $i++) {
-                        $durationsPerTestCaseSerenity += "{0:D2}:{1:D2}" -f ([math]::Floor($avgSeconds / 60)), ($avgSeconds % 60)
-                        $totalSeconds += $avgSeconds
+                        $durationsPerTestCaseSerenity += "{0:D2}:{1:D2}" -f ([int]([math]::Floor($avgSeconds / 60))), ([int]($avgSeconds % 60))
+                        $totalSecondsSerenity += $avgSeconds
                       }
                     }
                   }
                 }
 
                 # Total formateado
-                $totalFormattedSerenity = "{0:D2}:{1:D2}" -f ([math]::Floor($totalSeconds / 60)), ($totalSeconds % 60)
+                $totalFormattedSerenity = "{0:D2}:{1:D2}" -f ([int]([math]::Floor($totalSecondsSerenity / 60))), ([int]($totalSecondsSerenity % 60))
+
                 
             
                 Write-Host "-------------------------------------------------------------------------------------------"
