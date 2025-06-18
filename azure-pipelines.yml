@@ -194,31 +194,50 @@ stages:
                 $tbodyPattern = '<table class="scenario-result-table table"[^>]*id="scenario-results"[^>]*>.*?<tbody>(.*?)</tbody>'
                 $tbody = [regex]::Match($htmlContent, $tbodyPattern, 'Singleline').Groups[1].Value
                 
-                $durationsFormatted = @()
-                $totalSecondsSerenity = 0
+                $durationsPerTestCaseSerenity = @()
+                $totalSeconds = 0
                 
                 if ($tbody) {
-                  $durationPattern = '<td>\s*(\d+m\s*)?\d+s\s*</td>'
-                  $matches = [regex]::Matches($tbody, $durationPattern)
-                  foreach ($match in $matches) {
-                    $value = $match.Value -replace '<td>|</td>', ''
-                    $value = $value.Trim()
-                    # Convertir a mm:ss y sumar los segundos
-                    if ($value -match '(?:(\d+)m)?\s*(\d+)s') {
+                  # Buscar cada fila de la tabla
+                  $rowPattern = '<tr.*?>(.*?)</tr>'
+                  $rows = [regex]::Matches($tbody, $rowPattern, 'Singleline')
+                  foreach ($row in $rows) {
+                    $rowHtml = $row.Groups[1].Value
+                    
+                    # Extraer duración del escenario
+                    $durationPattern = '<td>\s*([\dm\s]+(?:\d+s)?(?:\s*\d+ms)?)\s*</td>\s*</tr>$'
+                    $durationMatch = [regex]::Match($rowHtml, $durationPattern, 'Singleline')
+                    $durationText = $durationMatch.Groups[1].Value.Trim()
+                    
+                    # Extraer cantidad de test cases (ej: "9 passing test cases", "1 broken test case", etc.)
+                    $testCasesPattern = '(\d+)\s+(?:passing|broken|failed|error|compromised|skipped|pending|ignored) test case'
+                    $testCasesMatches = [regex]::Matches($rowHtml, $testCasesPattern, 'IgnoreCase')
+                    $testCasesCount = 0
+                    foreach ($m in $testCasesMatches) { $testCasesCount += [int]$m.Groups[1].Value }
+                    
+                    # Convertir duración a segundos
+                    $min = 0; $sec = 0
+                    if ($durationText -match '(?:(\d+)m)?\s*(\d+)s') {
                       $min = if ($matches[1]) { [int]$matches[1] } else { 0 }
                       $sec = [int]$matches[2]
-                      $durationsFormatted += "{0:D2}:{1:D2}" -f $min, $sec
-                      $totalSecondsSerenity += ($min * 60) + $sec
+                    }
+                    $scenarioSeconds = ($min * 60) + $sec
+                    
+                    # Repartir la duración entre los test cases de ese escenario
+                    if ($testCasesCount -gt 0) {
+                      $avgSeconds = [math]::Floor($scenarioSeconds / $testCasesCount)
+                      for ($i = 0; $i -lt $testCasesCount; $i++) {
+                        $durationsPerTestCaseSerenity += "{0:D2}:{1:D2}" -f ([math]::Floor($avgSeconds / 60)), ($avgSeconds % 60)
+                        $totalSeconds += $avgSeconds
+                      }
                     }
                   }
                 }
-              
-                # Aquí obtienes la suma total en formato mm:ss
-                $totalMinutes = [int]([math]::Floor($totalSecondsSerenity / 60))
-                $totalSeconds = [int]($totalSecondsSerenity % 60)
-                $totalFormattedSerenity = "{0:D2}:{1:D2}" -f $totalMinutes, $totalSeconds
-  
-  
+
+                # Total formateado
+                $totalFormattedSerenity = "{0:D2}:{1:D2}" -f ([math]::Floor($totalSeconds / 60)), ($totalSeconds % 60)
+                
+            
                 Write-Host "-------------------------------------------------------------------------------------------"
                 
                 $sessionIndex = 0
@@ -277,7 +296,7 @@ stages:
                       $statusColor = ""
                     }
                 
-                    $serenityDuration = $durationsFormatted[$indexSerenity]
+                    $serenityDuration = $durationsPerTestCaseSerenity[$indexSerenity]
                     $indexSerenity++
                 
                     #Agregar el escenario a la tabla con el enlace de video y duración de Serenity
