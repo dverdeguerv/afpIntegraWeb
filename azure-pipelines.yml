@@ -367,8 +367,6 @@ stages:
                 $startPeruStr = $startPeru.ToString("MMM dd, yyyy HH:mm:ss")
                 $endPeruStr   = $endPeru.ToString("MMM dd, yyyy HH:mm:ss")
               
-              
-                
                 Write-Host "-------------------------------------------------------------------------------------------"
                 $body = @"
                       <p>$greeting estimados,</p>

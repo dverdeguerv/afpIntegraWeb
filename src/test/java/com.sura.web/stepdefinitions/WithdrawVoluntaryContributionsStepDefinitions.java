@@ -116,8 +116,6 @@ public class WithdrawVoluntaryContributionsStepDefinitions {
         );
     }
 
-
-
     @When("el usuario hace clic en Confirmar Retiro")
     public void elUsuarioHaceClicEnConfirmarRetiro() {
         theActorInTheSpotlight().attemptsTo(ClickElement.on(WithdrawVoluntaryContributionsPage.CONFIRM_WITHDRAW_BUTTON, true));

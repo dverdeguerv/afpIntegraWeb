@@ -7,7 +7,7 @@ Feature: Retiro de Aportes Voluntarios
   @Escenario1 @RetiroParcial @Happy
   Scenario Outline: <Caso de Prueba> - El usuario realiza un retiro de aportes voluntarios parcial seleccionando banco "<banco>" y tipo "<tipo de cuenta>"
     Given que el usuario está en la página de inicio de sesión
-    When   el usuario selecciona el tipo de documento "<Tipo Documento>"
+    When  el usuario selecciona el tipo de documento "<Tipo Documento>"
     And   el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
     And   el usuario hace clic en el botón de inicio de sesión
     Then  el usuario valida el mensaje de bienvenida

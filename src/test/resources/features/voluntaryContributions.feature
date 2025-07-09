@@ -164,14 +164,14 @@ Feature: Aportes Voluntarios
     And  el usuario marca el check de Acepto que la información es Confidencial "<acepta info confidencial>"
     And  el usuario marca "<acepta mas info>" en el check de Me gustaría recibir más información sobre oportunidades de ahorro
 
-
+    @CP0110
     Examples:
-      | Caso de Prueba | tipo documento | usuario  | contraseña   | tipo fondo | banco     | monto | pais   | nit  | pais operaciones | origen del dinero                                                                         | documento fiscal EEUU | detalle delito | acepta info confidencial | acepta mas info |
-      # |CP04| CIA            | 72777884 | Cercania2024 | Fondo 3    | Yape       | 100   | PERÚ    |      | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |                      |                |                          |                 |
-      # |CP05| CIA            | 72777884 | Cercania2024 | Fondo 3    | BCP        | 100   | PERÚ    |      | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |                      |                |                          |                 |
-      | CP06           | CIA            | 72777884 | Cercania2024 | Fondo 3    | Interbank | 100   | ZAMBIA | 9999 | CHILE            | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank | 999999                | delito         | Si                       | Si              |
-# |CP07| CIA            | 72777884 | Cercania2024 | Fondo 3    | Scotiabank | 100   | PERÚ    |      | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |                      |                |                          |                 |
-# |CP08| CIA            | 72777884 | Cercania2024 | Fondo 3    | BBVA       | 100   | PERÚ    |      | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |                      |                |                          |                 |
+      | Caso de Prueba | tipo documento | usuario  | contraseña   | tipo fondo | banco | monto | pais | nit | pais operaciones | origen del dinero                                                                         | documento fiscal EEUU | detalle delito | acepta info confidencial | acepta mas info |
+      | CP0110         | CIA            | 72777884 | Cercania2024 | Fondo 3    | Yape  | 100   | PERÚ |     | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |                       |                |                          |                 |
+    # |CP05| CIA            | 72777884 | Cercania2024 | Fondo 3    | BCP        | 100   | PERÚ    |      | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |                      |                |                          |                 |
+    # | CP06           | CIA            | 72777884 | Cercania2024 | Fondo 3    | Interbank | 100   | ZAMBIA | 9999 | CHILE            | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank | 999999                | delito         | Si                       | Si              |
+    # |CP07| CIA            | 72777884 | Cercania2024 | Fondo 3    | Scotiabank | 100   | PERÚ    |      | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |                      |                |                          |                 |
+    # |CP08| CIA            | 72777884 | Cercania2024 | Fondo 3    | BBVA       | 100   | PERÚ    |      | PERÚ             | Otros (especificar) - BBVA, Prestación de servicios - bcp, Venta de propiedad - interbank |                      |                |                          |                 |
 
 
 
