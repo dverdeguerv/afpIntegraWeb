@@ -58,6 +58,7 @@ stages:
       - group: TestBase
       - group: Email_Settings
       - group: Email_Recipients
+      - group: Email_Test_Setting
 
     jobs:
       - job: 'Build'
@@ -72,6 +73,8 @@ stages:
             env:
               AWS_ACCESS_KEY_ID: $(AWS_ACCESS_KEY_ID)
               AWS_SECRET_ACCESS_KEY: $(AWS_SECRET_ACCESS_KEY)
+              email_test: $(email_test)
+              password_test: $(password_test)
             inputs:
               mavenPomFile: 'pom.xml'
               mavenOptions: '-Xmx3072m'

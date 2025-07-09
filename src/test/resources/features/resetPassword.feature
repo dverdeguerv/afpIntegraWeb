@@ -13,6 +13,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     And   el usuario hace click en el boton "Enviar correo"
     Then  el usuario debería ver el mensaje de confirmación de envio de correo para generar tu contraseña
     And   el usuario ingresa a outlook con el correo "pruebascalidad.arqti1@sura.pe" y clave "8mbKzo0b7V1"
+    And   el usuario ingresa a su bandeja de entrada Outlook
     And   el usuario búsca el último correo con el asunto "AFP Integra - Generación de contraseña"
     And   el usuario hace click al enlace de Generación de contraseña
     And   el usuario cierra el mensaje informativo

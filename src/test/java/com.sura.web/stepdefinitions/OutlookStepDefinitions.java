@@ -47,6 +47,12 @@ public class OutlookStepDefinitions {
         );
     }
 
+    @And("el usuario ingresa a su bandeja de entrada Outlook")
+    public void elUsuarioIngresaASuBandejadeEntradaOutlook() {
+        String email = System.getenv("email_test");
+        String password = System.getenv("password_test");
+        elUsuarioIngresaAOutlookConElCorreoYClave(email,password);
+    }
 
     @And("el usuario búsca el último correo con el asunto {string}")
     public void elUsuarioBúscaElÚltimoCorreoConElAsunto(String asunto) {
