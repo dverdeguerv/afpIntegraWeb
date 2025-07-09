@@ -24,7 +24,7 @@ Feature: Retiro de Aportes Voluntarios
     And   el usuario acepta los términos y condiciones del retiro
     And   el usuario hace clic en el botón Continar retiro
     And   el usuario hace clic en el botón Continuar para enviar código de seguridad del retiro
-    And   el usuario ingresa a outlook con el correo "pruebascalidad.arqti1@sura.pe" y clave "8mbKzo0b7V1"
+    And   el usuario ingresa a su bandeja de entrada Outlook
     And   el usuario búsca el último correo con el asunto "AFP Integra - Código de Seguridad para Retiro de Aporte Voluntario"
     And   el usuario obtiene un código de seguridad
     And   el usuario ingresa el código de seguridad obtenido
@@ -90,7 +90,7 @@ Feature: Retiro de Aportes Voluntarios
     And  el usuario acepta los términos y condiciones del retiro
     And  el usuario hace clic en el botón Continar retiro
     And  el usuario hace clic en el botón Continuar para enviar código de seguridad del retiro
-    And  el usuario ingresa a outlook con el correo "pruebascalidad.arqti1@sura.pe" y clave "8mbKzo0b7V1"
+    And  el usuario ingresa a su bandeja de entrada Outlook
     And  el usuario búsca el último correo con el asunto "AFP Integra - Código de Seguridad para Retiro de Aporte Voluntario"
     And  el usuario obtiene un código de seguridad
     And  el usuario ingresa el código de seguridad obtenido
@@ -339,7 +339,7 @@ Feature: Retiro de Aportes Voluntarios
     And   el usuario acepta los términos y condiciones del retiro
     And   el usuario hace clic en el botón Continar retiro
     And   el usuario hace clic en el botón Continuar para enviar código de seguridad del retiro
-    And   el usuario ingresa a outlook con el correo "pruebascalidad.arqti1@sura.pe" y clave "8mbKzo0b7V1"
+    And   el usuario ingresa a su bandeja de entrada Outlook
     And   el usuario búsca el último correo con el asunto "AFP Integra - Código de Seguridad para Retiro de Aporte Voluntario"
     And   el usuario obtiene un código de seguridad
     And   el usuario ingresa el código de seguridad obtenido
