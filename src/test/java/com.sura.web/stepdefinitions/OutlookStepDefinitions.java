@@ -40,9 +40,9 @@ public class OutlookStepDefinitions {
                 ClickElement.on(LoginOutlookPage.INP_PASSWORD_USER,false),
                 EnterText.into(LoginOutlookPage.INP_PASSWORD_USER,clave),
                 ClickElement.on(LoginOutlookPage.NEXT_BUTTON,false),
-                ClickElement.on(LoginOutlookPage.BTN_YES_NOT_OPTION,false, "Sí"),
+                ClickElement.on(LoginOutlookPage.BTN_YES_NOT_OPTION,false, "Sí")
               //  WaitForPageToLoad.withTimeout(10),
-                ClickElement.on(OutlookPage.ACCOUNT_1, false)
+              //  ClickElement.on(OutlookPage.ACCOUNT_1, false)
              //   WaitForPageToLoad.withTimeout(10)
         );
     }
