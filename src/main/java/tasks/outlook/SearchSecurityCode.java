@@ -4,16 +4,20 @@ import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.actions.Scroll;
 import net.serenitybdd.screenplay.waits.WaitUntil;
-
 import tasks.common.SwitchToTab;
 import tasks.common.WaitFor;
 
 import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
 import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isVisible;
-import static ui.OutlookPage.*;
 import static ui.OutlookPage.LBL_SECURITY_CODE;
+import static ui.OutlookPage.WIDE_CONTENT;
 
 public class SearchSecurityCode implements Task {
+
+    // Método estático para facilitar la creación de la tarea
+    public static SearchSecurityCode on() {
+        return new SearchSecurityCode();
+    }
 
     @Override
     public <T extends Actor> void performAs(T actor) {
@@ -41,10 +45,5 @@ public class SearchSecurityCode implements Task {
 
         //Vuelve a la primera pestaña
         theActorInTheSpotlight().attemptsTo(SwitchToTab.to(0));
-    }
-
-    // Método estático para facilitar la creación de la tarea
-    public static SearchSecurityCode on() {
-        return new SearchSecurityCode();
     }
 }

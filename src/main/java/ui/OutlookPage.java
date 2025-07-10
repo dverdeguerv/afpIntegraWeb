@@ -28,5 +28,29 @@ public class OutlookPage {
     public static final Target ACCOUNT_1 = Target.the("Primera cuenta")
             .locatedBy("(//div[@role='listitem']//img)[1]");
 
+    public static final Target DATE_MAIL_MAIN = Target.the("Fecha Hora correo")
+            .locatedBy("(//div[@role='option'])[1]//span[contains(@title,':')]");
+
+    public static final Target DATE_MAIL_SPAM = Target.the("Fecha Hora correo")
+            .locatedBy("(//div[@role='option'])[1]//span[contains(@title,':')]");
+
+    public static final Target DATE_FISRT_MAIL = Target.the("Fecha Hora del primero correo")
+            .locatedBy("((//div[@role='option'])[1]//span[@title])[last()]");
+
+    public static final Target FILE_OPCIONS = Target.the("Desplegable de carpetas")
+            .locatedBy("//span[@id='searchScopeButtonId-option']");
+
+    public static final Target FILE_OPCIONS_ITEM = Target.the("Seleccionar Carpeta {0}")
+            .locatedBy("//div[@id='searchScopeButtonId-list']//span[text()='{0}']");
+
+    public static final Target DATE_MAIL = Target.the("Fecha del correo")
+            .locatedBy("//div[@data-testid='SentReceivedSavedTime']");
+
+    public static final Target MAIL_ITEM = Target.the("Correo número {0}")
+            .locatedBy("(//div[@role='option'])[{0}]");
+
+
+    public static final Target TAB_MAIL = Target.the("Pestaña Correo")
+            .locatedBy("//button[@role='tab' and @name='Correo']");
 
 }

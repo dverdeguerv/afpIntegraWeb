@@ -7,6 +7,7 @@ import org.openqa.selenium.Keys;
 import tasks.common.*;
 import tasks.dashboard.CloseModalPresent;
 import tasks.outlook.OpenOutlookAndRetrieveCode;
+import tasks.outlook.SearchFirstEmail;
 import tasks.outlook.SearchSecurityCode;
 import tasks.resetPassword.ButtonShowContent;
 import tasks.resetPassword.ClickLinkChoose;
@@ -57,26 +58,28 @@ public class OutlookStepDefinitions {
     @And("el usuario búsca el último correo con el asunto {string}")
     public void elUsuarioBúscaElÚltimoCorreoConElAsunto(String asunto) {
         theActorInTheSpotlight().attemptsTo(
-                WaitFor.seconds(10),
+                WaitFor.seconds(15),
+                WaitForPageToLoad.withTimeout(10),
                 ClickElement.on(OutlookPage.TXT_SEARCH,false),
                 WaitFor.seconds(5),
                 EnterText.into(OutlookPage.TXT_SEARCH,asunto),
                 WaitFor.seconds(5),
                 PressKey.on(OutlookPage.TXT_SEARCH, Keys.ENTER),
                 WaitFor.seconds(5),
-                SelectFirstEmail.now()
+                ClickElement.on(OutlookPage.TAB_MAIL,false),
+                WaitFor.seconds(2),
+                SearchFirstEmail.now()
+               // SelectFirstEmail.now()
         );
     }
 
     @And("el usuario obtiene un código de seguridad")
     public void elUsuarioObtieneUnCódigoDeSeguridad() {
         theActorInTheSpotlight().attemptsTo(SearchSecurityCode.on());
-
     }
 
     @And("el usuario hace click al enlace de Generación de contraseña")
     public void elUsuarioHaceClickAlEnlaceDeGeneraciónDeContraseña() {
-
         theActorInTheSpotlight().attemptsTo(
                 ButtonShowContent.now(),
                 ClickLinkChoose.now(),
@@ -89,7 +92,4 @@ public class OutlookStepDefinitions {
     public void elUsuarioIngresaAOutlookConSuCorreoYClaveBúscaElÚmtimoCorreoConElAsuntoYObtieneElCódigoDeSeguridad(String correo, String clave, String asunto) {
         theActorInTheSpotlight().attemptsTo(OpenOutlookAndRetrieveCode.withCredentials(correo, clave, asunto));
     }
-
-
-
 }
