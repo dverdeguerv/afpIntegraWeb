@@ -123,6 +123,7 @@ public class WithdrawVoluntaryContributionsStepDefinitions {
 
     @Then("el usuario valida mensaje de retiro de aportes voluntario exitoso")
     public void elUsuarioValidaMensajeDeRetiroDeAportesVoluntarioExitoso() {
+        theActorInTheSpotlight().attemptsTo(WaitFor.seconds(5));
     }
 
     @Then("el usuario visualizará el mensaje {string}")
