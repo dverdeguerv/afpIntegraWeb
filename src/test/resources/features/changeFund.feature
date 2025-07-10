@@ -30,33 +30,33 @@ Feature: Cambio de Fondos
   #  Then  el usuario debería ver el siguiente mensaje de confirmación: "Cambio de fondo exitoso"
     @CP0040_Cambiar_Fondo_Fondo1 @CP0040
     Examples:
-      | Caso de Prueba | Tipo Documento | Número Documento | Fondo de Pensión | Aporte con Fin Previsional | Aporte sin Fin Previsional |
-      | CP0040         | CSR            | 742402050        | Fondo 1          |                            |                            |
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | Fondo de Pensión | Aporte con Fin Previsional | Aporte sin Fin Previsional |
+      | CP0040         | CSR            | 742402050        | Cercania2024 | Fondo 1          |                            |                            |
 
     @CP0041_Cambiar_Fondo_Fondo2_AporteConFin_Fondo1 @CP0041
     Examples:
-      | Caso de Prueba | Tipo Documento | Número Documento | Fondo de Pensión | Aporte con Fin Previsional | Aporte sin Fin Previsional |
-      | CP0041         | DNI            | 23471768         | Fondo 2          | Fondo 1                    |                            |
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | Fondo de Pensión | Aporte con Fin Previsional | Aporte sin Fin Previsional |
+      | CP0041         | DNI            | 23471768         | Cercania2024 | Fondo 2          | Fondo 1                    |                            |
 
     @CP0042_Cambiar_Fondo_Fondo3_AporteSinFin_Fondo2 @CP0042
     Examples:
-      | Caso de Prueba | Tipo Documento | Número Documento | Fondo de Pensión | Aporte con Fin Previsional | Aporte sin Fin Previsional |
-      | CP0042         | DNI            | 42282317         | Fondo 3          |                            | Fondo 2                    |
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | Fondo de Pensión | Aporte con Fin Previsional | Aporte sin Fin Previsional |
+      | CP0042         | DNI            | 42282317         | Cercania2024 | Fondo 3          |                            | Fondo 2                    |
 
     @CP0043_Cambiar_AporteConFin_Fondo3 @CP0043
     Examples:
-      | Caso de Prueba | Tipo Documento | Número Documento | Fondo de Pensión | Aporte con Fin Previsional | Aporte sin Fin Previsional |
-      | CP0043         | CSR            | 742402050        |                  | Fondo 3                    |                            |
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | Fondo de Pensión | Aporte con Fin Previsional | Aporte sin Fin Previsional |
+      | CP0043         | CSR            | 742402050        | Cercania2024 |                  | Fondo 3                    |                            |
 
     @CP0044_Cambiar_AporteSinFin_Fondo1 @CP0044
     Examples:
-      | Caso de Prueba | Tipo Documento | Número Documento | Fondo de Pensión | Aporte con Fin Previsional | Aporte sin Fin Previsional |
-      | CP0044         | DNI            | 23471768         |                  |                            | Fondo 1                    |
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | Fondo de Pensión | Aporte con Fin Previsional | Aporte sin Fin Previsional |
+      | CP0044         | DNI            | 23471768         | Cercania2024 |                  |                            | Fondo 1                    |
 
     @CP0045_Cambiar_Fondo_Fondo1_AporteConFin_Fondo2_AporteSinFin_Fondo3 @CP0045
     Examples:
-      | Caso de Prueba | Tipo Documento | Número Documento | Fondo de Pensión | Aporte con Fin Previsional | Aporte sin Fin Previsional |
-      | CP0045         | DNI            | 42282317         | Fondo 1          | Fondo 2                    | Fondo 3                    |
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | Fondo de Pensión | Aporte con Fin Previsional | Aporte sin Fin Previsional |
+      | CP0045         | DNI            | 42282317         | Cercania2024 | Fondo 1          | Fondo 2                    | Fondo 3                    |
 
   @Escenario2 @SolicitudProceso @UnHappy
   Scenario Outline: <Caso de Prueba> - El usuario valida mensaje que tiene una solicitud de cambio de fondo en proceso
