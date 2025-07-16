@@ -87,7 +87,7 @@ Feature: Iniciar sesión en la aplicación web
     @CP0012_Iniciar_Sesión_Usuario_Inválido @CP0012
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   |
-      | CP0012         | CE             | 001108710        | Cercania2021 |
+      | CP0012         | CE             | 001108718        | CercaniaXXXX |
 
   @Escenario4 @ContraseñaIncompleta @UnHappy
   Scenario Outline: <Caso de Prueba> - El usuario no puede iniciar sesión porque la contraseña es incompleta
