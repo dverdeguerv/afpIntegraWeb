@@ -75,7 +75,6 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
       | Caso de Prueba | Tipo Documento | Número Documento | Nueva Contraseña |
       | CP0025         | CFA            | 31974330         | Cercania2024     |
 
-#repite en login
   @Escenario2 @NumeroIncompletoCambioContraseña @UnHappy
   Scenario Outline: <Caso de Prueba> - El usuario no puede cambiar la contraseña por usuario incompleto
     Given que el usuario está en la página de inicio de sesión
@@ -87,7 +86,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     @CP0026_Cambiar_Contraseña_Usuario_Incompleto @CP0026
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento |
-      | CP0026         | DNI           | 71               |
+      | CP0026         | DNI            | 71               |
 
   @Escenario3 @UsuarioInvalido @UnHappy
   Scenario Outline: <Caso de Prueba> - El usuario no puede cambiar la contraseña porque el usuario es inválido
@@ -101,7 +100,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     @CP0027_Cambiar_Contraseña_Usuario_Inválido @CP0027
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento |
-      | CP0027         | CE            | 001108710        |
+      | CP0027         | CE             | 001108710        |
 
   @Escenario4 @CorreoNoRegistrado @UnHappy
   Scenario Outline: <Caso de Prueba> - El usuario no puede cambiar la contraseña porque el correo no está registrado
@@ -115,7 +114,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     @CP0028_Cambiar_Contraseña_Correo_No_Registrado @CP0028
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento |
-      | CP0028         | DNI           | 01700842         |
+      | CP0028         | DNI            | 01700842         |
 
 #falta el escenario 5 implemetar
   @Escenario5 @BloqueoUsuarioTercer @UnHappy  ##(revisar)
@@ -204,7 +203,8 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     @CP0035_Cambiar_Contrasena_CIE_Desde_Pagina_Inicio @CP0035
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Nueva Contraseña |
-      | CP0035         | CIE            | 0962710232       | Cercania2024     |
+      | CP0035         | CIE            | 013356551        | Cercania2024
+     # | CP0035         | CIE            | 0962710232       | Cercania2024     |
 
     @CP0036_Cambiar_Contrasena_CSR_Desde_Pagina_Inicio @CP0036
     Examples:
