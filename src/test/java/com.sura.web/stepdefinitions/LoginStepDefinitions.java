@@ -114,4 +114,11 @@ public class LoginStepDefinitions {
                 EnterText.into(LoginPage.PASSWORD_FIELD,pass.trim())
         );
     }
+
+    @Then("el usuario debería ver el mensaje de usuario inválido")
+    public void elUsuarioDeberíaVerElMensajeDeUsuarioInválido() {
+        theActorInTheSpotlight().should(seeThat(ElementVisible.isVisible(
+                LoginPage.VALIDAR_MENSAJE_USER_INVALIDO), is(true))
+        );
+    }
 }

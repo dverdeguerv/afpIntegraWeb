@@ -82,7 +82,7 @@ Feature: Iniciar sesión en la aplicación web
     When  el usuario selecciona el tipo de documento "<Tipo Documento>"
     And   el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
     And   el usuario hace clic en el botón de inicio de sesión
-    Then  el usuario debería ver el mensaje de campo user inválido "Puede que no hayas ingresado correctamente tus datos o que no seas cliente de AFP Integra."
+    Then  el usuario debería ver el mensaje de usuario inválido
 
     @CP0012_Iniciar_Sesión_Usuario_Inválido @CP0012
     Examples:
