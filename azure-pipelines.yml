@@ -264,7 +264,6 @@ stages:
                 
                 $totalFormattedSerenity = "{0:D2}:{1:D2}" -f ([int]($totalSecondsSerenity / 60)), ([int]($totalSecondsSerenity % 60))
   
-  
                 Write-Host "-------------------------------------------------------------------------------------------"
                 
                 $sessionIndex = 0

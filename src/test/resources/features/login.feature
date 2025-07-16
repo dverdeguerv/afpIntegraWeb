@@ -41,7 +41,8 @@ Feature: Iniciar sesión en la aplicación web
     @CP0006_Iniciar_Sesión_CIE @CP0006
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   |
-      | CP0006         | CIE            | 0962710232       | Cercania2024 |
+      | CP0006         | CIE            | 013356551       | Cercania2024 |
+    #  | CP0006         | CIE            | 0962710232       | Cercania2024 |
 
     @CP0007_Iniciar_Sesión_CSR @CP0007
     Examples:
