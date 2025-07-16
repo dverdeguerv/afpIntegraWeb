@@ -53,7 +53,8 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     @CP0021_Cambiar_Contraseña_CIE @CP0021
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Nueva Contraseña |
-      | CP0021         | CIE            | 0962710232       | Cercania2024     |
+      | CP0021         | CIE            | 013356551        | Cercania2024     |
+    #  | CP0021         | CIE            | 0962710232       | Cercania2024     |
 
     @CP0022_Cambiar_Contraseña_CSR @CP0022
     Examples:
