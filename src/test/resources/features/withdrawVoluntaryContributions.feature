@@ -312,7 +312,6 @@ Feature: Retiro de Aportes Voluntarios
     And   el usuario hace clic en el botón Mis trámites del menu
     And   el usuario selecciona la opción Retira tus Aportes Voluntarios
     Then  el usuario visualizará el mensaje informativo "Para realizar un retiro, debes tener un saldo mínimo de S/10.00 en tu cuenta"
-    And   el usuario hace clic en el boton Entendido
 
     @CP0082_Retiro_Sin_Saldo_Minimo @CP0082
     Examples:
