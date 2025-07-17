@@ -46,7 +46,7 @@ Feature: Cambio de Fondos
     @CP0043_Cambiar_AporteConFin_Fondo3 @CP0043
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | Fondo de Pensión | Aporte con Fin Previsional | Aporte sin Fin Previsional | texto_auxiliar                           |
-      | CP0043         | CSR            | 742402050        | Cercania2024 |                  | Fondo 3                    |                            | a su Aporte con fin prvisional a Fondo 3 |
+      | CP0043         | CSR            | 742402050        | Cercania2024 |                  | Fondo 3                    |                            | a su Aporte con fin previsional a Fondo 3 |
 
     @CP0044_Cambiar_AporteSinFin_Fondo1 @CP0044
     Examples:
