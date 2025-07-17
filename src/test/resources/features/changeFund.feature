@@ -31,7 +31,7 @@ Feature: Cambio de Fondos
     @CP0040_Cambiar_Fondo_Fondo1 @CP0040
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | Fondo de Pensión | Aporte con Fin Previsional | Aporte sin Fin Previsional | texto_auxiliar                  |
-      | CP0040         | CSR            | 742402050        | Cercania2024 | Fondo 1          |                            |                            | a su Fondo de mension a Fondo 1 |
+      | CP0040         | CSR            | 742402050        | Cercania2024 | Fondo 1          |                            |                            | a su Fondo de pensión a Fondo 1 |
 
     @CP0041_Cambiar_Fondo_Fondo2_AporteConFin_Fondo1 @CP0041
     Examples:
