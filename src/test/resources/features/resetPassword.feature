@@ -96,7 +96,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     And   el usuario selecciona el tipo de documento "<Tipo Documento>"
     And   el usuario ingresa el nombre de usuario "<Número Documento>"
     And   el usuario hace clic en el siguiente botón
-    Then  el usuario debería ver el mensaje de campo user inválido "Puede que no hayas ingresado correctamente tus datos o que no seas cliente de AFP Integra."
+    Then el usuario debería ver el mensaje de usuario inválido
 
     @CP0027_Cambiar_Contraseña_Usuario_Inválido @CP0027
     Examples:
