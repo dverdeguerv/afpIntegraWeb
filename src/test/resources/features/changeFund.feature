@@ -5,7 +5,7 @@ Feature: Cambio de Fondos
   Para gestionar mejor mis inversiones y ahorros
 
   @Escenario1 @CambioFondo @Happy
-  Scenario Outline: <Caso de Prueba> - El usuario realiza un cambio de su fondo de pensiones <texto_auxiliar> exitoso
+  Scenario Outline: <Caso de Prueba> - El usuario realiza un cambio de su fondo <texto_auxiliar> exitoso
     Given que el usuario está en la página de inicio de sesión
     When   el usuario selecciona el tipo de documento "<Tipo Documento>"
     And   el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
