@@ -28,11 +28,9 @@ public class TransferAFPStepDefinitions {
         theActorInTheSpotlight().attemptsTo(ClickElement.on(HomePage.BUTTON_HAZTE_CLIENTE, true));
     }
 
-
     @And("el usuario hace clic en el botón Cámbiate Ya")
     public void elUsuarioHaceClicEnElBotónCámbiateYa() {
         theActorInTheSpotlight().attemptsTo(ClickElement.on(HomePage.BUTTON_CAMBIATE_YA, true));
-
     }
 
     @And("el usuario hace clic en el botón Cámbiarme aquí {string}")
@@ -73,7 +71,6 @@ public class TransferAFPStepDefinitions {
                     driver.switchTo().window(currentWindow).close(); // Cerrar la ventana actual
                     driver.switchTo().window(newWindow); // Cambiar a la nueva ventana
                 });
-
     }
 
     @Then("el usuario valida que ingreso al formulario de solicitud de traspaso")
@@ -112,11 +109,9 @@ public class TransferAFPStepDefinitions {
         }
     }
 
-
     @And("el usuario sigue el proceso haciendo clic en el botón Continuar")
     public void elUsuarioSigueElProcesoHaciendoClicEnElBotónContinuar() {
         theActorInTheSpotlight().attemptsTo(ClickElement.on(TransferFormPage.BUTTON_CONTINUAR, true));
-
     }
 
     @Then("el usuario valida el mensaje {string} al realizar un traspaso AFP Integra")
@@ -129,6 +124,5 @@ public class TransferAFPStepDefinitions {
     @When("el usuario hace clic en el botón Hazte cliente en agencia digital")
     public void elUsuarioHaceClicEnElBotónHazteClienteEnAgenciaDigital() {
         theActorInTheSpotlight().attemptsTo(ClickElement.on(HomePage.BUTTON_HAZTE_CLIENTE_LOGIN, true));
-
     }
 }
