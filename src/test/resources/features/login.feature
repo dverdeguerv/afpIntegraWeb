@@ -5,7 +5,7 @@ Feature: Iniciar sesión en la aplicación web
   Para acceder a mi Agencia Digital
 
   @Escenario1 @CredencialesValidas @Happy
-  Scenario Outline: <Caso de Prueba> - El usuario inicia sesión con tipo documento "<Tipo Documento>" con credenciales válidas
+  Scenario Outline: El usuario inicia sesión con credenciales válidas
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona el tipo de documento "<Tipo Documento>"
     And   el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
