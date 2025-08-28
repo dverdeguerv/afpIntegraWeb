@@ -65,7 +65,7 @@ Feature: Iniciar sesión en la aplicación web
       | CP0010         | CFA            | 31974330         | Cercania2024 |
 
   @Escenario2 @NumeroDocIncompletoIniciarSesion @UnHappy
-  Scenario Outline: <Caso de Prueba> - El usuario no puede iniciar sesión por número de documento incompleto
+  Scenario Outline: El usuario no puede iniciar sesión por número de documento incompleto
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona el tipo de documento "<Tipo Documento>"
     And   el usuario ingresa el número de documento "<Número Documento>" y contraseña ""
@@ -77,7 +77,7 @@ Feature: Iniciar sesión en la aplicación web
       | CP0011         | DNI            | 71               |
 
   @Escenario3 @UsuarioInvalido @UnHappy
-  Scenario Outline: <Caso de Prueba> - El usuario no puede iniciar sesión porque el usuario es inválido
+  Scenario Outline: El usuario no puede iniciar sesión porque el usuario es inválido
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona el tipo de documento "<Tipo Documento>"
     And   el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
@@ -90,7 +90,7 @@ Feature: Iniciar sesión en la aplicación web
       | CP0012         | CE             | 101010101        | CercaniaXXXX |
 
   @Escenario4 @ContraseñaIncompleta @UnHappy
-  Scenario Outline: <Caso de Prueba> - El usuario no puede iniciar sesión porque la contraseña es incompleta
+  Scenario Outline: El usuario no puede iniciar sesión porque la contraseña es incompleta
     Given que el usuario está en la página de inicio de sesión
     When  el usuario selecciona el tipo de documento "<Tipo Documento>"
     And   el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
