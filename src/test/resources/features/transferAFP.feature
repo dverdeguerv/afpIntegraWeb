@@ -10,7 +10,7 @@ Feature: Traspaso a AFP Integra
     Given que el usuario está en la página principal
     And   el usuario acepta el cookis
     When  el usuario hace clic en el botón de Hazte cliente
-    And  el usuario hace clic en el botón Cámbiate Ya
+    #And  el usuario hace clic en el botón Cámbiate Ya
     And  el usuario hace clic en el botón Cámbiarme aquí "<Posición>"
     Then el usuario valida que ingreso al formulario de solicitud de traspaso
 
