@@ -45,7 +45,7 @@ Feature: Traspaso a AFP Integra
     Given que el usuario está en la página principal
     And  el usuario acepta el cookis
     When el usuario hace clic en el botón de Hazte cliente
-    And  el usuario hace clic en el botón Cámbiate Ya
+   # And  el usuario hace clic en el botón Cámbiate Ya
     And  el usuario hace clic en el botón Cámbiarme aquí "De la Cabecera"
     And  el usuario ingresa "<DNI>" en DNI
     And  el usuario ingresa "<correo>" en Correo Electrónico
