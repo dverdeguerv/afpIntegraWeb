@@ -88,7 +88,7 @@ Feature: Traspaso a AFP Integra
   Scenario Outline: <Caso de Prueba> El usuario valida el ingreso al formulario de solicitud de Traspaso AFP desde la pagina agencia digital AFP
     Given que el usuario está en la página de inicio de sesión
     When  el usuario hace clic en el botón Hazte cliente en agencia digital
-    And  el usuario hace clic en el botón Cámbiate Ya
+    #And  el usuario hace clic en el botón Cámbiate Ya
     And   el usuario acepta el cookis
     And  el usuario hace clic en el botón Cámbiarme aquí "De la Cabecera"
     Then el usuario valida que ingreso al formulario de solicitud de traspaso
@@ -104,7 +104,7 @@ Feature: Traspaso a AFP Integra
     Given que el usuario está en la página principal
     And  el usuario acepta el cookis
     When el usuario hace clic en el botón de Hazte cliente
-    And  el usuario hace clic en el botón Cámbiate Ya
+    #And  el usuario hace clic en el botón Cámbiate Ya
     And  el usuario hace clic en el botón Cámbiarme aquí "De la Cabecera"
     And  el usuario ingresa "<DNI>" en DNI
     And  el usuario ingresa "<correo>" en Correo Electrónico
