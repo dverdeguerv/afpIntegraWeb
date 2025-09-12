@@ -21,11 +21,11 @@ public class CookiesPage {
             .locatedBy("//div[@class='i-subtitle']");
 
     public static final Target FIELD_INVALID_MESSAGE_USER = Target.the("Message Invalid Field User")
-            .located(By.xpath("//*[@class='Input_c_input__message__TdP1e']/span"));
+            .located(By.xpath("//label[@for='inpDocumentNumber']/../../../../p"));
     public static final Target FIELD_INVALID_MESSAGE_MODAL_USER = Target.the("Message Invalid Modal User")
             .located(By.xpath("//*[@class='i-spacing-4x i-body']"));
     public static final Target FIELD_INVALID_MESSAGE_PASSWORD = Target.the("Message Invalid Field Password")
-            .located(By.xpath("//*[@class='i-text-error i-caption']"));
+            .located(By.xpath("//label[@for='inpPassword']/../../../../p"));
     public static final Target ALERT_INVALID_MESSAGE_PASSWORD = Target.the("Message Invalid Alert Password")
             .located(By.xpath("//*[@class='Alert_c_alert__message__bzoiK i-small i-text-left i-text-gray']"));
 
