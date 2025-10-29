@@ -4,6 +4,8 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import net.serenitybdd.screenplay.questions.Text;
+import questions.ElementContainsText;
 import questions.ElementVisible;
 import questions.LoginQuestions;
 import tasks.common.ClickElement;
@@ -30,8 +32,8 @@ public class LoginStepDefinitions {
     @And("el usuario selecciona el tipo de documento {string}")
     public void elUsuarioSeleccionaElTipoDeDocumento(String typeDocument) {
         theActorInTheSpotlight().attemptsTo(
-                ClickElement.on(LoginPage.DOCUMENT_TYPE_DROPDOWN,false),
-                ClickElement.on(LoginPage.CLICK_OPTION_TYPE_DROPDOWN,false, typeDocument)
+                ClickElement.on(LoginPage.DOCUMENT_TYPE_DROPDOWN, false),
+                ClickElement.on(LoginPage.CLICK_OPTION_TYPE_DROPDOWN, false, typeDocument)
         );
     }
 
@@ -48,7 +50,7 @@ public class LoginStepDefinitions {
     @And("el usuario hace clic en el botón de inicio de sesión")
     public void elUsuarioHaceClicEnElBotónDeInicioDeSesión() {
         theActorInTheSpotlight().attemptsTo(
-                ClickElement.on(LoginPage.LOGIN_BUTTON,false)
+                ClickElement.on(LoginPage.LOGIN_BUTTON, false)
         );
     }
 
@@ -110,8 +112,8 @@ public class LoginStepDefinitions {
     @And("el usuario ingresa el número de documento {string} y contraseña {string}")
     public void elUsuarioIngresaElNúmeroDeDocumentoYLaContraseña(String num_doc, String pass) {
         theActorInTheSpotlight().attemptsTo(
-                EnterText.into(LoginPage.USERNAME_FIELD,num_doc.trim()),
-                EnterText.into(LoginPage.PASSWORD_FIELD,pass.trim())
+                EnterText.into(LoginPage.USERNAME_FIELD, num_doc.trim()),
+                EnterText.into(LoginPage.PASSWORD_FIELD, pass.trim())
         );
     }
 
