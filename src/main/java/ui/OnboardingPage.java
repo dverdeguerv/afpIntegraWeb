@@ -8,7 +8,7 @@ public class OnboardingPage {
     public static final Target BUTTON_SOLICITAR_RETIRO = Target.the("Solicitar Retiro")
             .located(By.xpath("//div[text()='Solicitar retiro']/parent::button"));
 
-
-
+    public static final Target MODAL_ONBOARDING = Target.the("Modal")
+            .locatedBy("//body[contains(@class, 'Modal_isOpenModal')]//div[contains(@class,'IsOpen')]");
 
 }
