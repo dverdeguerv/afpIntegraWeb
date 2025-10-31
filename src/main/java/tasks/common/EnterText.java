@@ -22,10 +22,10 @@ public class EnterText implements Task {
     @Override
     public <T extends Actor> void performAs(T actor) {
         actor.attemptsTo(
-                // Desplazarse al elemento
-                Scroll.to(target),
                 // Esperar hasta que el elemento sea visible
                 WaitUntil.the(target, isVisible()).forNoMoreThan(15).seconds(),
+                // Desplazarse al elemento
+                Scroll.to(target),
                 // Ingresar el valor en el elemento
                 Enter.theValue(value).into(target)
         );

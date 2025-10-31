@@ -28,16 +28,20 @@ public class ClickElement implements Task {
         // Determinar el Target final basado en si se proporcionaron valores o no
         Target finalTarget = (values == null || values.length == 0) ? target : target.of(values);
 
+        // Esperar hasta que el elemento sea visible y clickeable
+        actor.attemptsTo(
+                WaitUntil.the(finalTarget, isVisible()).forNoMoreThan(15).seconds(),
+                WaitUntil.the(finalTarget, isClickable()).forNoMoreThan(15).seconds()
+        );
+
         // Desplazarse al elemento si shouldScroll es verdadero
         if (shouldScroll) {
             actor.attemptsTo(Scroll.to(finalTarget));
         }
 
-        // Esperar hasta que el elemento sea visible y clickeable
+        // CLICK
         actor.attemptsTo(
-                WaitUntil.the(finalTarget, isVisible()).forNoMoreThan(15).seconds(),
-                WaitUntil.the(finalTarget, isClickable()).forNoMoreThan(15).seconds(),
-                // Hacer clic en el elemento
+
                 Click.on(finalTarget)
         );
     }

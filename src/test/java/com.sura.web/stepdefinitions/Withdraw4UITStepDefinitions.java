@@ -3,71 +3,125 @@ package com.sura.web.stepdefinitions;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import questions.ElementVisible;
+import tasks.common.ClickElement;
+import tasks.common.EnterText;
+import ui.Withdraw4UITPage;
 
 import java.security.SecureRandom;
+
+import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
+import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
+import static org.hamcrest.Matchers.is;
 
 public class Withdraw4UITStepDefinitions {
 
     @And("el usuario ingresa el monto que desea retirar de {string} soles")
     public void elUsuarioIngresaElMontoQueDeseaRetirarDeSoles(String monto) {
-
-
+        theActorInTheSpotlight().attemptsTo(EnterText.into(
+                Withdraw4UITPage.TEXTBOX_MONTO,
+                monto.trim()
+        ));
     }
 
-
-
     @And("el usuario selecciona donde quiere enviar su dinero: {string}")
-    public void elUsuarioSeleccionaDondeQuiereEnviarSuDinero(String enviar_dinero) {
+    public void elUsuarioSeleccionaDondeQuiereEnviarSuDinero(String enviar_dinero) throws Exception {
 
         if ("Enviar todo a un banco".equals(enviar_dinero)) {
 
-
+            theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                    Withdraw4UITPage.RADIOBUTTON_4UIT,
+                    false,
+                    "Enviar todo a un banco"
+            ));
 
         } else if ("A una Cuenta de Aportes Voluntarios".equals(enviar_dinero)) {
 
+            theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                    Withdraw4UITPage.RADIOBUTTON_4UIT,
+                    false,
+                    "A una Cuenta de Aportes Voluntarios"
+            ));
 
-
+        }else{
+            throw new Exception("Solo acepta valores : 'Enviar todo a un banco' o 'A una Cuenta de Aportes Voluntarios'");
         }
 
     }
 
     @And("el usuario hace clic en Continuar para ingresar la info. de su banco")
     public void elUsuarioHaceClicEnContinuarParaIngresarLaInfoDeSuBanco() {
+
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                Withdraw4UITPage.BUTTON_CONTINUAR_1,
+                false
+        ));
+
     }
 
     @And("el usuario selecciona donde quiere recibir su dinero: {string}")
-    public void elUsuarioSeleccionaDondeQuiereRecibirSuDinero(String recibir_dinero) {
+    public void elUsuarioSeleccionaDondeQuiereRecibirSuDinero(String recibir_dinero) throws Exception {
 
 
         if ("Entidad financiera en Perú".equals(recibir_dinero)) {
 
-
+            theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                    Withdraw4UITPage.RADIOBUTTON_4UIT,
+                    false,
+                    "Entidad financiera en Perú"
+            ));
 
         } else if ("Entidad financiera en el extranjero".equals(recibir_dinero)) {
 
+            theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                    Withdraw4UITPage.RADIOBUTTON_4UIT,
+                    false,
+                    "Entidad financiera en el extranjero"
+            ));
 
-
+        }else{
+            throw new Exception("Entidad financiera en Perú' o 'Entidad financiera en el extranjero'");
         }
-
     }
 
     @And("el usuario ingresa los datos de su domicilio \\({string}): {string}")
-    public void elUsuarioIngresaLosDatosDeSuDomicilio(String tipo_domicilio, String valor) {
+    public void elUsuarioIngresaLosDatosDeSuDomicilio(String tipo_domicilio, String valor) throws InterruptedException {
 
+        String id = "";
 
-
-        if ("Departamento".equals(tipo_domicilio)) {
-            // lógica para Departamento
-        } else if ("Provincia".equals(tipo_domicilio)) {
-            // lógica para Provincia
-        } else if ("Distrito".equals(tipo_domicilio)) {
-            // lógica para Distrito
-        } else if ("Dirección".equals(tipo_domicilio)) {
-            // lógica para Dirección
+        if (tipo_domicilio.equals("Departamento")) {
+            id = "dropdown_options_sltDepartment";
+        } else if (tipo_domicilio.equals("Provincia")) {
+            id = "dropdown_options_sltProvince";
+        } else if (tipo_domicilio.equals("Distrito")) {
+            id = "dropdown_options_sltDistrict";
+        } else {
+            throw new IllegalArgumentException("Error: tipo de domicilio " + tipo_domicilio + " inválido.");
         }
 
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                Withdraw4UITPage.DESPLEGABLE_4UIT,
+                false,
+                tipo_domicilio
+        ));
 
+        Thread.sleep(500);
 
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                Withdraw4UITPage.ITEM_DESPLEGABLE_4UIT,
+                false,
+                id,
+                valor
+        ));
+    }
+
+    @And("el usuario ingresa su dirección: {string}")
+    public void elUsuarioIngresaSuDirección(String direccion) {
+
+        theActorInTheSpotlight().attemptsTo(EnterText.into(
+                Withdraw4UITPage.TEXTBOX_DIRECCION,
+                direccion.trim()
+        ));
     }
 
     @And("el usuario selecciona {string} para ingresar datos de su banco")
@@ -75,14 +129,20 @@ public class Withdraw4UITStepDefinitions {
 
         if ("Depósito en mi cuenta".equals(mi_cuenta)) {
 
-
+            theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                    Withdraw4UITPage.RADIOBUTTON_4UIT,
+                    false,
+                    "Depósito en mi cuenta"
+            ));
 
         } else if ("No tengo cuenta".equals(mi_cuenta)) {
 
-
-
+            theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                    Withdraw4UITPage.RADIOBUTTON_4UIT,
+                    false,
+                    "No tengo cuenta"
+            ));
         }
-
     }
 
     @And("el usuario selecciona su banco: {string} y su nro. cta. soles: {string}")
@@ -98,24 +158,258 @@ public class Withdraw4UITStepDefinitions {
         }
 
 
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                Withdraw4UITPage.DESPLEGABLE_BANCO,
+                false
+        ));
 
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                Withdraw4UITPage.ITEM_DESPLEGABLE_4UIT,
+                false,
+                "dropdown_options_sltBank",
+                nombre_banco
+        ));
+
+
+        theActorInTheSpotlight().attemptsTo(EnterText.into(
+                Withdraw4UITPage.TEXTBOX_NRO_CTA,
+                nro_cta.trim()
+        ));
 
     }
 
-
     @And("el usuario hace clic en Continuar para ver el detalle")
     public void elUsuarioHaceClicEnContinuarParaVerElDetalle() {
+
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                Withdraw4UITPage.BUTTON_CONTINUAR_2,
+                false
+        ));
+
     }
 
     @When("el usuario hace click en Registrar mi solicitud")
     public void elUsuarioHaceClickEnRegistrarMiSolicitud() {
+
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                Withdraw4UITPage.BUTTON_REGISTRAR_SOLICITUD,
+                false
+        ));
+
     }
 
     @Then("el usuario valida que su solicitud se ha registrado con éxito")
     public void elUsuarioValidaQueSuSolicitudSeHaRegistradoConÉxito() {
+
+        theActorInTheSpotlight().should(seeThat(ElementVisible.isVisible(
+                Withdraw4UITPage.LABEL_SOLICITUD_REGISTRADA_EXITO), is(true))
+        );
+
+    }
+
+    @And("el usuario selecciona como su pais de residencia: {string}")
+    public void elUsuarioSeleccionaComoSuPaisDeResidencia(String pais) throws InterruptedException {
+
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                Withdraw4UITPage.DESPLEGABLE_4UIT,
+                false,
+                "País de residencia"
+        ));
+
+        Thread.sleep(500);
+
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                Withdraw4UITPage.ITEM_DESPLEGABLE_4UIT,
+                false,
+                "dropdown_options_sltCountryResidence",
+                pais
+        ));
+
+    }
+
+    @And("el usuario ingresa su ciudad de residencia: {string}")
+    public void elUsuarioIngresaSuCiudadDeResidencia(String ciudad) {
+
+        theActorInTheSpotlight().attemptsTo(EnterText.into(
+                Withdraw4UITPage.TEXTBOX_CIUDAD_RESIDENCIA,
+                ciudad.trim()
+        ));
+    }
+
+    @And("el usuario ingresa su dirección de residencia: {string}")
+    public void elUsuarioIngresaSuDirecciónDeResidencia(String direccion) {
+        theActorInTheSpotlight().attemptsTo(EnterText.into(
+                Withdraw4UITPage.TEXTBOX_DIRECCION_RESIDENCIA,
+                direccion.trim()
+        ));
+    }
+
+    @And("el usuario ingresa los datos bancario de su país \\(Banco destino): {string}")
+    public void elUsuarioIngresaLosDatosBancarioDeSuPaísBancoDestino(String banco_destino) {
+        theActorInTheSpotlight().attemptsTo(EnterText.into(
+                Withdraw4UITPage.TEXTBOX_BANCO_DESTINO,
+                banco_destino.trim()
+        ));
+    }
+
+    @And("el usuario ingresa los datos bancario de su país \\(Ciudad de banco destino): {string}")
+    public void elUsuarioIngresaLosDatosBancarioDeSuPaísCiudadDeBancoDestino(String ciudad_banco) {
+        theActorInTheSpotlight().attemptsTo(EnterText.into(
+                Withdraw4UITPage.TEXTBOX_CIUDAD_BANCO,
+                ciudad_banco.trim()
+        ));
+    }
+
+    @And("el usuario ingresa los datos bancario de su país \\(Nombres registrados en el banco): {string}")
+    public void elUsuarioIngresaLosDatosBancarioDeSuPaísNombresRegistradosEnElBanco(String nombre_banco_destino) {
+        theActorInTheSpotlight().attemptsTo(EnterText.into(
+                Withdraw4UITPage.TEXTBOX_NOMBRE_BANCO,
+                nombre_banco_destino.trim()
+        ));
+    }
+
+    @And("el usuario ingresa los datos bancario de su país \\(Apellidos registrados en el banco): {string}")
+    public void elUsuarioIngresaLosDatosBancarioDeSuPaísApellidosRegistradosEnElBanco(String apellido_banco_destino) {
+        theActorInTheSpotlight().attemptsTo(EnterText.into(
+                Withdraw4UITPage.TEXTBOX_APELLIDOS_BANCO,
+                apellido_banco_destino.trim()
+        ));
+    }
+
+    @And("el usuario selecciona los datos de su cuenta \\(Moneda para transferencia): {string}")
+    public void elUsuarioIngresaLosDatosDeSuCuentaMonedaParaTransferencia(String moneda) throws InterruptedException {
+
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                Withdraw4UITPage.DESPLEGABLE_4UIT,
+                false,
+                "Moneda para transferencia"
+        ));
+
+        Thread.sleep(500);
+
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                Withdraw4UITPage.ITEM_DESPLEGABLE_4UIT,
+                false,
+                "dropdown_options_sltCurrencyDestinationBank",
+                moneda
+        ));
+    }
+
+    @And("el usuario selecciona los datos de su cuenta \\(Tipo de cuenta): {string}")
+    public void elUsuarioIngresaLosDatosDeSuCuentaTipoDeCuenta(String tipo_cuenta) throws InterruptedException {
+
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                Withdraw4UITPage.DESPLEGABLE_4UIT,
+                false,
+                "Tipo de cuenta"
+        ));
+
+        Thread.sleep(500);
+
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                Withdraw4UITPage.ITEM_DESPLEGABLE_4UIT,
+                false,
+                "dropdown_options_sltTypeAccountDestination",
+                tipo_cuenta
+        ));
+
+    }
+
+    @And("el usuario ingresa su número de cuenta estino: {string}")
+    public void elUsuarioIngresaSuNúmeroDeCuentaEstino(String nro_cuenta_destino) {
+        theActorInTheSpotlight().attemptsTo(EnterText.into(
+                Withdraw4UITPage.TEXTBOX_NRO_CUENTA_DESTINO,
+                nro_cuenta_destino.trim()
+        ));
+
+
     }
 
 
+    @And("el usuario selecciona los datos de su cta. \\(Tipo SWIFT o BIC): {string} con el núm: {string}")
+    public void elUsuarioSeleccionaLosDatosDeSuCuentaTipoSWIFTOBICConElNúmero(String SWIFT_O_BIC, String NUM_SWIFT_O_BIC) throws InterruptedException {
+
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                Withdraw4UITPage.DESPLEGABLE_4UIT,
+                false,
+                "Tipo SWIFT o BIC"
+        ));
+
+        Thread.sleep(500);
+
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                Withdraw4UITPage.ITEM_DESPLEGABLE_4UIT,
+                false,
+                "dropdown_options_sltTypeOption1",
+                SWIFT_O_BIC
+        ));
+
+        theActorInTheSpotlight().attemptsTo(EnterText.into(
+                Withdraw4UITPage.TEXTBOX_NRO_SWIFT_BIC,
+                NUM_SWIFT_O_BIC.trim()
+        ));
 
 
+    }
+
+
+    @And("el usuario selecciona los datos de su cta. \\(Tipo ABA o IBAN): {string} con el núm: {string}")
+    public void elUsuarioSeleccionaLosDatosDeSuCtaTipoABAOIBANConElNúm(String Tipo_ABA_o_IBAN, String num_Tipo_ABA_o_IBAN) throws InterruptedException {
+
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                Withdraw4UITPage.DESPLEGABLE_4UIT,
+                false,
+                "Tipo ABA o IBAN"
+        ));
+
+        Thread.sleep(500);
+
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                Withdraw4UITPage.ITEM_DESPLEGABLE_4UIT,
+                false,
+                "dropdown_options_sltTypeOption2",
+                Tipo_ABA_o_IBAN
+        ));
+
+        if(!Tipo_ABA_o_IBAN.equalsIgnoreCase("No aplica")){
+
+            theActorInTheSpotlight().attemptsTo(EnterText.into(
+                    Withdraw4UITPage.TEXTBOX_num_Tipo_ABA_o_IBAN,
+                    num_Tipo_ABA_o_IBAN.trim()
+            ));
+
+        }
+
+
+    }
+
+    @And("el usuario selecciona los datos de su cta. \\(Tipo CLABE o Transit Number): {string} con el núm: {string}")
+    public void elUsuarioSeleccionaLosDatosDeSuCtaTipoCLABEOTransitNumberConElNúm(String Tipo_CLABE_o_Transit_Number, String num_Tipo_CLABE_o_Transit_Number) throws InterruptedException {
+
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                Withdraw4UITPage.DESPLEGABLE_4UIT,
+                false,
+                "Tipo CLABE o Transit Number"
+        ));
+
+        Thread.sleep(500);
+
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                Withdraw4UITPage.ITEM_DESPLEGABLE_4UIT,
+                false,
+                "dropdown_options_sltTypeOption3",
+                Tipo_CLABE_o_Transit_Number
+        ));
+
+        if(!Tipo_CLABE_o_Transit_Number.equalsIgnoreCase("No aplica")){
+
+            theActorInTheSpotlight().attemptsTo(EnterText.into(
+                    Withdraw4UITPage.TEXTBOX_Tipo_CLABE_o_Transit_Number,
+                    num_Tipo_CLABE_o_Transit_Number.trim()
+            ));
+
+        }
+
+
+    }
 }
