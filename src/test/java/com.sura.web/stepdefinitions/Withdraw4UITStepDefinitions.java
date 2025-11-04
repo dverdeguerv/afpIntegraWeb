@@ -3,11 +3,21 @@ package com.sura.web.stepdefinitions;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import net.serenitybdd.screenplay.abilities.BrowseTheWeb;
+import net.serenitybdd.screenplay.actions.Upload;
+import net.serenitybdd.screenplay.actors.OnStage;
+import org.openqa.selenium.remote.LocalFileDetector;
+import org.openqa.selenium.remote.RemoteWebDriver;
 import questions.ElementVisible;
 import tasks.common.ClickElement;
 import tasks.common.EnterText;
 import ui.Withdraw4UITPage;
 
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.security.SecureRandom;
 
 import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
@@ -23,6 +33,8 @@ public class Withdraw4UITStepDefinitions {
                 monto.trim()
         ));
     }
+
+
 
     @And("el usuario selecciona donde quiere enviar su dinero: {string}")
     public void elUsuarioSeleccionaDondeQuiereEnviarSuDinero(String enviar_dinero) throws Exception {
@@ -317,10 +329,23 @@ public class Withdraw4UITStepDefinitions {
 
     @And("el usuario ingresa su número de cuenta estino: {string}")
     public void elUsuarioIngresaSuNúmeroDeCuentaEstino(String nro_cuenta_destino) {
+
+
+        if ("aleatorio".equals(nro_cuenta_destino)) {
+            SecureRandom random = new SecureRandom();
+            StringBuilder numero = new StringBuilder();
+            for (int i = 0; i < 10; i++) {
+                numero.append(random.nextInt(10)); // genera dígito entre 0 y 9
+            }
+            nro_cuenta_destino = String.valueOf(numero);
+        }
+
         theActorInTheSpotlight().attemptsTo(EnterText.into(
                 Withdraw4UITPage.TEXTBOX_NRO_CUENTA_DESTINO,
                 nro_cuenta_destino.trim()
         ));
+
+
 
 
     }
@@ -411,5 +436,88 @@ public class Withdraw4UITStepDefinitions {
         }
 
 
+    }
+
+    @And("el usuario sube una imagen con sus datos bancarios")
+    public void elUsuarioSubeUnaImagenConSusDatosBancarios() throws Exception {
+
+        Path rutaImagen = archivoTemporalDesdeClasspath("images/" + "imagen.png");
+        theActorInTheSpotlight().attemptsTo(
+                Upload.theFile(rutaImagen).to(Withdraw4UITPage.INPUT_SUBIR_IMAGEN)
+        );
+
+
+
+
+    }
+
+
+
+    private Path archivoTemporalDesdeClasspath(String resourcePath) throws Exception {
+        // resourcePath: ej. "images/mi-foto.png" (sin slash inicial)
+        try (InputStream in = Thread.currentThread()
+                .getContextClassLoader()
+                .getResourceAsStream(resourcePath)) {
+            if (in == null) {
+                throw new IllegalArgumentException("Recurso no encontrado en classpath: " + resourcePath);
+            }
+            String suffix = resourcePath.contains(".") ? resourcePath.substring(resourcePath.lastIndexOf('.')) : ".tmp";
+            Path temp = Files.createTempFile("upload-", suffix);
+            Files.copy(in, temp, StandardCopyOption.REPLACE_EXISTING);
+            temp.toFile().deleteOnExit();
+            return temp;
+        }
+    }
+
+    @And("el usuario selecciona {string} tiene un banco intermediario")
+    public void elUsuarioSeleccionaTieneUnBancoIntermediario(String intermediario) throws Exception {
+
+
+        if ("Si".equalsIgnoreCase(intermediario)) {
+
+            theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                    Withdraw4UITPage.RADIOBUTTON_4UIT,
+                    false,
+                    "Sí tengo un banco intermediario"
+            ));
+
+        } else if ("No".equalsIgnoreCase(intermediario)) {
+
+            theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                    Withdraw4UITPage.RADIOBUTTON_4UIT,
+                    false,
+                    "No tengo un banco intermediario"
+            ));
+
+        }else{
+            throw new Exception("Tiene un banco intermediario solo acepta 'Si' o 'No'");
+        }
+
+    }
+
+    @And("el usuario ingresa el monto que desea trasladar a APV: {string}")
+    public void elUsuarioIngresaElMontoQueDeseaTrasladarAAPV(String monto) {
+
+        theActorInTheSpotlight().attemptsTo(EnterText.into(
+                Withdraw4UITPage.TEXTBOX_MONTO_APV,
+                monto.trim()
+        ));
+
+    }
+
+    @And("el usuario hace clic en Continuar para revisar sus datos")
+    public void elUsuarioHaceClicEnContinuarParaRevisarSusDatos() {
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                Withdraw4UITPage.BUTTON_CONTINUAR_1,
+                false
+        ));
+    }
+
+    @Then("el usuario valida el mensaje que necesita una cuenta")
+    public void elUsuarioValidaElMensajeQueNecesitaUnaCuenta() {
+
+        theActorInTheSpotlight().should(seeThat(ElementVisible.isVisible(
+                Withdraw4UITPage.LABEL_NECESITA_UNA_CUENTA), is(true))
+        );
     }
 }

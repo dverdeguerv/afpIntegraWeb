@@ -52,6 +52,8 @@ public class OutlookStepDefinitions {
     public void elUsuarioIngresaASuBandejadeEntradaOutlook() {
         String email = System.getenv("email_test");
         String password = System.getenv("password_test");
+        email = "pruebascalidad.arqti@sura.pe";
+                password = "Sur42027123";
         elUsuarioIngresaAOutlookConElCorreoYClave(email,password);
     }
 
