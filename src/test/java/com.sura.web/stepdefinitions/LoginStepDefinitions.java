@@ -12,6 +12,7 @@ import questions.ElementVisible;
 import questions.LoginQuestions;
 import tasks.common.ClickElement;
 import tasks.common.EnterText;
+import tasks.common.WaitForPageToLoad;
 import tasks.login.*;
 import ui.LoginPage;
 import ui.WithdrawVoluntaryContributionsPage;
@@ -29,22 +30,11 @@ public class LoginStepDefinitions {
     @Given("que el usuario está en la página de inicio de sesión")
     public void queElUsuarioEstáEnLaPáginaDeInicioDeSesión() {
         theActorCalled("user").wasAbleTo(OpenUrl.loginAFP());
+        theActorInTheSpotlight().attemptsTo(WaitForPageToLoad.withTimeout(30));
     }
 
     @And("el usuario selecciona el tipo de documento {string}")
     public void elUsuarioSeleccionaElTipoDeDocumento(String typeDocument) throws InterruptedException {
-
-        Thread.sleep(10000);
-
-
-        theActorInTheSpotlight().attemptsTo(
-                // Ejecuta un refresh usando el WebDriver del actor
-                Task.where("{0} refresca la página",
-                        a -> BrowseTheWeb.as(a).getDriver().navigate().refresh()
-                )
-        );
-
-
         theActorInTheSpotlight().attemptsTo(
                 ClickElement.on(LoginPage.DOCUMENT_TYPE_DROPDOWN, false),
                 ClickElement.on(LoginPage.CLICK_OPTION_TYPE_DROPDOWN, false, typeDocument)
