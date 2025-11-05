@@ -30,7 +30,10 @@ public class LoginStepDefinitions {
     }
 
     @And("el usuario selecciona el tipo de documento {string}")
-    public void elUsuarioSeleccionaElTipoDeDocumento(String typeDocument) {
+    public void elUsuarioSeleccionaElTipoDeDocumento(String typeDocument) throws InterruptedException {
+
+        Thread.sleep(10000);
+
         theActorInTheSpotlight().attemptsTo(
                 ClickElement.on(LoginPage.DOCUMENT_TYPE_DROPDOWN, false),
                 ClickElement.on(LoginPage.CLICK_OPTION_TYPE_DROPDOWN, false, typeDocument)

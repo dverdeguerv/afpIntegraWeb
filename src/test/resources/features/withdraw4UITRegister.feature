@@ -56,8 +56,6 @@ Feature: Registro de Solicitud Retiro 4 UIT
     And el usuario hace clic en Continuar para ver el detalle
     When el usuario hace click en Registrar mi solicitud
     Then el usuario valida que su solicitud se ha registrado con éxito
-    #And   el usuario ingresa a su bandeja de entrada Outlook
-    #And   el usuario búsca el último correo con el asunto "Solicitud de retiro extraordinario ingresada"
 
     @CP0119
     Examples:
@@ -136,7 +134,7 @@ Feature: Registro de Solicitud Retiro 4 UIT
     And el usuario sube una imagen con sus datos bancarios
     And el usuario selecciona "No" tiene un banco intermediario
     And el usuario hace clic en Continuar para ver el detalle
-  #  When el usuario hace click en Registrar mi solicitud
+    When el usuario hace click en Registrar mi solicitud
     Then el usuario valida que su solicitud se ha registrado con éxito
 
     @CP0122
