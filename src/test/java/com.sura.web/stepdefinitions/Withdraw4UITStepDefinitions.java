@@ -363,10 +363,14 @@ public class Withdraw4UITStepDefinitions {
 
     @And("el usuario sube una imagen con sus datos bancarios")
     public void elUsuarioSubeUnaImagenConSusDatosBancarios() throws Exception {
-        Path rutaImagen = archivoTemporalDesdeClasspath("images/" + "imagen.png");
+
+        Path rutaImagen = archivoTemporalDesdeClasspath("images/imagen.png");
+
         theActorInTheSpotlight().attemptsTo(
+                new EnableRemoteFileDetector(),
                 Upload.theFile(rutaImagen).to(Withdraw4UITPage.INPUT_SUBIR_IMAGEN)
         );
+
     }
 
     private Path archivoTemporalDesdeClasspath(String resourcePath) throws Exception {

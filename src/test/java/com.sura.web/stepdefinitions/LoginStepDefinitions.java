@@ -52,10 +52,11 @@ public class LoginStepDefinitions {
     }
 
     @And("el usuario hace clic en el botón de inicio de sesión")
-    public void elUsuarioHaceClicEnElBotónDeInicioDeSesión() {
+    public void elUsuarioHaceClicEnElBotónDeInicioDeSesión() throws InterruptedException {
         theActorInTheSpotlight().attemptsTo(
                 ClickElement.on(LoginPage.LOGIN_BUTTON, false)
         );
+        Thread.sleep(2000);
     }
 
     @Then("el usuario debería ver el mensaje de error {string}")
