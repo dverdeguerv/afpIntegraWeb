@@ -163,3 +163,28 @@ Feature: Registro de Solicitud Retiro 4 UIT
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | Monto | Departamento | Provinicia | Distrito | Dirección                    | Banco  | Nro. Cta. Soles |
       | CP0123         | DNI            | 25804128         | Cercania2025 | 1     | LA LIBERTAD  | TRUJILLO   | TRUJILLO | Calle #123 urb. Urbanización | BanBif | aleatorio       |
+
+
+  Scenario Outline: <Caso de Prueba> - Registrar una solicitud de retiro a una entidad Peruana no tiene cuenta
+    Given que el usuario está en la página de inicio de sesión
+    When el usuario selecciona el tipo de documento "<Tipo Documento>"
+    And el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
+    And el usuario hace clic en el botón de inicio de sesión
+    And el usuario hace clic en Solicitar Retiro
+    And el usuario duplica la pestaña actual
+    And el usuario ingresa el monto que desea retirar de "<Monto>" soles
+    And el usuario selecciona donde quiere enviar su dinero: "Enviar todo a un banco"
+    And el usuario hace clic en Continuar para ingresar la info. de su banco
+    And el usuario selecciona donde quiere recibir su dinero: "Entidad financiera en Perú"
+    And el usuario ingresa los datos de su domicilio ("Departamento"): "<Departamento>"
+    And el usuario ingresa los datos de su domicilio ("Provincia"): "<Provinicia>"
+    And el usuario ingresa los datos de su domicilio ("Distrito"): "<Distrito>"
+    And el usuario ingresa su dirección: "<Dirección>"
+    And el usuario selecciona "No tengo cuenta" para ingresar datos de su banco
+    Then el usuario valida el mensaje que necesita una cuenta
+
+    @CP0124
+    Examples:
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | Monto | Departamento | Provinicia | Distrito | Dirección                    | Banco  | Nro. Cta. Soles |
+      | CP0124         | DNI            | 25804128         | Cercania2025 | 1     | LA LIBERTAD  | TRUJILLO   | TRUJILLO | Calle #123 urb. Urbanización | BanBif | aleatorio       |
+

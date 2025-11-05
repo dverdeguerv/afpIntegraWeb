@@ -6,6 +6,7 @@ import io.cucumber.java.en.When;
 import net.serenitybdd.screenplay.abilities.BrowseTheWeb;
 import net.serenitybdd.screenplay.actions.Upload;
 import net.serenitybdd.screenplay.actors.OnStage;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.remote.LocalFileDetector;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import questions.ElementVisible;
@@ -519,5 +520,12 @@ public class Withdraw4UITStepDefinitions {
         theActorInTheSpotlight().should(seeThat(ElementVisible.isVisible(
                 Withdraw4UITPage.LABEL_NECESITA_UNA_CUENTA), is(true))
         );
+    }
+
+    @And("el usuario duplica la pestaña actual")
+    public void elUsuarioDuplicaLaPestañaActual() {
+
+
+
     }
 }
