@@ -46,6 +46,10 @@ public class Withdraw4UITPage {
             Target.the("Desplegable Banco")
                     .located(By.id("sltBank"));
 
+    public static final Target DESPLEGABLE_TIPO_FONDO =
+            Target.the("Desplegable Tipo de fondo")
+                    .located(By.id("sltFundApv"));
+
     public static final Target TEXTBOX_NRO_CTA =
             Target.the("Cuadro de texto NRO. CTA.")
                     .located(By.id("inpBankAccount"));

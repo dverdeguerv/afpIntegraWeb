@@ -69,6 +69,7 @@ Feature: Registro de Solicitud Retiro 4 UIT
     And el usuario hace clic en el botón de inicio de sesión
     And el usuario hace clic en Solicitar Retiro
     And el usuario ingresa el monto que desea retirar de "<Monto APV>" soles
+    And el usuario selecciona su tipo de fondo si no tiene: "<Tipo Fondo>"
     And el usuario selecciona donde quiere enviar su dinero: "A una Cuenta de Aportes Voluntarios"
     And el usuario ingresa el monto que desea trasladar a APV: "<Monto APV>"
     And el usuario hace clic en Continuar para revisar sus datos
@@ -78,8 +79,8 @@ Feature: Registro de Solicitud Retiro 4 UIT
 
     @CP0120
     Examples:
-      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | Monto APV |
-      | CP0120         | PTP            | 002133101        | Cercania2025 | 100       |
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | Monto APV | Tipo Fondo |
+      | CP0120         | PTP            | 002133101        | Cercania2025 | 100       |            |
 
   Scenario Outline: <Caso de Prueba> - Registrar una solicitud de retiro 50% APV y 50% banco nacional
     Given que el usuario está en la página de inicio de sesión
@@ -90,6 +91,7 @@ Feature: Registro de Solicitud Retiro 4 UIT
     And el usuario ingresa el monto que desea retirar de "<Monto>" soles
     And el usuario selecciona donde quiere enviar su dinero: "A una Cuenta de Aportes Voluntarios"
     And el usuario ingresa el monto que desea trasladar a APV: "<Monto APV>"
+    And el usuario selecciona su tipo de fondo si no tiene: "<Tipo Fondo>"
     And el usuario hace clic en Continuar para ingresar la info. de su banco
     And el usuario selecciona donde quiere recibir su dinero: "Entidad financiera en Perú"
     And el usuario ingresa los datos de su domicilio ("Departamento"): "<Departamento>"
@@ -104,8 +106,8 @@ Feature: Registro de Solicitud Retiro 4 UIT
 
     @CP0121
     Examples:
-      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | Monto | Monto APV | Departamento | Provinicia | Distrito | Dirección                    | Banco  | Nro. Cta. Soles |
-      | CP0121         | DNI            | 43003111         | Cercania2025 | 800   | 400       | LA LIBERTAD  | TRUJILLO   | TRUJILLO | Calle #123 urb. Urbanización | BanBif | aleatorio       |
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | Monto | Monto APV | Tipo Fondo | Departamento | Provinicia | Distrito | Dirección                    | Banco  | Nro. Cta. Soles |
+      | CP0121         | DNI            | 43003111         | Cercania2025 | 800   | 400       |            | LA LIBERTAD  | TRUJILLO   | TRUJILLO | Calle #123 urb. Urbanización | BanBif | aleatorio       |
 
   Scenario Outline: <Caso de Prueba> - Registrar una solicitud de retiro 50% APV y 50% banco extranjero
     Given que el usuario está en la página de inicio de sesión
@@ -116,6 +118,7 @@ Feature: Registro de Solicitud Retiro 4 UIT
     And el usuario ingresa el monto que desea retirar de "<Monto>" soles
     And el usuario selecciona donde quiere enviar su dinero: "A una Cuenta de Aportes Voluntarios"
     And el usuario ingresa el monto que desea trasladar a APV: "<Monto APV>"
+    And el usuario selecciona su tipo de fondo si no tiene: "<Tipo Fondo>"
     And el usuario hace clic en Continuar para ingresar la info. de su banco
     And el usuario selecciona donde quiere recibir su dinero: "Entidad financiera en el extranjero"
     And el usuario selecciona como su pais de residencia: "<Pais>"
@@ -139,8 +142,8 @@ Feature: Registro de Solicitud Retiro 4 UIT
 
     @CP0122
     Examples:
-      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | Monto | Monto APV | Pais  | Ciudad | Dirección                    | Banco Destino | Ciudad Banco Destino | Nombre Registrado Banco | Apellido Registrado Banco | Moneda | Tipo Cuenta | Nro Cuenta Destino | Tipo SWIFT o BIC | Num Tipo SWIFT o BIC | Tipo ABA o IBAN | Num Tipo ABA o IBAN | Tipo CLABE o Transit Number | Num Tipo CLABE o Transit Number |
-      | CP0122         | CE             | 004761845        | Cercania2025 | 1000  | 500       | Chile | Arica  | Calle #123 urb. Urbanización | Falabella     | Atacama              | Falabella               | Apellido banco            | Euro   | Corriente   | aleatorio          | BIC              | 123456789            | No aplica       |                     | No aplica                   |                                 |
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | Monto | Monto APV | Tipo Fondo | Pais  | Ciudad | Dirección                    | Banco Destino | Ciudad Banco Destino | Nombre Registrado Banco | Apellido Registrado Banco | Moneda | Tipo Cuenta | Nro Cuenta Destino | Tipo SWIFT o BIC | Num Tipo SWIFT o BIC | Tipo ABA o IBAN | Num Tipo ABA o IBAN | Tipo CLABE o Transit Number | Num Tipo CLABE o Transit Number |
+      | CP0122         | CE             | 004761845        | Cercania2025 | 1000  | 500       | Fondo 3    | Chile | Arica  | Calle #123 urb. Urbanización | Falabella     | Atacama              | Falabella               | Apellido banco            | Euro   | Corriente   | aleatorio          | BIC              | 123456789            | No aplica       |                     | No aplica                   |                                 |
 
   Scenario Outline: <Caso de Prueba> - Registrar una solicitud de retiro a una entidad Peruana no tiene cuenta
     Given que el usuario está en la página de inicio de sesión
@@ -163,7 +166,6 @@ Feature: Registro de Solicitud Retiro 4 UIT
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | Monto | Departamento | Provinicia | Distrito | Dirección                    | Banco  | Nro. Cta. Soles |
       | CP0123         | DNI            | 25804128         | Cercania2025 | 1     | LA LIBERTAD  | TRUJILLO   | TRUJILLO | Calle #123 urb. Urbanización | BanBif | aleatorio       |
-
 
   Scenario Outline: <Caso de Prueba> - Registrar duplicado una solicitud de retiro a una entidad Peruana
     Given que el usuario está en la página de inicio de sesión

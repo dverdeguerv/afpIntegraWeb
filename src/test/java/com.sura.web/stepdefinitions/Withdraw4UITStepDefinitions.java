@@ -3,12 +3,7 @@ package com.sura.web.stepdefinitions;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import net.serenitybdd.screenplay.abilities.BrowseTheWeb;
 import net.serenitybdd.screenplay.actions.Upload;
-import net.serenitybdd.screenplay.actors.OnStage;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.remote.LocalFileDetector;
-import org.openqa.selenium.remote.RemoteWebDriver;
 import questions.ElementVisible;
 import tasks.common.*;
 import ui.Withdraw4UITPage;
@@ -16,7 +11,6 @@ import ui.Withdraw4UITPage;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.security.SecureRandom;
 
@@ -49,7 +43,7 @@ public class Withdraw4UITStepDefinitions {
                     false,
                     "A una Cuenta de Aportes Voluntarios"
             ));
-        }else{
+        } else {
             throw new Exception("Solo acepta valores : 'Enviar todo a un banco' o 'A una Cuenta de Aportes Voluntarios'");
         }
     }
@@ -76,7 +70,7 @@ public class Withdraw4UITStepDefinitions {
                     false,
                     "Entidad financiera en el extranjero"
             ));
-        }else{
+        } else {
             throw new Exception("Entidad financiera en Perú' o 'Entidad financiera en el extranjero'");
         }
     }
@@ -330,7 +324,7 @@ public class Withdraw4UITStepDefinitions {
                 "dropdown_options_sltTypeOption2",
                 Tipo_ABA_o_IBAN
         ));
-        if(!Tipo_ABA_o_IBAN.equalsIgnoreCase("No aplica")){
+        if (!Tipo_ABA_o_IBAN.equalsIgnoreCase("No aplica")) {
 
             theActorInTheSpotlight().attemptsTo(EnterText.into(
                     Withdraw4UITPage.TEXTBOX_num_Tipo_ABA_o_IBAN,
@@ -353,7 +347,7 @@ public class Withdraw4UITStepDefinitions {
                 "dropdown_options_sltTypeOption3",
                 Tipo_CLABE_o_Transit_Number
         ));
-        if(!Tipo_CLABE_o_Transit_Number.equalsIgnoreCase("No aplica")){
+        if (!Tipo_CLABE_o_Transit_Number.equalsIgnoreCase("No aplica")) {
             theActorInTheSpotlight().attemptsTo(EnterText.into(
                     Withdraw4UITPage.TEXTBOX_Tipo_CLABE_o_Transit_Number,
                     num_Tipo_CLABE_o_Transit_Number.trim()
@@ -404,7 +398,7 @@ public class Withdraw4UITStepDefinitions {
                     false,
                     "No tengo un banco intermediario"
             ));
-        }else{
+        } else {
             throw new Exception("Tiene un banco intermediario solo acepta 'Si' o 'No'");
         }
     }
@@ -447,5 +441,25 @@ public class Withdraw4UITStepDefinitions {
     @Then("el usaurio valida que ya tiene una solicitud en curso")
     public void elUsaurioValidaQueYaTieneUnaSolicitudEnCurso() {
 
+    }
+
+    @And("el usuario selecciona su tipo de fondo si no tiene: {string}")
+    public void elUsuarioSeleccionaSuTipoDeFondoSiNoTiene(String tipo_fondo) throws Exception {
+        if (!tipo_fondo.isEmpty()) {
+            if (tipo_fondo.equals("Fondo 1") || tipo_fondo.equals("Fondo 2") || tipo_fondo.equals("Fondo 3")) {
+                theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                        Withdraw4UITPage.DESPLEGABLE_TIPO_FONDO,
+                        false
+                ));
+                theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                        Withdraw4UITPage.ITEM_DESPLEGABLE_4UIT,
+                        false,
+                        "dropdown_options_sltFundApv",
+                        tipo_fondo
+                ));
+            } else {
+                throw new Exception("Solo acepta valores : 'Fondo 1', 'Fondo 2' y 'Fondo 3'");
+            }
+        }
     }
 }
