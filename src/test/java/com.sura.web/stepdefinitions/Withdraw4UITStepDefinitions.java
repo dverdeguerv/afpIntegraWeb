@@ -438,11 +438,6 @@ public class Withdraw4UITStepDefinitions {
         theActorInTheSpotlight().attemptsTo(SwitchToLastTab.now());
     }
 
-    @Then("el usaurio valida que ya tiene una solicitud en curso")
-    public void elUsaurioValidaQueYaTieneUnaSolicitudEnCurso() {
-
-    }
-
     @And("el usuario selecciona su tipo de fondo si no tiene: {string}")
     public void elUsuarioSeleccionaSuTipoDeFondoSiNoTiene(String tipo_fondo) throws Exception {
         if (!tipo_fondo.isEmpty()) {

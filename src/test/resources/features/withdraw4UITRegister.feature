@@ -80,7 +80,7 @@ Feature: Registro de Solicitud Retiro 4 UIT
     @CP0120
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | Monto APV | Tipo Fondo |
-      | CP0120         | PTP            | 002133101        | Cercania2025 | 100       |            |
+      | CP0120         | PAS            | 19479165         | Cercania2025 | 100       |            |
 
   Scenario Outline: <Caso de Prueba> - Registrar una solicitud de retiro 50% APV y 50% banco nacional
     Given que el usuario está en la página de inicio de sesión
