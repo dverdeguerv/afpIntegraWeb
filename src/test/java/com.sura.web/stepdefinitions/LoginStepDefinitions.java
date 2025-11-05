@@ -4,6 +4,8 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import net.serenitybdd.screenplay.Task;
+import net.serenitybdd.screenplay.abilities.BrowseTheWeb;
 import net.serenitybdd.screenplay.questions.Text;
 import questions.ElementContainsText;
 import questions.ElementVisible;
@@ -33,6 +35,15 @@ public class LoginStepDefinitions {
     public void elUsuarioSeleccionaElTipoDeDocumento(String typeDocument) throws InterruptedException {
 
         Thread.sleep(10000);
+
+
+        theActorInTheSpotlight().attemptsTo(
+                // Ejecuta un refresh usando el WebDriver del actor
+                Task.where("{0} refresca la página",
+                        a -> BrowseTheWeb.as(a).getDriver().navigate().refresh()
+                )
+        );
+
 
         theActorInTheSpotlight().attemptsTo(
                 ClickElement.on(LoginPage.DOCUMENT_TYPE_DROPDOWN, false),

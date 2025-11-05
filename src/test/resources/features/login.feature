@@ -10,7 +10,7 @@ Feature: Iniciar sesión en la aplicación web
     When el usuario selecciona el tipo de documento "<Tipo Documento>"
     And el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
     And el usuario hace clic en el botón de inicio de sesión
-    And el usuario hace clic en Ingresar
+    And el usuario hace clic en Ingresar del OnBoarding
     And el usuario cierra va ventana modal informativa
     Then el usuario valida el mensaje de bienvenida
 

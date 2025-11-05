@@ -28,8 +28,8 @@ public class OnboardingStepDefinitions {
     }
 
 
-    @And("el usuario hace clic en Ingresar")
-    public void elUsuarioHaceClicEnIngresar() {
+    @And("el usuario hace clic en Ingresar del OnBoarding")
+    public void elUsuarioHaceClicEnIngresarDelOnBoarding() {
         theActorInTheSpotlight().attemptsTo(ClickElement.on(OnboardingPage.BUTTON_INGRESAR,false));
     }
 }
