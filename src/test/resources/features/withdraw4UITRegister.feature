@@ -183,7 +183,8 @@ Feature: Registro de Solicitud Retiro 4 UIT
     And el usuario selecciona "Depósito en mi cuenta" para ingresar datos de su banco
     And el usuario selecciona su banco: "<Banco>" y su nro. cta. soles: "<Nro. Cta. Soles>"
     And el usuario hace clic en Continuar para ver el detalle
-   # When el usuario hace click en Registrar mi solicitud
+    When el usuario hace click en Registrar mi solicitud
+    Then el usuario valida que su solicitud se ha registrado con éxito
     And el usuario se dirige a la pestaña duplicada
     And el usuario ingresa el monto que desea retirar de "<Monto>" soles
     And el usuario selecciona donde quiere enviar su dinero: "Enviar todo a un banco"
@@ -196,11 +197,11 @@ Feature: Registro de Solicitud Retiro 4 UIT
     And el usuario selecciona "Depósito en mi cuenta" para ingresar datos de su banco
     And el usuario selecciona su banco: "<Banco>" y su nro. cta. soles: "<Nro. Cta. Soles>"
     And el usuario hace clic en Continuar para ver el detalle
-   # When el usuario hace click en Registrar mi solicitud
-    Then el usaurio valida que ya tiene una solicitud en curso
+    When el usuario hace click en Registrar mi solicitud
+    Then el usaurio valida el mensaje "Ya tienes una solicitud registrada"
 
     @CP0124
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | Monto | Departamento | Provinicia | Distrito | Dirección                    | Banco  | Nro. Cta. Soles |
-      | CP0124         | DNI            | 43275695         | Cercania2025 | 10    | LA LIBERTAD  | TRUJILLO   | TRUJILLO | Calle #123 urb. Urbanización | BanBif | aleatorio       |
+      | CP0124         | CPP            | 003653245        | Cercania2025 | 10    | LA LIBERTAD  | TRUJILLO   | TRUJILLO | Calle #123 urb. Urbanización | BanBif | aleatorio       |
 
