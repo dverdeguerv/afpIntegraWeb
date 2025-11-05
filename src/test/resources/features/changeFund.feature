@@ -10,6 +10,7 @@ Feature: Cambio de Fondos
     When   el usuario selecciona el tipo de documento "<Tipo Documento>"
     And   el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
     And   el usuario hace clic en el botón de inicio de sesión
+    And el usuario hace clic en Ingresar del OnBoarding
     And   el usuario cierra va ventana modal informativa
     Then  el usuario valida el mensaje de bienvenida
     And   el usuario hace clic en el botón Mis trámites del menu
@@ -65,6 +66,7 @@ Feature: Cambio de Fondos
     When   el usuario selecciona el tipo de documento "<Tipo Documento>"
     And   el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
     And   el usuario hace clic en el botón de inicio de sesión
+    And el usuario hace clic en Ingresar del OnBoarding
     And   el usuario cierra va ventana modal informativa
     Then  el usuario valida el mensaje de bienvenida
     And   el usuario hace clic en el botón Mis trámites del menu
@@ -95,6 +97,7 @@ Feature: Cambio de Fondos
     When   el usuario selecciona el tipo de documento "<Tipo Documento>"
     And   el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
     And   el usuario hace clic en el botón de inicio de sesión
+    And el usuario hace clic en Ingresar del OnBoarding
     And   el usaurio hace clic en el botón Sí, empecemos
     And   el usuario elige en tipo de fondo "Tu Fondo de Pensión" el nuevo fondo "<fondo de pensión>"
     And   el usuario elige en tipo de fondo "Tu Aporte Voluntario con Fin Previsional" el nuevo fondo "<aporte voluntario con fin previsional>"

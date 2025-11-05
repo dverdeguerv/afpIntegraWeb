@@ -10,6 +10,7 @@ Feature: Retiro de Aportes Voluntarios
     When  el usuario selecciona el tipo de documento "<Tipo Documento>"
     And   el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
     And   el usuario hace clic en el botón de inicio de sesión
+    And el usuario hace clic en Ingresar del OnBoarding
     Then  el usuario valida el mensaje de bienvenida
     And   el usuario cierra va ventana modal informativa
     And   el usuario hace clic en el botón Mis trámites del menu
@@ -77,6 +78,7 @@ Feature: Retiro de Aportes Voluntarios
     When el usuario selecciona el tipo de documento "<Tipo Documento>"
     And  el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
     And  el usuario hace clic en el botón de inicio de sesión
+    And el usuario hace clic en Ingresar del OnBoarding
     Then el usuario valida el mensaje de bienvenida
     And  el usuario cierra va ventana modal informativa
     And  el usuario hace clic en el botón Mis trámites del menu
@@ -144,6 +146,7 @@ Feature: Retiro de Aportes Voluntarios
     When el usuario selecciona el tipo de documento "<Tipo Documento>"
     And  el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
     And  el usuario hace clic en el botón de inicio de sesión
+    And el usuario hace clic en Ingresar del OnBoarding
     Then  el usuario valida el mensaje de bienvenida
     And   el usuario cierra va ventana modal informativa
     And   el usuario hace clic en el botón Mis trámites del menu
@@ -165,6 +168,7 @@ Feature: Retiro de Aportes Voluntarios
     When el usuario selecciona el tipo de documento "<Tipo Documento>"
     And  el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
     And  el usuario hace clic en el botón de inicio de sesión
+    And el usuario hace clic en Ingresar del OnBoarding
     Then  el usuario valida el mensaje de bienvenida
     And   el usuario cierra va ventana modal informativa
     And   el usuario hace clic en el botón Mis trámites del menu
@@ -185,6 +189,7 @@ Feature: Retiro de Aportes Voluntarios
     When el usuario selecciona el tipo de documento "<Tipo Documento>"
     And  el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
     And  el usuario hace clic en el botón de inicio de sesión
+    And el usuario hace clic en Ingresar del OnBoarding
     Then  el usuario valida el mensaje de bienvenida
     And   el usuario cierra va ventana modal informativa
     And   el usuario hace clic en el botón Mis trámites del menu
@@ -243,6 +248,7 @@ Feature: Retiro de Aportes Voluntarios
     When el usuario selecciona el tipo de documento "<Tipo Documento>"
     And  el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
     And  el usuario hace clic en el botón de inicio de sesión
+    And el usuario hace clic en Ingresar del OnBoarding
     Then  el usuario valida el mensaje de bienvenida
     And   el usuario cierra va ventana modal informativa
     And   el usuario hace clic en el botón Mis trámites del menu
@@ -307,6 +313,7 @@ Feature: Retiro de Aportes Voluntarios
     When el usuario selecciona el tipo de documento "<Tipo Documento>"
     And  el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
     And  el usuario hace clic en el botón de inicio de sesión
+    And el usuario hace clic en Ingresar del OnBoarding
     Then  el usuario valida el mensaje de bienvenida
     And   el usuario cierra va ventana modal informativa
     And   el usuario hace clic en el botón Mis trámites del menu
@@ -329,6 +336,7 @@ Feature: Retiro de Aportes Voluntarios
     When el usuario selecciona el tipo de documento "<Tipo Documento>"
     And  el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
     And  el usuario hace clic en el botón de inicio de sesión
+    And el usuario hace clic en Ingresar del OnBoarding
     And   el usuario selecciona el tipo de retiro "Retiro parcial"
     And   el usuario ingresa el monto de "<monto>" soles
     And   el usuario selecciona el banco "<banco>" donde recibirá su dinero

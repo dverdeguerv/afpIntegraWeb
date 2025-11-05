@@ -10,6 +10,7 @@ Feature: Aportes Voluntarios
     When el usuario selecciona el tipo de documento "<Tipo Documento>"
     And  el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
     And  el usuario hace clic en el botón de inicio de sesión
+    And el usuario hace clic en Ingresar del OnBoarding
     Then el usuario valida el mensaje de bienvenida
     And  el usuario cierra va ventana modal informativa
     And  el usuario hace clic en el botón Mis trámites del menu
@@ -43,6 +44,7 @@ Feature: Aportes Voluntarios
     When el usuario selecciona el tipo de documento "<Tipo Documento>"
     And  el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
     And  el usuario hace clic en el botón de inicio de sesión
+    And el usuario hace clic en Ingresar del OnBoarding
     Then el usuario valida el mensaje de bienvenida
     And  el usuario cierra va ventana modal informativa
     And  el usuario hace clic en el botón Mis trámites del menu
@@ -80,6 +82,7 @@ Feature: Aportes Voluntarios
     When el usuario selecciona el tipo de documento "<Tipo Documento>"
     And  el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
     And  el usuario hace clic en el botón de inicio de sesión
+    And el usuario hace clic en Ingresar del OnBoarding
     And  el usuario hace clic a Empecemos
     And  el usuario selecciona Abrir Una Cuenta "Con Aportes Voluntarios Sin Fin Previsional"
     And  el usuario hace clic en Continuar
@@ -109,6 +112,7 @@ Feature: Aportes Voluntarios
     When el usuario selecciona el tipo de documento "<Tipo Documento>"
     And  el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
     And  el usuario hace clic en el botón de inicio de sesión
+    And el usuario hace clic en Ingresar del OnBoarding
     Then el usuario valida el mensaje de bienvenida
     And  el usuario cierra va ventana modal informativa
     And  el usuario hace clic en el botón Mis trámites del menu
@@ -141,6 +145,7 @@ Feature: Aportes Voluntarios
     And  el usuario ingresa el nombre de usuario "<usuario>"
     And  el usuario ingresa la contraseña "<contraseña>"
     And  el usuario hace clic en el botón de inicio de sesión
+    And el usuario hace clic en Ingresar del OnBoarding
     And  el usuario cierra va ventana modal informativa
     And  el usuario hace clic en el botón Mis trámites del menu
     And  el usuario selecciona la opción Abre o deposita a tu cuenta de Aportes Voluntarios

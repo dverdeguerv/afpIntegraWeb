@@ -23,6 +23,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     And   el usuario selecciona el tipo de documento "<Tipo Documento>"
     And   el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Nueva Contraseña>"
     And   el usuario hace clic en el botón de inicio de sesión
+    And el usuario hace clic en Ingresar del OnBoarding
     Then  el usuario valida el mensaje de bienvenida
 
     @CP0016_Cambiar_Contraseña_DNI @CP0016
@@ -175,6 +176,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     And   el usuario ingresa el nombre de usuario "<Número Documento>"
     And   el usuario ingresa la contraseña "<Nueva Contraseña>"
     And   el usuario hace clic en el botón de inicio de sesión
+    And el usuario hace clic en Ingresar del OnBoarding
     Then  el usuario valida el mensaje de bienvenida
     @CP0030_Cambiar_Contrasena_DNI_Desde_Pagina_Inicio @CP0030
     Examples:
