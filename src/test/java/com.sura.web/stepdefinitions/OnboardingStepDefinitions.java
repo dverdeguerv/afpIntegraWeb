@@ -24,7 +24,9 @@ public class OnboardingStepDefinitions {
 
     @And("el usuario hace clic en Solicitar Retiro")
     public void elUsuarioHaceClicEnSolicitarRetiro() {
-        theActorInTheSpotlight().attemptsTo(ClickElement.on(OnboardingPage.BUTTON_SOLICITAR_RETIRO,false));
+        theActorInTheSpotlight().attemptsTo(
+                ClickElement.on(OnboardingPage.BUTTON_SOLICITAR_RETIRO,false)
+        );
     }
 
 

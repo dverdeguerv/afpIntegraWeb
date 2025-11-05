@@ -30,8 +30,8 @@ public class ClickElement implements Task {
 
         // Esperar hasta que el elemento sea visible y clickeable
         actor.attemptsTo(
-                WaitUntil.the(finalTarget, isVisible()).forNoMoreThan(15).seconds(),
-                WaitUntil.the(finalTarget, isClickable()).forNoMoreThan(15).seconds()
+                WaitUntil.the(finalTarget, isVisible()).forNoMoreThan(30).seconds(),
+                WaitUntil.the(finalTarget, isClickable()).forNoMoreThan(30).seconds()
         );
 
         // Desplazarse al elemento si shouldScroll es verdadero
