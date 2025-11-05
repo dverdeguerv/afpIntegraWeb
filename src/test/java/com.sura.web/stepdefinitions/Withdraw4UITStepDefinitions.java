@@ -11,7 +11,9 @@ import org.openqa.selenium.remote.LocalFileDetector;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import questions.ElementVisible;
 import tasks.common.ClickElement;
+import tasks.common.DuplicateTab;
 import tasks.common.EnterText;
+import tasks.common.SwitchToLastTab;
 import ui.Withdraw4UITPage;
 
 import java.io.InputStream;
@@ -35,13 +37,9 @@ public class Withdraw4UITStepDefinitions {
         ));
     }
 
-
-
     @And("el usuario selecciona donde quiere enviar su dinero: {string}")
     public void elUsuarioSeleccionaDondeQuiereEnviarSuDinero(String enviar_dinero) throws Exception {
-
         if ("Enviar todo a un banco".equals(enviar_dinero)) {
-
             theActorInTheSpotlight().attemptsTo(ClickElement.on(
                     Withdraw4UITPage.RADIOBUTTON_4UIT,
                     false,
@@ -49,49 +47,38 @@ public class Withdraw4UITStepDefinitions {
             ));
 
         } else if ("A una Cuenta de Aportes Voluntarios".equals(enviar_dinero)) {
-
             theActorInTheSpotlight().attemptsTo(ClickElement.on(
                     Withdraw4UITPage.RADIOBUTTON_4UIT,
                     false,
                     "A una Cuenta de Aportes Voluntarios"
             ));
-
         }else{
             throw new Exception("Solo acepta valores : 'Enviar todo a un banco' o 'A una Cuenta de Aportes Voluntarios'");
         }
-
     }
 
     @And("el usuario hace clic en Continuar para ingresar la info. de su banco")
     public void elUsuarioHaceClicEnContinuarParaIngresarLaInfoDeSuBanco() {
-
         theActorInTheSpotlight().attemptsTo(ClickElement.on(
                 Withdraw4UITPage.BUTTON_CONTINUAR_1,
                 false
         ));
-
     }
 
     @And("el usuario selecciona donde quiere recibir su dinero: {string}")
     public void elUsuarioSeleccionaDondeQuiereRecibirSuDinero(String recibir_dinero) throws Exception {
-
-
         if ("Entidad financiera en Perú".equals(recibir_dinero)) {
-
             theActorInTheSpotlight().attemptsTo(ClickElement.on(
                     Withdraw4UITPage.RADIOBUTTON_4UIT,
                     false,
                     "Entidad financiera en Perú"
             ));
-
         } else if ("Entidad financiera en el extranjero".equals(recibir_dinero)) {
-
             theActorInTheSpotlight().attemptsTo(ClickElement.on(
                     Withdraw4UITPage.RADIOBUTTON_4UIT,
                     false,
                     "Entidad financiera en el extranjero"
             ));
-
         }else{
             throw new Exception("Entidad financiera en Perú' o 'Entidad financiera en el extranjero'");
         }
@@ -99,9 +86,7 @@ public class Withdraw4UITStepDefinitions {
 
     @And("el usuario ingresa los datos de su domicilio \\({string}): {string}")
     public void elUsuarioIngresaLosDatosDeSuDomicilio(String tipo_domicilio, String valor) throws InterruptedException {
-
         String id = "";
-
         if (tipo_domicilio.equals("Departamento")) {
             id = "dropdown_options_sltDepartment";
         } else if (tipo_domicilio.equals("Provincia")) {
@@ -117,9 +102,7 @@ public class Withdraw4UITStepDefinitions {
                 false,
                 tipo_domicilio
         ));
-
         Thread.sleep(500);
-
         theActorInTheSpotlight().attemptsTo(ClickElement.on(
                 Withdraw4UITPage.ITEM_DESPLEGABLE_4UIT,
                 false,
@@ -130,7 +113,6 @@ public class Withdraw4UITStepDefinitions {
 
     @And("el usuario ingresa su dirección: {string}")
     public void elUsuarioIngresaSuDirección(String direccion) {
-
         theActorInTheSpotlight().attemptsTo(EnterText.into(
                 Withdraw4UITPage.TEXTBOX_DIRECCION,
                 direccion.trim()
@@ -139,15 +121,12 @@ public class Withdraw4UITStepDefinitions {
 
     @And("el usuario selecciona {string} para ingresar datos de su banco")
     public void elUsuarioSeleccionaParaIngresarDatosDeSuBanco(String mi_cuenta) {
-
         if ("Depósito en mi cuenta".equals(mi_cuenta)) {
-
             theActorInTheSpotlight().attemptsTo(ClickElement.on(
                     Withdraw4UITPage.RADIOBUTTON_4UIT,
                     false,
                     "Depósito en mi cuenta"
             ));
-
         } else if ("No tengo cuenta".equals(mi_cuenta)) {
 
             theActorInTheSpotlight().attemptsTo(ClickElement.on(
@@ -160,7 +139,6 @@ public class Withdraw4UITStepDefinitions {
 
     @And("el usuario selecciona su banco: {string} y su nro. cta. soles: {string}")
     public void elUsuarioSeleccionaSuBancoYSuNroCtaSoles(String nombre_banco, String nro_cta) {
-
         if ("aleatorio".equals(nro_cta)) {
             SecureRandom random = new SecureRandom();
             StringBuilder numero = new StringBuilder();
@@ -169,80 +147,63 @@ public class Withdraw4UITStepDefinitions {
             }
             nro_cta = String.valueOf(numero);
         }
-
-
         theActorInTheSpotlight().attemptsTo(ClickElement.on(
                 Withdraw4UITPage.DESPLEGABLE_BANCO,
                 false
         ));
-
         theActorInTheSpotlight().attemptsTo(ClickElement.on(
                 Withdraw4UITPage.ITEM_DESPLEGABLE_4UIT,
                 false,
                 "dropdown_options_sltBank",
                 nombre_banco
         ));
-
-
         theActorInTheSpotlight().attemptsTo(EnterText.into(
                 Withdraw4UITPage.TEXTBOX_NRO_CTA,
                 nro_cta.trim()
         ));
-
     }
 
     @And("el usuario hace clic en Continuar para ver el detalle")
     public void elUsuarioHaceClicEnContinuarParaVerElDetalle() {
-
         theActorInTheSpotlight().attemptsTo(ClickElement.on(
                 Withdraw4UITPage.BUTTON_CONTINUAR_2,
                 false
         ));
-
     }
 
     @When("el usuario hace click en Registrar mi solicitud")
     public void elUsuarioHaceClickEnRegistrarMiSolicitud() {
-
         theActorInTheSpotlight().attemptsTo(ClickElement.on(
                 Withdraw4UITPage.BUTTON_REGISTRAR_SOLICITUD,
                 false
         ));
-
     }
 
     @Then("el usuario valida que su solicitud se ha registrado con éxito")
     public void elUsuarioValidaQueSuSolicitudSeHaRegistradoConÉxito() {
-
         theActorInTheSpotlight().should(seeThat(ElementVisible.isVisible(
                 Withdraw4UITPage.LABEL_SOLICITUD_REGISTRADA_EXITO), is(true))
         );
-
     }
 
     @And("el usuario selecciona como su pais de residencia: {string}")
     public void elUsuarioSeleccionaComoSuPaisDeResidencia(String pais) throws InterruptedException {
-
         theActorInTheSpotlight().attemptsTo(ClickElement.on(
                 Withdraw4UITPage.DESPLEGABLE_4UIT,
                 false,
                 "País de residencia"
         ));
-
         Thread.sleep(500);
-
         theActorInTheSpotlight().attemptsTo(ClickElement.on(
                 Withdraw4UITPage.ITEM_DESPLEGABLE_4UIT,
                 false,
                 "dropdown_options_sltCountryResidence",
                 pais
         ));
-
     }
 
     @And("el usuario ingresa su ciudad de residencia: {string}")
     public void elUsuarioIngresaSuCiudadDeResidencia(String ciudad) {
-
         theActorInTheSpotlight().attemptsTo(EnterText.into(
                 Withdraw4UITPage.TEXTBOX_CIUDAD_RESIDENCIA,
                 ciudad.trim()
@@ -291,15 +252,12 @@ public class Withdraw4UITStepDefinitions {
 
     @And("el usuario selecciona los datos de su cuenta \\(Moneda para transferencia): {string}")
     public void elUsuarioIngresaLosDatosDeSuCuentaMonedaParaTransferencia(String moneda) throws InterruptedException {
-
         theActorInTheSpotlight().attemptsTo(ClickElement.on(
                 Withdraw4UITPage.DESPLEGABLE_4UIT,
                 false,
                 "Moneda para transferencia"
         ));
-
         Thread.sleep(500);
-
         theActorInTheSpotlight().attemptsTo(ClickElement.on(
                 Withdraw4UITPage.ITEM_DESPLEGABLE_4UIT,
                 false,
@@ -310,28 +268,22 @@ public class Withdraw4UITStepDefinitions {
 
     @And("el usuario selecciona los datos de su cuenta \\(Tipo de cuenta): {string}")
     public void elUsuarioIngresaLosDatosDeSuCuentaTipoDeCuenta(String tipo_cuenta) throws InterruptedException {
-
         theActorInTheSpotlight().attemptsTo(ClickElement.on(
                 Withdraw4UITPage.DESPLEGABLE_4UIT,
                 false,
                 "Tipo de cuenta"
         ));
-
         Thread.sleep(500);
-
         theActorInTheSpotlight().attemptsTo(ClickElement.on(
                 Withdraw4UITPage.ITEM_DESPLEGABLE_4UIT,
                 false,
                 "dropdown_options_sltTypeAccountDestination",
                 tipo_cuenta
         ));
-
     }
 
     @And("el usuario ingresa su número de cuenta estino: {string}")
     public void elUsuarioIngresaSuNúmeroDeCuentaEstino(String nro_cuenta_destino) {
-
-
         if ("aleatorio".equals(nro_cuenta_destino)) {
             SecureRandom random = new SecureRandom();
             StringBuilder numero = new StringBuilder();
@@ -345,114 +297,80 @@ public class Withdraw4UITStepDefinitions {
                 Withdraw4UITPage.TEXTBOX_NRO_CUENTA_DESTINO,
                 nro_cuenta_destino.trim()
         ));
-
-
-
-
     }
-
 
     @And("el usuario selecciona los datos de su cta. \\(Tipo SWIFT o BIC): {string} con el núm: {string}")
     public void elUsuarioSeleccionaLosDatosDeSuCuentaTipoSWIFTOBICConElNúmero(String SWIFT_O_BIC, String NUM_SWIFT_O_BIC) throws InterruptedException {
-
         theActorInTheSpotlight().attemptsTo(ClickElement.on(
                 Withdraw4UITPage.DESPLEGABLE_4UIT,
                 false,
                 "Tipo SWIFT o BIC"
         ));
-
         Thread.sleep(500);
-
         theActorInTheSpotlight().attemptsTo(ClickElement.on(
                 Withdraw4UITPage.ITEM_DESPLEGABLE_4UIT,
                 false,
                 "dropdown_options_sltTypeOption1",
                 SWIFT_O_BIC
         ));
-
         theActorInTheSpotlight().attemptsTo(EnterText.into(
                 Withdraw4UITPage.TEXTBOX_NRO_SWIFT_BIC,
                 NUM_SWIFT_O_BIC.trim()
         ));
-
-
     }
-
 
     @And("el usuario selecciona los datos de su cta. \\(Tipo ABA o IBAN): {string} con el núm: {string}")
     public void elUsuarioSeleccionaLosDatosDeSuCtaTipoABAOIBANConElNúm(String Tipo_ABA_o_IBAN, String num_Tipo_ABA_o_IBAN) throws InterruptedException {
-
         theActorInTheSpotlight().attemptsTo(ClickElement.on(
                 Withdraw4UITPage.DESPLEGABLE_4UIT,
                 false,
                 "Tipo ABA o IBAN"
         ));
-
         Thread.sleep(500);
-
         theActorInTheSpotlight().attemptsTo(ClickElement.on(
                 Withdraw4UITPage.ITEM_DESPLEGABLE_4UIT,
                 false,
                 "dropdown_options_sltTypeOption2",
                 Tipo_ABA_o_IBAN
         ));
-
         if(!Tipo_ABA_o_IBAN.equalsIgnoreCase("No aplica")){
 
             theActorInTheSpotlight().attemptsTo(EnterText.into(
                     Withdraw4UITPage.TEXTBOX_num_Tipo_ABA_o_IBAN,
                     num_Tipo_ABA_o_IBAN.trim()
             ));
-
         }
-
-
     }
 
     @And("el usuario selecciona los datos de su cta. \\(Tipo CLABE o Transit Number): {string} con el núm: {string}")
     public void elUsuarioSeleccionaLosDatosDeSuCtaTipoCLABEOTransitNumberConElNúm(String Tipo_CLABE_o_Transit_Number, String num_Tipo_CLABE_o_Transit_Number) throws InterruptedException {
-
         theActorInTheSpotlight().attemptsTo(ClickElement.on(
                 Withdraw4UITPage.DESPLEGABLE_4UIT,
                 false,
                 "Tipo CLABE o Transit Number"
         ));
-
         Thread.sleep(500);
-
         theActorInTheSpotlight().attemptsTo(ClickElement.on(
                 Withdraw4UITPage.ITEM_DESPLEGABLE_4UIT,
                 false,
                 "dropdown_options_sltTypeOption3",
                 Tipo_CLABE_o_Transit_Number
         ));
-
         if(!Tipo_CLABE_o_Transit_Number.equalsIgnoreCase("No aplica")){
-
             theActorInTheSpotlight().attemptsTo(EnterText.into(
                     Withdraw4UITPage.TEXTBOX_Tipo_CLABE_o_Transit_Number,
                     num_Tipo_CLABE_o_Transit_Number.trim()
             ));
-
         }
-
-
     }
 
     @And("el usuario sube una imagen con sus datos bancarios")
     public void elUsuarioSubeUnaImagenConSusDatosBancarios() throws Exception {
-
         Path rutaImagen = archivoTemporalDesdeClasspath("images/" + "imagen.png");
         theActorInTheSpotlight().attemptsTo(
                 Upload.theFile(rutaImagen).to(Withdraw4UITPage.INPUT_SUBIR_IMAGEN)
         );
-
-
-
-
     }
-
-
 
     private Path archivoTemporalDesdeClasspath(String resourcePath) throws Exception {
         // resourcePath: ej. "images/mi-foto.png" (sin slash inicial)
@@ -472,10 +390,7 @@ public class Withdraw4UITStepDefinitions {
 
     @And("el usuario selecciona {string} tiene un banco intermediario")
     public void elUsuarioSeleccionaTieneUnBancoIntermediario(String intermediario) throws Exception {
-
-
         if ("Si".equalsIgnoreCase(intermediario)) {
-
             theActorInTheSpotlight().attemptsTo(ClickElement.on(
                     Withdraw4UITPage.RADIOBUTTON_4UIT,
                     false,
@@ -483,27 +398,22 @@ public class Withdraw4UITStepDefinitions {
             ));
 
         } else if ("No".equalsIgnoreCase(intermediario)) {
-
             theActorInTheSpotlight().attemptsTo(ClickElement.on(
                     Withdraw4UITPage.RADIOBUTTON_4UIT,
                     false,
                     "No tengo un banco intermediario"
             ));
-
         }else{
             throw new Exception("Tiene un banco intermediario solo acepta 'Si' o 'No'");
         }
-
     }
 
     @And("el usuario ingresa el monto que desea trasladar a APV: {string}")
     public void elUsuarioIngresaElMontoQueDeseaTrasladarAAPV(String monto) {
-
         theActorInTheSpotlight().attemptsTo(EnterText.into(
                 Withdraw4UITPage.TEXTBOX_MONTO_APV,
                 monto.trim()
         ));
-
     }
 
     @And("el usuario hace clic en Continuar para revisar sus datos")
@@ -516,16 +426,19 @@ public class Withdraw4UITStepDefinitions {
 
     @Then("el usuario valida el mensaje que necesita una cuenta")
     public void elUsuarioValidaElMensajeQueNecesitaUnaCuenta() {
-
         theActorInTheSpotlight().should(seeThat(ElementVisible.isVisible(
                 Withdraw4UITPage.LABEL_NECESITA_UNA_CUENTA), is(true))
         );
     }
 
     @And("el usuario duplica la pestaña actual")
-    public void elUsuarioDuplicaLaPestañaActual() {
+    public void elUsuarioDuplicaLaPestañaActual() throws InterruptedException {
+        Thread.sleep(1000);
+        theActorInTheSpotlight().attemptsTo(DuplicateTab.now());
+    }
 
-
-
+    @And("el usuario se dirige a la pestaña duplicada")
+    public void elUsuarioSeDirigeALaPestañaDuplicada() {
+        theActorInTheSpotlight().attemptsTo(SwitchToLastTab.now());
     }
 }

@@ -165,7 +165,7 @@ Feature: Registro de Solicitud Retiro 4 UIT
       | CP0123         | DNI            | 25804128         | Cercania2025 | 1     | LA LIBERTAD  | TRUJILLO   | TRUJILLO | Calle #123 urb. Urbanización | BanBif | aleatorio       |
 
 
-  Scenario Outline: <Caso de Prueba> - Registrar una solicitud de retiro a una entidad Peruana no tiene cuenta
+  Scenario Outline: <Caso de Prueba> - Registrar duplicado una solicitud de retiro a una entidad Peruana
     Given que el usuario está en la página de inicio de sesión
     When el usuario selecciona el tipo de documento "<Tipo Documento>"
     And el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
@@ -180,11 +180,14 @@ Feature: Registro de Solicitud Retiro 4 UIT
     And el usuario ingresa los datos de su domicilio ("Provincia"): "<Provinicia>"
     And el usuario ingresa los datos de su domicilio ("Distrito"): "<Distrito>"
     And el usuario ingresa su dirección: "<Dirección>"
-    And el usuario selecciona "No tengo cuenta" para ingresar datos de su banco
-    Then el usuario valida el mensaje que necesita una cuenta
+    And el usuario selecciona "Depósito en mi cuenta" para ingresar datos de su banco
+    And el usuario selecciona su banco: "<Banco>" y su nro. cta. soles: "<Nro. Cta. Soles>"
+    And el usuario hace clic en Continuar para ver el detalle
+   # When el usuario hace click en Registrar mi solicitud
+    And el usuario se dirige a la pestaña duplicada
 
     @CP0124
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | Monto | Departamento | Provinicia | Distrito | Dirección                    | Banco  | Nro. Cta. Soles |
-      | CP0124         | DNI            | 25804128         | Cercania2025 | 1     | LA LIBERTAD  | TRUJILLO   | TRUJILLO | Calle #123 urb. Urbanización | BanBif | aleatorio       |
+      | CP0124         | DNI            | 43003111         | Cercania2025 | 1     | LA LIBERTAD  | TRUJILLO   | TRUJILLO | Calle #123 urb. Urbanización | BanBif | aleatorio       |
 

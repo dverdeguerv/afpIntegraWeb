@@ -26,7 +26,7 @@ public class DuplicateTab implements Task {
         ((JavascriptExecutor) driver).executeScript("window.open('" + currentUrl + "', '_blank');");
 
         // Switch focus to the new tab
-        List<String> handles = new ArrayList<>(driver.getWindowHandles());
+        //List<String> handles = new ArrayList<>(driver.getWindowHandles());
 
 
     }
