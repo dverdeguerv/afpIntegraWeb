@@ -7,11 +7,12 @@ Feature: Iniciar sesión en la aplicación web
   @Escenario1 @CredencialesValidas @Happy
   Scenario Outline: <Caso de Prueba> - El usuario inicia sesión con tipo documento "<Tipo Documento>" con credenciales válidas
     Given que el usuario está en la página de inicio de sesión
-    When  el usuario selecciona el tipo de documento "<Tipo Documento>"
-    And   el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
-    And   el usuario hace clic en el botón de inicio de sesión
-    And   el usuario cierra va ventana modal informativa
-    Then  el usuario valida el mensaje de bienvenida
+    When el usuario selecciona el tipo de documento "<Tipo Documento>"
+    And el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
+    And el usuario hace clic en el botón de inicio de sesión
+    And el usuario hace clic en Ingresar
+    And el usuario cierra va ventana modal informativa
+    Then el usuario valida el mensaje de bienvenida
 
     @CP0001_Iniciar_Sesión_DNI @CP0001
     Examples:
