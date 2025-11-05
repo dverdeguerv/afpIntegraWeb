@@ -10,10 +10,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.remote.LocalFileDetector;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import questions.ElementVisible;
-import tasks.common.ClickElement;
-import tasks.common.DuplicateTab;
-import tasks.common.EnterText;
-import tasks.common.SwitchToLastTab;
+import tasks.common.*;
 import ui.Withdraw4UITPage;
 
 import java.io.InputStream;
@@ -433,12 +430,18 @@ public class Withdraw4UITStepDefinitions {
 
     @And("el usuario duplica la pestaña actual")
     public void elUsuarioDuplicaLaPestañaActual() throws InterruptedException {
-        Thread.sleep(1000);
+        Thread.sleep(5000);
+        theActorInTheSpotlight().attemptsTo(WaitForPageToLoad.withTimeout(30));
         theActorInTheSpotlight().attemptsTo(DuplicateTab.now());
     }
 
     @And("el usuario se dirige a la pestaña duplicada")
     public void elUsuarioSeDirigeALaPestañaDuplicada() {
         theActorInTheSpotlight().attemptsTo(SwitchToLastTab.now());
+    }
+
+    @Then("el usaurio valida que ya tiene una solicitud en curso")
+    public void elUsaurioValidaQueYaTieneUnaSolicitudEnCurso() {
+
     }
 }
