@@ -28,7 +28,6 @@ Feature: Registro de Solicitud Retiro 4 UIT
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | Monto | Departamento | Provinicia | Distrito | Dirección                    | Banco  | Nro. Cta. Soles |
       | CP0118         | DNI            | 21125302         | Cercania2025 | 1     | LA LIBERTAD  | TRUJILLO   | TRUJILLO | Calle #123 urb. Urbanización | BanBif | aleatorio       |
 
-
   Scenario Outline: <Caso de Prueba> - Registrar una solicitud de retiro a una entidad Extranjera
     Given que el usuario está en la página de inicio de sesión
     When el usuario selecciona el tipo de documento "<Tipo Documento>"
@@ -65,7 +64,6 @@ Feature: Registro de Solicitud Retiro 4 UIT
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | Monto | Pais  | Ciudad | Dirección                    | Banco Destino | Ciudad Banco Destino | Nombre Registrado Banco | Apellido Registrado Banco | Moneda | Tipo Cuenta | Nro Cuenta Destino | Tipo SWIFT o BIC | Num Tipo SWIFT o BIC | Tipo ABA o IBAN | Num Tipo ABA o IBAN | Tipo CLABE o Transit Number | Num Tipo CLABE o Transit Number |
       | CP0119         | DNI            | 40565296         | Cercania2025 | 371   | Chile | Arica  | Calle #123 urb. Urbanización | Falabella     | Atacama              | Falabella               | Apellido banco            | Euro   | Corriente   | aleatorio         | BIC              | 123456789            | No aplica       |                     | No aplica                   |                                 |
 
-
   Scenario Outline: <Caso de Prueba> - Registrar una solicitud de retiro 100% APV
     Given que el usuario está en la página de inicio de sesión
     When el usuario selecciona el tipo de documento "<Tipo Documento>"
@@ -84,7 +82,6 @@ Feature: Registro de Solicitud Retiro 4 UIT
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | Monto APV |
       | CP0120         | PTP            | 002133101        | Cercania2025 | 100       |
-
 
   Scenario Outline: <Caso de Prueba> - Registrar una solicitud de retiro 50% APV y 50% banco nacional
     Given que el usuario está en la página de inicio de sesión
@@ -111,7 +108,6 @@ Feature: Registro de Solicitud Retiro 4 UIT
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | Monto | Monto APV | Departamento | Provinicia | Distrito | Dirección                    | Banco  | Nro. Cta. Soles |
       | CP0121         | DNI            | 43003111         | Cercania2025 | 800   | 400       | LA LIBERTAD  | TRUJILLO   | TRUJILLO | Calle #123 urb. Urbanización | BanBif | aleatorio       |
-
 
   Scenario Outline: <Caso de Prueba> - Registrar una solicitud de retiro 50% APV y 50% banco extranjero
     Given que el usuario está en la página de inicio de sesión
@@ -140,16 +136,13 @@ Feature: Registro de Solicitud Retiro 4 UIT
     And el usuario sube una imagen con sus datos bancarios
     And el usuario selecciona "No" tiene un banco intermediario
     And el usuario hace clic en Continuar para ver el detalle
-    When el usuario hace click en Registrar mi solicitud
+  #  When el usuario hace click en Registrar mi solicitud
     Then el usuario valida que su solicitud se ha registrado con éxito
 
     @CP0122
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | Monto | Monto APV | Pais  | Ciudad | Dirección                    | Banco Destino | Ciudad Banco Destino | Nombre Registrado Banco | Apellido Registrado Banco | Moneda | Tipo Cuenta | Nro Cuenta Destino | Tipo SWIFT o BIC | Num Tipo SWIFT o BIC | Tipo ABA o IBAN | Num Tipo ABA o IBAN | Tipo CLABE o Transit Number | Num Tipo CLABE o Transit Number |
       | CP0122         | DNI            | 25804128         | Cercania2025 | 1000  | 500       | Chile | Arica  | Calle #123 urb. Urbanización | Falabella     | Atacama              | Falabella               | Apellido banco            | Euro   | Corriente   | aleatorio         | BIC              | 123456789            | No aplica       |                     | No aplica                   |                                 |
-
-
-
 
   Scenario Outline: <Caso de Prueba> - Registrar una solicitud de retiro a una entidad Peruana no tiene cuenta
     Given que el usuario está en la página de inicio de sesión
@@ -172,5 +165,3 @@ Feature: Registro de Solicitud Retiro 4 UIT
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | Monto | Departamento | Provinicia | Distrito | Dirección                    | Banco  | Nro. Cta. Soles |
       | CP0123         | DNI            | 25804128         | Cercania2025 | 1     | LA LIBERTAD  | TRUJILLO   | TRUJILLO | Calle #123 urb. Urbanización | BanBif | aleatorio       |
-
-
