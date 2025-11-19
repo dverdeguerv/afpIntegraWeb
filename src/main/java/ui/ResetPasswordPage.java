@@ -61,5 +61,11 @@ public class ResetPasswordPage {
 
     public static final Target NEXT_BUTTON = Target.the("Botón siguiente")
             .located(By.xpath("//button[@type='submit']"));
+
+    public static final Target BUTTON_MOSTRAR_OTRO_METODO = Target.the("Botón No es mi correo, mostrar otro método")
+            .located(By.xpath("//div[text()='No es mi correo, mostrar otro método']/parent::button"));
+
+    public static final Target BUTTON_NO_SON_TUS_DATOS_ACTUALIZALO = Target.the("Botón ¿No son tus datos? Actualízalos")
+            .located(By.xpath("//div[text()='¿No son tus datos? Actualízalos']/parent::button"));
 }
 

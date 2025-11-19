@@ -142,4 +142,19 @@ public class ResetPasswordStepDefinitions {
                 ResetPasswordPage.MESSAGE_HAPPY_VERIFICATION_EMAIL), is(true))
         );
     }
+
+    @And("el usuario hace click en el link: No es mi correo, mostrar otro metodo")
+    public void elUsuarioHavceClickEnElLinkNoEsMiCorreoMostrarOtroMetodo() {
+        theActorInTheSpotlight().attemptsTo(
+                ClickElement.on(ResetPasswordPage.BUTTON_MOSTRAR_OTRO_METODO,false)
+        );
+    }
+
+
+    @And("el usuario hace click en el link: ¿No son tus datos? Actualízalos")
+    public void elUsuarioHaceClickEnElLinkNoSonTusDatosActualízalos() {
+        theActorInTheSpotlight().attemptsTo(
+                ClickElement.on(ResetPasswordPage.BUTTON_NO_SON_TUS_DATOS_ACTUALIZALO,false)
+        );
+    }
 }

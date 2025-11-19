@@ -228,3 +228,19 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Nueva Contraseña |
       | CP0039         | CFA            | 31974330         | Cercania2024     |
+
+
+  @Escenario7 @Unhappy
+  Scenario Outline: <Caso de Prueba> - El usuario verifica modal Actualización disponible solo desde celular
+    Given que el usuario está en la página de inicio de sesión
+    When  el usuario selecciona la opción de ¿Olvidaste tu contraseña?
+    And   el usuario selecciona tipo documento "<Tipo Documento>" e ingresa número documento "<Número Documento>"
+    And   el usuario hace clic en el siguiente botón
+    And el usuario hace click en el link: No es mi correo, mostrar otro metodo
+    And el usuario hace click en el link: ¿No son tus datos? Actualízalos
+    Then el usaurio valida el mensaje "Actualización disponible solo desde celular"
+
+    @CP0125
+    Examples:
+      | Caso de Prueba | Tipo Documento | Número Documento |
+      | CP0125         | DNI            | 00797231         |

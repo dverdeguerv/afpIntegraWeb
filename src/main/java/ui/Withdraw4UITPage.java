@@ -9,10 +9,13 @@ public class Withdraw4UITPage {
             Target.the("Cuadro de texto monto")
             .located(By.id("inpAmount"));
 
+    public static final Target INPUT_SUBIR_IMAGEN =
+            Target.the("Cuadro para subir imagen")
+                    .locatedBy("//input[@name='upload-file-registry-desk']");
+
     public static final Target TEXTBOX_MONTO_APV =
             Target.the("Cuadro de texto monto apv")
                     .located(By.id("inpAmountApv"));
-
 
     public static final Target RADIOBUTTON_4UIT =
             Target.the("Radio button {0}")
@@ -53,7 +56,6 @@ public class Withdraw4UITPage {
     public static final Target TEXTBOX_NRO_CTA =
             Target.the("Cuadro de texto NRO. CTA.")
                     .located(By.id("inpBankAccount"));
-
 
     public static final Target BUTTON_REGISTRAR_SOLICITUD =
             Target.the("Botón registrar solicitud")
@@ -98,11 +100,6 @@ public class Withdraw4UITPage {
     public static final Target TEXTBOX_Tipo_CLABE_o_Transit_Number =
             Target.the("Cuadro de texto Tipo_CLABE_o_Transit_Number")//input[@name='upload-file-registry-desk']
                     .located(By.id("inpOption3"));
-
-
-    public static final Target INPUT_SUBIR_IMAGEN =
-            Target.the("Cuadro para subir imagen")
-                    .locatedBy("//input[@name='upload-file-registry-desk']");
 
     public static final Target LABEL_NECESITA_UNA_CUENTA =
             Target.the("Texto NECESITA_UNA_CUENTA")
