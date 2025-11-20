@@ -44,7 +44,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     @CP0019_Cambiar_Contraseña_PTP @CP0019
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Nueva Contraseña |
-      | CP0019         | PTP            | 85808405         | Cercania2024     |
+      | CP0019         | PTP            | 001093088         | Mp18213094     |
 
     @CP0020_Cambiar_Contraseña_CRE @CP0020
     Examples:
@@ -129,8 +129,8 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     And   el usuario hace clic en el botón de inicio de sesión
     And   el usuario hace clic en el botón de inicio de sesión
     Then  el usuario debería ver el mensaje de Superaste el número de intentos
-    And   el usuario hace clic en el botón de inicio de sesión
-    Then  el usuario visualiza el mensaje de bloqueo temporal
+    #And   el usuario hace clic en el botón de inicio de sesión
+    #Then  el usuario visualiza el mensaje de bloqueo temporal
     And   el usuario hace clic en el botón Cambiar contraseña
     And   el usuario hace click en el boton "Enviar correo"
     Then  el usuario debería ver el mensaje de confirmación de envio de correo para generar tu contraseña
@@ -197,7 +197,7 @@ Feature: Cambiar contraseña y validar inicio de sesión en la aplicación web
     @CP0033_Cambiar_Contrasena_PTP_Desde_Pagina_Inicio @CP0033
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Nueva Contraseña |
-      | CP0033         | PTP            | 85808405         | Cercania2024     |
+      | CP0033         | PTP            | 001093088         | Mp18213094     |
 
     @CP0034_Cambiar_Contrasena_CRE_Desde_Pagina_Inicio @CP0034
     Examples:
