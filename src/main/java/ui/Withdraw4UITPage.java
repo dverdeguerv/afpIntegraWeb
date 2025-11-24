@@ -105,4 +105,17 @@ public class Withdraw4UITPage {
             Target.the("Texto NECESITA_UNA_CUENTA")
                     .locatedBy("//span[text()='Vuelve a ingresar tu solicitud cuando tengas una cuenta.']");
 
+    public static final Target BUTTON_COMO_VA_MI_SOLICITUD =
+            Target.the("Botón cómo va mi solicitud")
+                    .locatedBy("//div[text()='¿Cómo va mi solicitud de retiro?']/parent::button");
+
+    public static final Target LABEL_ESTE_ES_EL_ESTADO_DE_MI_SOLICITUD =
+            Target.the("Label este es el estado de mi solicitud")
+                    .locatedBy("//p[text()='Este es el estado de tu solicitud']");
+
+    public static final Target LABEL_ESTADO_SOLICITUD =
+            Target.the("Label estado solicitud {0}")
+                    .locatedBy("//p[@class='i-body' and text()='Estado del ']/following-sibling::div//span[text()='{0}']");
+
+
 }

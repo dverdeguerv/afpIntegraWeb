@@ -207,3 +207,16 @@ Feature: Registro de Solicitud Retiro 4 UIT
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | Monto | Departamento | Provinicia | Distrito | Dirección                    | Banco  | Nro. Cta. Soles |
       | CP0124         | CPP            | 003653245        | Cercania2025 | 10    | LA LIBERTAD  | TRUJILLO   | TRUJILLO | Calle #123 urb. Urbanización | BanBif | aleatorio       |
 
+
+  Scenario Outline: <Caso de Prueba> - Validar estado de solicitud
+    Given que el usuario está en la página de inicio de sesión
+    When el usuario selecciona el tipo de documento "<Tipo Documento>"
+    And el usuario ingresa el número de documento "<Número Documento>" y contraseña "<Contraseña>"
+    And el usuario hace clic en el botón de inicio de sesión
+    When el usuario hace clic en ¿Cómo va mi solicitud de retiro?
+    Then el usuario visualiza su estado de solicitud: "<Estado>"
+
+    @CP0126
+    Examples:
+      | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | Estado     |
+      | CP0126         | DNI            | 21125302         | Cercania2025 | En proceso |

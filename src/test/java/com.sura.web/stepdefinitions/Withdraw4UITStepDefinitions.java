@@ -458,4 +458,21 @@ public class Withdraw4UITStepDefinitions {
         }
     }
 
+    @When("el usuario hace clic en ¿Cómo va mi solicitud de retiro?")
+    public void elUsuarioHaceClicEnCómoVaMiSolicitudDeRetiro() {
+        theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                Withdraw4UITPage.BUTTON_COMO_VA_MI_SOLICITUD,
+                false
+        ));
+    }
+
+    @Then("el usuario visualiza su estado de solicitud: {string}")
+    public void elUsuarioVisualizaSuEstadoDeSolicitud(String estado) {
+        theActorInTheSpotlight().should(seeThat(
+                ElementVisible.isVisible(
+                        Withdraw4UITPage.LABEL_ESTADO_SOLICITUD,
+                        estado)
+                )
+        );
+    }
 }
