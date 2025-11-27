@@ -18,6 +18,7 @@ import static tasks.common.ScrollTo.element;
 
 import net.serenitybdd.screenplay.abilities.BrowseTheWeb;
 import org.openqa.selenium.WebDriver;
+import ui.Withdraw4UITPage;
 
 
 public class TransferAFPStepDefinitions {
@@ -123,6 +124,74 @@ public class TransferAFPStepDefinitions {
 
     @When("el usuario hace clic en el botón Hazte cliente en agencia digital")
     public void elUsuarioHaceClicEnElBotónHazteClienteEnAgenciaDigital() {
-        theActorInTheSpotlight().attemptsTo(ClickElement.on(HomePage.BUTTON_HAZTE_CLIENTE_LOGIN, true));
+        theActorInTheSpotlight().attemptsTo(
+                ClickElement.on(HomePage.BUTTON_HAZTE_CLIENTE_LOGIN, true)
+        );
+    }
+
+    @And("el usuario hace clic en continuar")
+    public void elUsuarioHaceClicEnContinuar() {
+        theActorInTheSpotlight().attemptsTo(
+                ClickElement.on(TransferPage.BUTTON_CONTINUAR_1, true)
+        );
+    }
+
+    @And("el usuario selecciona que {string} vive en la dirección de su DNI")
+    public void elUsuarioSeleccionaQueViveEnLaDirecciónDeSuDNI(String valor) throws Exception {
+        if (valor.equals("Sí") || valor.equals("No")) {
+            theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                    TransferPage.RADIOBUTTON_TRANSFER,
+                    false,
+                    valor)
+            );
+        }else{
+            throw new Exception("Solo se aceptan los valores 'Sí' y 'No'");
+        }
+    }
+
+    @And("el usuario selecciona {string} como AFP actual")
+    public void elUsuarioSeleccionaComoAFPActual(String afp) throws Exception {
+        if (afp.equals("Prima") || afp.equals("Habitat")|| afp.equals("Profuturo")) {
+            theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                    TransferPage.RADIOBUTTON_TRANSFER,
+                    false,
+                    afp)
+            );
+        }else{
+            throw new Exception("Solo se aceptan los valores 'Prima', 'Habitat' y 'Profuturo'");
+        }
+    }
+
+    @And("el usuario selecciona {string} como su Tipo de Fondo")
+    public void elUsuarioSeleccionaComoSuTipoDeFondo(String fondo) throws Exception {
+        if (fondo.equals("Fondo 1") || fondo.equals("Fondo 2")|| fondo.equals("Fondo 3")) {
+            theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                    TransferPage.RADIOBUTTON_TRANSFER,
+                    false,
+                    fondo)
+            );
+        }else{
+            throw new Exception("Solo se aceptan los valores 'Fondo 1', 'Fondo 2' y 'Fondo 3'");
+        }
+    }
+
+    @And("el usuario selecciona {string} como su Tipo de trabajador")
+    public void elUsuarioSeleccionaComoSuTipoDeTrabajador(String trabajador) throws Exception {
+        if (trabajador.equals("Dependiente (En planilla)") || trabajador.equals("Independiente")) {
+            theActorInTheSpotlight().attemptsTo(ClickElement.on(
+                    TransferPage.RADIOBUTTON_TRANSFER,
+                    false,
+                    trabajador)
+            );
+        }else{
+            throw new Exception("Solo se aceptan los valores 'Dependiente (En planilla)' y 'Independiente'");
+        }
+    }
+
+    @And("el usuario hace clic en el Check: Acepto estar informado sobre la rentabilidad y comisiones de AFP Integra")
+    public void elUsuarioHaceClicEnElCheckAceptoEstarInformadoSobreLaRentabilidadYComisionesDeAFPIntegra() {
+        theActorInTheSpotlight().attemptsTo(
+                ClickElement.on(TransferPage.CHECK_ACEPTO_ESTAR_INFORMADO, true)
+        );
     }
 }
