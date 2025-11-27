@@ -119,6 +119,7 @@ Feature: Traspaso a AFP Integra
     And el usuario hace clic en continuar
     And el usuario hace clic en el Check: Acepto estar informado sobre la rentabilidad y comisiones de AFP Integra
     And el usuario hace clic en continuar
+    Then el usuario valida que está en la página: Firma tu contrato con un selfie
 
     @CP0105_Traspaso_Exitoso_Afiliado_AFP_Integra @CP0105
     Examples:
@@ -144,25 +145,104 @@ Feature: Traspaso a AFP Integra
     And el usuario selecciona "<Tipo fondo>" como su Tipo de Fondo
     And el usuario selecciona "<Tipo trabajador>" como su Tipo de trabajador
     And el usuario hace clic en continuar
+    And el usaurio hace clic en el Check: Realizó alguna actididad economica adicional
+    And el usuario ingresa "<Actividad Económica>" como su actividad económica adicional
     And el usuario hace clic en el Check: Acepto estar informado sobre la rentabilidad y comisiones de AFP Integra
     And el usuario hace clic en continuar
+    Then el usuario valida que está en la página: Firma tu contrato con un selfie
 
-    @CP0106_Traspaso_Exitoso_No_Registrado_Reniec @CP0106
+    @CP0106_Traspaso_Exitoso_Actividad_Economica_Adicional @CP0106
+    Examples:
+      | Caso de Prueba | DNI      | correo                        | celular   | AFP actual | Tipo fondo | Tipo trabajador           | Actividad Económica |
+      | CP0106         | 47307287 | pruebascalidad.arqti1@sura.pe | 999999999 | Profuturo  | Fondo 3    | Dependiente (En planilla) | Consultor           |
+
+  @Escenario6 @TraspasoExitoso @Happy
+  Scenario Outline: <Caso de Prueba> El usuario realiza su traspaso a AFP integra exitosamente
+    Given que el usuario está en la página principal
+    And el usuario acepta el cookis
+    When el usuario hace clic en el botón de Hazte cliente
+    And el usuario hace clic en el botón Cámbiarme aquí "De la Cabecera"
+    And el usuario ingresa "<DNI>" en DNI
+    And el usuario ingresa "<correo>" en Correo Electrónico
+    And el usuario ingresa "<correo>" en Confirmar Correo Electrónico
+    And el usuario ingresa "<celular>" en Celular
+    And el usuario "marca" el check de mejores oportunidades de ahorro e inversión
+    And el usuario sigue el proceso haciendo clic en el botón Continuar
+    And el usuario selecciona que "Sí" vive en la dirección de su DNI
+    And el usuario hace clic en continuar
+    And el usuario selecciona "<AFP actual>" como AFP actual
+    And el usuario selecciona "<Tipo fondo>" como su Tipo de Fondo
+    And el usuario selecciona "<Tipo trabajador>" como su Tipo de trabajador
+    And el usuario hace clic en continuar
+    And el usaurio hace clic en el Check: Cargo público nacional o internacional
+    And el usuario ingresa "<Cargo>" como su Cargo
+    And el usuario ingresa "<Institución>" como su Institución
+    And el usuario hace clic en el Check: Acepto estar informado sobre la rentabilidad y comisiones de AFP Integra
+    And el usuario hace clic en continuar
+    Then el usuario valida que está en la página: Firma tu contrato con un selfie
+
+    @CP0107_Traspaso_Exitoso_Cargo_Publico @CP0107
+    Examples:
+      | Caso de Prueba | DNI      | correo                        | celular   | AFP actual | Tipo fondo | Tipo trabajador           | Cargo     | Institución |
+      | CP0107         | 47307287 | pruebascalidad.arqti1@sura.pe | 999999999 | Profuturo  | Fondo 3    | Dependiente (En planilla) | Consultor | onp         |
+
+  @Escenario7 @TraspasoExitoso @Happy
+  Scenario Outline: <Caso de Prueba> El usuario realiza su traspaso a AFP integra exitosamente
+    Given que el usuario está en la página principal
+    And el usuario acepta el cookis
+    When el usuario hace clic en el botón de Hazte cliente
+    And el usuario hace clic en el botón Cámbiarme aquí "De la Cabecera"
+    And el usuario ingresa "<DNI>" en DNI
+    And el usuario ingresa "<correo>" en Correo Electrónico
+    And el usuario ingresa "<correo>" en Confirmar Correo Electrónico
+    And el usuario ingresa "<celular>" en Celular
+    And el usuario "marca" el check de mejores oportunidades de ahorro e inversión
+    And el usuario sigue el proceso haciendo clic en el botón Continuar
+    And el usuario selecciona que "Sí" vive en la dirección de su DNI
+    And el usuario hace clic en continuar
+    And el usuario selecciona "<AFP actual>" como AFP actual
+    And el usuario selecciona "<Tipo fondo>" como su Tipo de Fondo
+    And el usuario selecciona "<Tipo trabajador>" como su Tipo de trabajador
+    And el usuario hace clic en continuar
+    And el usaurio hace clic en el Check: Tengo nacionalidad EEUU, Reidente, Ciudadano o +180 Días en EEUU
+    And el usuario hace clic en el Check: Acepto estar informado sobre la rentabilidad y comisiones de AFP Integra
+    And el usuario hace clic en continuar
+    Then el usuario valida que está en la página: Firma tu contrato con un selfie
+
+    @CP0108_Traspaso_nacionalidad_EEUU @CP0108
     Examples:
       | Caso de Prueba | DNI      | correo                        | celular   | AFP actual | Tipo fondo | Tipo trabajador           |
-      | CP0106         |  47307287 | pruebascalidad.arqti1@sura.pe | 999999999 | Profuturo  | Fondo 3    | Dependiente (En planilla) |
+      | CP0108         | 47307287 | pruebascalidad.arqti1@sura.pe | 999999999 | Profuturo  | Fondo 3    | Dependiente (En planilla) |
 
-    @CP0107_Traspaso_Exitoso_No_Sistema_Pensiones @CP0107
-    Examples:
-      | Caso de Prueba | DNI      | correo                      | celular   | caracteristicaDNI                          | Tipo fondo | Tipo trabajador |
-      | CP0107         | 06936146 | irvin.mendoza20mr@gmail.com | 929214484 | que no esta en ningún sistema de pensiones | Fondo 3    |                 |
+  @Escenario8 @TraspasoExitoso @Happy
+  Scenario Outline: <Caso de Prueba> El usuario realiza su traspaso a AFP integra exitosamente
+    Given que el usuario está en la página principal
+    And el usuario acepta el cookis
+    When el usuario hace clic en el botón de Hazte cliente
+    And el usuario hace clic en el botón Cámbiarme aquí "De la Cabecera"
+    And el usuario ingresa "<DNI>" en DNI
+    And el usuario ingresa "<correo>" en Correo Electrónico
+    And el usuario ingresa "<correo>" en Confirmar Correo Electrónico
+    And el usuario ingresa "<celular>" en Celular
+    And el usuario "marca" el check de mejores oportunidades de ahorro e inversión
+    And el usuario sigue el proceso haciendo clic en el botón Continuar
+    And el usuario selecciona que "Sí" vive en la dirección de su DNI
+    And el usuario hace clic en continuar
+    And el usuario selecciona "<AFP actual>" como AFP actual
+    And el usuario selecciona "<Tipo fondo>" como su Tipo de Fondo
+    And el usuario selecciona "<Tipo trabajador>" como su Tipo de trabajador
+    And el usuario hace clic en continuar
+    And el usaurio hace clic en el Check: Realizó alguna actididad economica adicional
+    And el usuario ingresa "<Actividad Económica>" como su actividad económica adicional
+    And el usaurio hace clic en el Check: Cargo público nacional o internacional
+    And el usuario ingresa "<Cargo>" como su Cargo
+    And el usuario ingresa "<Institución>" como su Institución
+    And el usaurio hace clic en el Check: Tengo nacionalidad EEUU, Reidente, Ciudadano o +180 Días en EEUU
+    And el usuario hace clic en el Check: Acepto estar informado sobre la rentabilidad y comisiones de AFP Integra
+    And el usuario hace clic en continuar
+    Then el usuario valida que está en la página: Firma tu contrato con un selfie
 
-    @CP0108_Traspaso_Exitoso_ONP @CP0108
+    @CP0109_Traspaso_Exitoso_Todas_Las_Opciones @CP0109
     Examples:
-      | Caso de Prueba | DNI      | correo                      | celular   | caracteristicaDNI       | Tipo fondo | Tipo trabajador |
-      | CP0108         | 75953952 | irvin.mendoza20mr@gmail.com | 929214484 | que se encuentra en ONP | Fondo 3    |                 |
-
-    @CP0109_Traspaso_Exitoso_Otra_AFP @CP0109
-    Examples:
-      | Caso de Prueba | DNI | correo | celular | caracteristicaDNI | Tipo fondo |
-#      | CP0109         | 44545454 | proveedorirvin.mendoza@sura.pe | 929214450 | que se encuentre en otra AFP   |             |
+      | Caso de Prueba | DNI      | correo                        | celular   | AFP actual | Tipo fondo | Tipo trabajador           |Actividad Económica |Cargo     | Institución |
+      | CP0109         | 47307287 | pruebascalidad.arqti1@sura.pe | 999999999 | Profuturo  | Fondo 3    | Dependiente (En planilla) |Consultor           |Consultor | onp         |

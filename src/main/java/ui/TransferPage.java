@@ -57,4 +57,8 @@ public class TransferPage {
     public static final Target INPUT_INSTITUCION_PUBLIC_O_INTER =
             Target.the("Cuadro de texto Institución Naciona o Internacional")
                     .locatedBy("//input[@id='inpInstitutionName']");
+
+    public static final Target LABEL_FIRMA_CONTRATO_SELFIE =
+            Target.the("Label Firma tu contrato con un selfie")
+                    .locatedBy("//p[text()='Firma tu contrato con un selfie']");
 }

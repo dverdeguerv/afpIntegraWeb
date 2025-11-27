@@ -76,7 +76,10 @@ public class TransferAFPStepDefinitions {
 
     @Then("el usuario valida que ingreso al formulario de solicitud de traspaso")
     public void elUsuarioValidaQueIngresoAlFormularioDeSolicitudDeTraspaso() {
-        theActorInTheSpotlight().should(seeThat(ElementVisible.isVisible(TransferPage.VALIDAR_SOLICITUD),is(true)));
+        theActorInTheSpotlight().should(seeThat(
+                ElementVisible.isVisible(TransferPage.VALIDAR_SOLICITUD),
+                is(true))
+        );
     }
 
     @And("el usuario ingresa {string} en DNI")
@@ -192,6 +195,59 @@ public class TransferAFPStepDefinitions {
     public void elUsuarioHaceClicEnElCheckAceptoEstarInformadoSobreLaRentabilidadYComisionesDeAFPIntegra() {
         theActorInTheSpotlight().attemptsTo(
                 ClickElement.on(TransferPage.CHECK_ACEPTO_ESTAR_INFORMADO, true)
+        );
+    }
+
+    @And("el usaurio hace clic en el Check: Realizó alguna actididad economica adicional")
+    public void elUsaurioHaceClicEnElCheckRealizóAlgunaActididadEconomicaAdicional() {
+        theActorInTheSpotlight().attemptsTo(
+                ClickElement.on(TransferPage.CHECK_ACTIVIDAD_ECONOMIA_ADICIONAL, true)
+        );
+    }
+
+    @And("el usuario ingresa {string} como su actividad económica adicional")
+    public void elUsuarioIngresaComoSuActividadEconómicaAdicional(String actividad_economica) {
+        theActorInTheSpotlight().attemptsTo(
+                EnterText.into(TransferPage.INPUT_ACTIVIDAD_ECONOMICA_ADICIONAL,
+                actividad_economica.trim())
+        );
+    }
+
+    @Then("el usuario valida que está en la página: Firma tu contrato con un selfie")
+    public void elUsuarioValidaQueEstáEnLaPáginaFirmaTuContratoConUnSelfie() {
+        theActorInTheSpotlight().should(seeThat(
+                ElementVisible.isVisible(TransferPage.LABEL_FIRMA_CONTRATO_SELFIE),
+                is(true))
+        );
+    }
+
+    @And("el usaurio hace clic en el Check: Tengo nacionalidad EEUU, Reidente, Ciudadano o +180 Días en EEUU")
+    public void elUsaurioHaceClicEnElCheckTengoNacionalidadEEUUReidenteCiudadanoODíasEnEEUU() {
+        theActorInTheSpotlight().attemptsTo(
+                ClickElement.on(TransferPage.CHECK_TENGO_NACIONALIDAD_ESTADOUNIDENSE, true)
+        );
+    }
+
+    @And("el usaurio hace clic en el Check: Cargo público nacional o internacional")
+    public void elUsaurioHaceClicEnElCheckCargoPúblicoNacionalOInternacional() {
+        theActorInTheSpotlight().attemptsTo(
+                ClickElement.on(TransferPage.CHECK_HE_DESEPENIADO_CARGO_PUBLICO_5_ANIOS, true)
+        );
+    }
+
+    @And("el usuario ingresa {string} como su Cargo")
+    public void elUsuarioIngresaComoSuCargo(String cargo) {
+        theActorInTheSpotlight().attemptsTo(
+                EnterText.into(TransferPage.INPUT_CARGO_PUBLIC_O_INTER,
+                        cargo.trim())
+        );
+    }
+
+    @And("el usuario ingresa {string} como su Institución")
+    public void elUsuarioIngresaComoSuInstitución(String institucion) {
+        theActorInTheSpotlight().attemptsTo(
+                EnterText.into(TransferPage.INPUT_INSTITUCION_PUBLIC_O_INTER,
+                        institucion.trim())
         );
     }
 }
