@@ -128,7 +128,7 @@ Feature: Traspaso a AFP Integra
 
 
   @Escenario5 @TraspasoExitoso @Happy
-  Scenario Outline: <Caso de Prueba> El usuario realiza su traspaso a AFP integra exitosamente
+  Scenario Outline: <Caso de Prueba> El usuario realiza su traspaso a AFP integra Actividad Econom. Adicional  exitosamente
     Given que el usuario está en la página principal
     And el usuario acepta el cookis
     When el usuario hace clic en el botón de Hazte cliente
@@ -157,7 +157,7 @@ Feature: Traspaso a AFP Integra
       | CP0106         | 47307287 | pruebascalidad.arqti1@sura.pe | 999999999 | Profuturo  | Fondo 3    | Dependiente (En planilla) | Consultor           |
 
   @Escenario6 @TraspasoExitoso @Happy
-  Scenario Outline: <Caso de Prueba> El usuario realiza su traspaso a AFP integra exitosamente
+  Scenario Outline: <Caso de Prueba> El usuario realiza su traspaso a AFP integra Cargo público  exitosamente
     Given que el usuario está en la página principal
     And el usuario acepta el cookis
     When el usuario hace clic en el botón de Hazte cliente
@@ -187,7 +187,7 @@ Feature: Traspaso a AFP Integra
       | CP0107         | 47307287 | pruebascalidad.arqti1@sura.pe | 999999999 | Profuturo  | Fondo 3    | Dependiente (En planilla) | Consultor | onp         |
 
   @Escenario7 @TraspasoExitoso @Happy
-  Scenario Outline: <Caso de Prueba> El usuario realiza su traspaso a AFP integra exitosamente
+  Scenario Outline: <Caso de Prueba> El usuario realiza su traspaso a AFP integra nacionalidad EEUU  exitosamente
     Given que el usuario está en la página principal
     And el usuario acepta el cookis
     When el usuario hace clic en el botón de Hazte cliente
@@ -215,7 +215,7 @@ Feature: Traspaso a AFP Integra
       | CP0108         | 47307287 | pruebascalidad.arqti1@sura.pe | 999999999 | Profuturo  | Fondo 3    | Dependiente (En planilla) |
 
   @Escenario8 @TraspasoExitoso @Happy
-  Scenario Outline: <Caso de Prueba> El usuario realiza su traspaso a AFP integra exitosamente
+  Scenario Outline: <Caso de Prueba> El usuario realiza su traspaso a AFP integra todas las opciones exitosamente
     Given que el usuario está en la página principal
     And el usuario acepta el cookis
     When el usuario hace clic en el botón de Hazte cliente
@@ -244,5 +244,5 @@ Feature: Traspaso a AFP Integra
 
     @CP0109_Traspaso_Exitoso_Todas_Las_Opciones @CP0109
     Examples:
-      | Caso de Prueba | DNI      | correo                        | celular   | AFP actual | Tipo fondo | Tipo trabajador           |Actividad Económica |Cargo     | Institución |
-      | CP0109         | 47307287 | pruebascalidad.arqti1@sura.pe | 999999999 | Profuturo  | Fondo 3    | Dependiente (En planilla) |Consultor           |Consultor | onp         |
+      | Caso de Prueba | DNI      | correo                        | celular   | AFP actual | Tipo fondo | Tipo trabajador           | Actividad Económica | Cargo     | Institución |
+      | CP0109         | 47307287 | pruebascalidad.arqti1@sura.pe | 999999999 | Profuturo  | Fondo 3    | Dependiente (En planilla) | Consultor           | Consultor | onp         |
