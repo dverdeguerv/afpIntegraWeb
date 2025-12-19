@@ -124,7 +124,7 @@ Feature: Traspaso a AFP Integra
     @CP0105_Traspaso_Exitoso_Afiliado_AFP_Integra @CP0105
     Examples:
       | Caso de Prueba | DNI      | correo                        | celular   | AFP actual | Tipo fondo | Tipo trabajador           |
-      | CP0105         | 47307287 | pruebascalidad.arqti1@sura.pe | 999999999 | Profuturo  | Fondo 3    | Dependiente (En planilla) |
+      | CP0105         | 07787855 | pruebascalidad.arqti1@sura.pe | 999999999 | Profuturo  | Fondo 3    | Dependiente (En planilla) |
 
 
   @Escenario5 @TraspasoExitoso @Happy
@@ -154,7 +154,7 @@ Feature: Traspaso a AFP Integra
     @CP0106_Traspaso_Exitoso_Actividad_Economica_Adicional @CP0106
     Examples:
       | Caso de Prueba | DNI      | correo                        | celular   | AFP actual | Tipo fondo | Tipo trabajador           | Actividad Económica |
-      | CP0106         | 47307287 | pruebascalidad.arqti1@sura.pe | 999999999 | Profuturo  | Fondo 3    | Dependiente (En planilla) | Consultor           |
+      | CP0106         | 07787855 | pruebascalidad.arqti1@sura.pe | 999999999 | Profuturo  | Fondo 3    | Dependiente (En planilla) | Consultor           |
 
   @Escenario6 @TraspasoExitoso @Happy
   Scenario Outline: <Caso de Prueba> El usuario realiza su traspaso a AFP integra Cargo público  exitosamente
@@ -184,7 +184,7 @@ Feature: Traspaso a AFP Integra
     @CP0107_Traspaso_Exitoso_Cargo_Publico @CP0107
     Examples:
       | Caso de Prueba | DNI      | correo                        | celular   | AFP actual | Tipo fondo | Tipo trabajador           | Cargo     | Institución |
-      | CP0107         | 47307287 | pruebascalidad.arqti1@sura.pe | 999999999 | Profuturo  | Fondo 3    | Dependiente (En planilla) | Consultor | onp         |
+      | CP0107         | 07787855 | pruebascalidad.arqti1@sura.pe | 999999999 | Profuturo  | Fondo 3    | Dependiente (En planilla) | Consultor | onp         |
 
   @Escenario7 @TraspasoExitoso @Happy
   Scenario Outline: <Caso de Prueba> El usuario realiza su traspaso a AFP integra nacionalidad EEUU  exitosamente
@@ -212,7 +212,7 @@ Feature: Traspaso a AFP Integra
     @CP0108_Traspaso_nacionalidad_EEUU @CP0108
     Examples:
       | Caso de Prueba | DNI      | correo                        | celular   | AFP actual | Tipo fondo | Tipo trabajador           |
-      | CP0108         | 47307287 | pruebascalidad.arqti1@sura.pe | 999999999 | Profuturo  | Fondo 3    | Dependiente (En planilla) |
+      | CP0108         | 07787855 | pruebascalidad.arqti1@sura.pe | 999999999 | Profuturo  | Fondo 3    | Dependiente (En planilla) |
 
   @Escenario8 @TraspasoExitoso @Happy
   Scenario Outline: <Caso de Prueba> El usuario realiza su traspaso a AFP integra todas las opciones exitosamente
@@ -245,4 +245,4 @@ Feature: Traspaso a AFP Integra
     @CP0109_Traspaso_Exitoso_Todas_Las_Opciones @CP0109
     Examples:
       | Caso de Prueba | DNI      | correo                        | celular   | AFP actual | Tipo fondo | Tipo trabajador           | Actividad Económica | Cargo     | Institución |
-      | CP0109         | 47307287 | pruebascalidad.arqti1@sura.pe | 999999999 | Profuturo  | Fondo 3    | Dependiente (En planilla) | Consultor           | Consultor | onp         |
+      | CP0109         | 07787855 | pruebascalidad.arqti1@sura.pe | 999999999 | Profuturo  | Fondo 3    | Dependiente (En planilla) | Consultor           | Consultor | onp         |
