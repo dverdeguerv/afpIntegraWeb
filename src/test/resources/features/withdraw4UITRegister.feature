@@ -26,7 +26,8 @@ Feature: Registro de Solicitud Retiro 4 UIT
     @CP0118
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | Monto | Departamento | Provinicia | Distrito | Dirección                    | Banco  | Nro. Cta. Soles |
-      | CP0118         | DNI            | 21125302         | Cercania2025 | 1     | LA LIBERTAD  | TRUJILLO   | TRUJILLO | Calle #123 urb. Urbanización | BanBif | aleatorio       |
+      | CP0118         | DNI            | 25477980         | Cercania2025 | 1     | LA LIBERTAD  | TRUJILLO   | TRUJILLO | Calle #123 urb. Urbanización | BanBif | aleatorio       |
+   #   | CP0118         | DNI            | 21125302         | Cercania2025 | 1     | LA LIBERTAD  | TRUJILLO   | TRUJILLO | Calle #123 urb. Urbanización | BanBif | aleatorio       |
 
   Scenario Outline: <Caso de Prueba> - Registrar una solicitud de retiro a una entidad Extranjera
     Given que el usuario está en la página de inicio de sesión
@@ -60,7 +61,8 @@ Feature: Registro de Solicitud Retiro 4 UIT
     @CP0119
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | Monto | Pais  | Ciudad | Dirección                    | Banco Destino | Ciudad Banco Destino | Nombre Registrado Banco | Apellido Registrado Banco | Moneda | Tipo Cuenta | Nro Cuenta Destino | Tipo SWIFT o BIC | Num Tipo SWIFT o BIC | Tipo ABA o IBAN | Num Tipo ABA o IBAN | Tipo CLABE o Transit Number | Num Tipo CLABE o Transit Number |
-      | CP0119         | CE             | 003955655        | Cercania2025 | 371   | Chile | Arica  | Calle #123 urb. Urbanización | Falabella     | Atacama              | Falabella               | Apellido banco            | Euro   | Corriente   | aleatorio          | BIC              | 123456789            | No aplica       |                     | No aplica                   |                                 |
+      | CP0119         | DNI             | 18855197        | Cercania2025 | 371   | Chile | Arica  | Calle #123 urb. Urbanización | Falabella     | Atacama              | Falabella               | Apellido banco            | Euro   | Corriente   | aleatorio          | BIC              | 123456789            | No aplica       |                     | No aplica                   |                                 |
+    #  | CP0119         | CE             | 003955655        | Cercania2025 | 371   | Chile | Arica  | Calle #123 urb. Urbanización | Falabella     | Atacama              | Falabella               | Apellido banco            | Euro   | Corriente   | aleatorio          | BIC              | 123456789            | No aplica       |                     | No aplica                   |                                 |
 
   Scenario Outline: <Caso de Prueba> - Registrar una solicitud de retiro 100% APV
     Given que el usuario está en la página de inicio de sesión
