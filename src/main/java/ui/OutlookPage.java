@@ -51,6 +51,6 @@ public class OutlookPage {
 
 
     public static final Target TAB_MAIL = Target.the("Pestaña Correo")
-            .locatedBy("//button[@role='tab' and @name='Correo']");
+            .locatedBy("//span[text()='Correo']/parent::button");
 
 }

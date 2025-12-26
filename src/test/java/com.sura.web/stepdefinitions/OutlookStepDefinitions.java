@@ -60,17 +60,30 @@ public class OutlookStepDefinitions {
         theActorInTheSpotlight().attemptsTo(
                 WaitFor.seconds(15),
                 WaitForPageToLoad.withTimeout(10),
-                ClickElement.on(OutlookPage.TXT_SEARCH,false),
+                ClickElement.on(OutlookPage.TXT_SEARCH,false)
+        );
+
+        theActorInTheSpotlight().attemptsTo(
                 WaitFor.seconds(5),
-                EnterText.into(OutlookPage.TXT_SEARCH,asunto),
+                EnterText.into(OutlookPage.TXT_SEARCH,asunto)
+        );
+
+        theActorInTheSpotlight().attemptsTo(
                 WaitFor.seconds(5),
-                PressKey.on(OutlookPage.TXT_SEARCH, Keys.ENTER),
+                PressKey.on(OutlookPage.TXT_SEARCH, Keys.ENTER)
+        );
+
+        theActorInTheSpotlight().attemptsTo(
                 WaitFor.seconds(5),
-                ClickElement.on(OutlookPage.TAB_MAIL,false),
+                ClickElement.on(OutlookPage.TAB_MAIL,false)
+        );
+
+        theActorInTheSpotlight().attemptsTo(
                 WaitFor.seconds(2),
                 SearchFirstEmail.now()
-               // SelectFirstEmail.now()
+                // SelectFirstEmail.now()
         );
+
     }
 
     @And("el usuario obtiene un código de seguridad")
