@@ -26,8 +26,8 @@ Feature: Registro de Solicitud Retiro 4 UIT
     @CP0118
     Examples:
       | Caso de Prueba | Tipo Documento | Número Documento | Contraseña   | Monto | Departamento | Provinicia | Distrito | Dirección                    | Banco  | Nro. Cta. Soles |
-      | CP0118         | DNI            | 25477980         | Cercania2025 | 1     | LA LIBERTAD  | TRUJILLO   | TRUJILLO | Calle #123 urb. Urbanización | BanBif | aleatorio       |
-   #  | CP0118         | DNI            | 21125302         | Cercania2025 | 1     | LA LIBERTAD  | TRUJILLO   | TRUJILLO | Calle #123 urb. Urbanización | BanBif | aleatorio       |
+   #  | CP0118         | DNI            | 25477980         | Cercania2025 | 1     | LA LIBERTAD  | TRUJILLO   | TRUJILLO | Calle #123 urb. Urbanización | BanBif | aleatorio       |
+     | CP0118         | DNI            | 21125302         | Cercania2025 | 1     | LA LIBERTAD  | TRUJILLO   | TRUJILLO | Calle #123 urb. Urbanización | BanBif | aleatorio       |
 
   Scenario Outline: <Caso de Prueba> - Registrar una solicitud de retiro a una entidad Extranjera
     Given que el usuario está en la página de inicio de sesión
